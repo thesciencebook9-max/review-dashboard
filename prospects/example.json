@@ -1,0 +1,767 @@
+{
+ "name": "Sample Bistro",
+ "location": "Example Street",
+ "real": false,
+ "reviews": [
+  {
+   "date": "2026-11-28",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Sara F.",
+   "text": "Best coffee nearby, the latte was perfect.",
+   "replied": true
+  },
+  {
+   "date": "2026-11-26",
+   "rating": 2,
+   "platform": "Google",
+   "name": "Kabir D.",
+   "text": "Waited 40 minutes and the staff seemed overwhelmed.",
+   "replied": true
+  },
+  {
+   "date": "2026-11-26",
+   "rating": 1,
+   "platform": "Google",
+   "name": "Aarav M.",
+   "text": "Waited 40 minutes and the staff seemed overwhelmed.",
+   "replied": false
+  },
+  {
+   "date": "2026-11-25",
+   "rating": 1,
+   "platform": "Swiggy",
+   "name": "Dev N.",
+   "text": "Cold food and a watery latte.",
+   "replied": true
+  },
+  {
+   "date": "2026-11-23",
+   "rating": 3,
+   "platform": "Swiggy",
+   "name": "Aarav M.",
+   "text": "Table was not clean when we sat down.",
+   "replied": false
+  },
+  {
+   "date": "2026-11-23",
+   "rating": 4,
+   "platform": "Zomato",
+   "name": "Rahul V.",
+   "text": "Friendly staff who remembered my order.",
+   "replied": true
+  },
+  {
+   "date": "2026-11-22",
+   "rating": 3,
+   "platform": "Google",
+   "name": "Dev N.",
+   "text": "Coffee was fine but we waited 25 minutes for food.",
+   "replied": true
+  },
+  {
+   "date": "2026-11-21",
+   "rating": 5,
+   "platform": "Zomato",
+   "name": "Ishita B.",
+   "text": "Fresh food and generous portions, great value.",
+   "replied": false
+  },
+  {
+   "date": "2026-11-19",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Neha T.",
+   "text": "Fresh food and generous portions, great value.",
+   "replied": true
+  },
+  {
+   "date": "2026-11-18",
+   "rating": 5,
+   "platform": "Zomato",
+   "name": "Dev N.",
+   "text": "Their cappuccino and banana cake are worth the trip.",
+   "replied": true
+  },
+  {
+   "date": "2026-11-18",
+   "rating": 3,
+   "platform": "Swiggy",
+   "name": "Arjun R.",
+   "text": "Coffee was fine but we waited 25 minutes for food.",
+   "replied": true
+  },
+  {
+   "date": "2026-11-18",
+   "rating": 4,
+   "platform": "Google",
+   "name": "Ishita B.",
+   "text": "Spotless tables and lovely music.",
+   "replied": true
+  },
+  {
+   "date": "2026-11-16",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Priya S.",
+   "text": "Best coffee nearby, the latte was perfect.",
+   "replied": true
+  },
+  {
+   "date": "2026-11-15",
+   "rating": 4,
+   "platform": "Google",
+   "name": "Arjun R.",
+   "text": "Fresh food and generous portions, great value.",
+   "replied": true
+  },
+  {
+   "date": "2026-11-15",
+   "rating": 5,
+   "platform": "Zomato",
+   "name": "Arjun R.",
+   "text": "Friendly staff who remembered my order.",
+   "replied": true
+  },
+  {
+   "date": "2026-11-15",
+   "rating": 4,
+   "platform": "Swiggy",
+   "name": "Zoya A.",
+   "text": "Their cappuccino and banana cake are worth the trip.",
+   "replied": true
+  },
+  {
+   "date": "2026-11-14",
+   "rating": 4,
+   "platform": "Zomato",
+   "name": "Kabir D.",
+   "text": "Friendly staff who remembered my order.",
+   "replied": false
+  },
+  {
+   "date": "2026-11-13",
+   "rating": 1,
+   "platform": "Google",
+   "name": "Sara F.",
+   "text": "Too loud and the washroom was dirty.",
+   "replied": true
+  },
+  {
+   "date": "2026-11-13",
+   "rating": 4,
+   "platform": "Google",
+   "name": "Sneha P.",
+   "text": "Spotless tables and lovely music.",
+   "replied": true
+  },
+  {
+   "date": "2026-11-12",
+   "rating": 5,
+   "platform": "Swiggy",
+   "name": "Kabir D.",
+   "text": "Spotless tables and lovely music.",
+   "replied": false
+  },
+  {
+   "date": "2026-11-12",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Kabir D.",
+   "text": "Their cappuccino and banana cake are worth the trip.",
+   "replied": true
+  },
+  {
+   "date": "2026-11-11",
+   "rating": 4,
+   "platform": "Swiggy",
+   "name": "Rahul V.",
+   "text": "Best coffee nearby, the latte was perfect.",
+   "replied": true
+  },
+  {
+   "date": "2026-11-09",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Zoya A.",
+   "text": "Friendly staff who remembered my order.",
+   "replied": false
+  },
+  {
+   "date": "2026-11-06",
+   "rating": 5,
+   "platform": "Zomato",
+   "name": "Rohan K.",
+   "text": "Their cappuccino and banana cake are worth the trip.",
+   "replied": false
+  },
+  {
+   "date": "2026-11-05",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Tanvi C.",
+   "text": "Best coffee nearby, the latte was perfect.",
+   "replied": true
+  },
+  {
+   "date": "2026-11-02",
+   "rating": 5,
+   "platform": "Zomato",
+   "name": "Priya S.",
+   "text": "Best coffee nearby, the latte was perfect.",
+   "replied": true
+  },
+  {
+   "date": "2026-11-02",
+   "rating": 4,
+   "platform": "Zomato",
+   "name": "Vikram L.",
+   "text": "Friendly staff who remembered my order.",
+   "replied": false
+  },
+  {
+   "date": "2026-11-02",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Dev N.",
+   "text": "Spotless tables and lovely music.",
+   "replied": true
+  },
+  {
+   "date": "2026-11-02",
+   "rating": 5,
+   "platform": "Swiggy",
+   "name": "Zoya A.",
+   "text": "Their cappuccino and banana cake are worth the trip.",
+   "replied": false
+  },
+  {
+   "date": "2026-10-31",
+   "rating": 5,
+   "platform": "Zomato",
+   "name": "Tanvi C.",
+   "text": "Friendly staff who remembered my order.",
+   "replied": true
+  },
+  {
+   "date": "2026-10-26",
+   "rating": 4,
+   "platform": "Zomato",
+   "name": "Ishita B.",
+   "text": "Friendly staff who remembered my order.",
+   "replied": true
+  },
+  {
+   "date": "2026-10-26",
+   "rating": 5,
+   "platform": "Zomato",
+   "name": "Ananya G.",
+   "text": "Friendly staff who remembered my order.",
+   "replied": true
+  },
+  {
+   "date": "2026-10-25",
+   "rating": 4,
+   "platform": "Google",
+   "name": "Sneha P.",
+   "text": "Best coffee nearby, the latte was perfect.",
+   "replied": false
+  },
+  {
+   "date": "2026-10-21",
+   "rating": 4,
+   "platform": "Swiggy",
+   "name": "Ananya G.",
+   "text": "Calm vibe and fast Wi-Fi, great for working.",
+   "replied": false
+  },
+  {
+   "date": "2026-10-20",
+   "rating": 4,
+   "platform": "Swiggy",
+   "name": "Ananya G.",
+   "text": "Their cappuccino and banana cake are worth the trip.",
+   "replied": false
+  },
+  {
+   "date": "2026-10-18",
+   "rating": 1,
+   "platform": "Google",
+   "name": "Rohan K.",
+   "text": "Cold food and a watery latte.",
+   "replied": false
+  },
+  {
+   "date": "2026-10-16",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Sara F.",
+   "text": "Their cappuccino and banana cake are worth the trip.",
+   "replied": false
+  },
+  {
+   "date": "2026-10-15",
+   "rating": 4,
+   "platform": "Swiggy",
+   "name": "Rohan K.",
+   "text": "Spotless tables and lovely music.",
+   "replied": false
+  },
+  {
+   "date": "2026-10-14",
+   "rating": 4,
+   "platform": "Google",
+   "name": "Kabir D.",
+   "text": "Fresh food and generous portions, great value.",
+   "replied": true
+  },
+  {
+   "date": "2026-10-13",
+   "rating": 1,
+   "platform": "Zomato",
+   "name": "Ishita B.",
+   "text": "Too loud and the washroom was dirty.",
+   "replied": true
+  },
+  {
+   "date": "2026-10-10",
+   "rating": 5,
+   "platform": "Zomato",
+   "name": "Rohan K.",
+   "text": "Spotless tables and lovely music.",
+   "replied": true
+  },
+  {
+   "date": "2026-10-09",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Meera J.",
+   "text": "Fresh food and generous portions, great value.",
+   "replied": true
+  },
+  {
+   "date": "2026-10-09",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Rohan K.",
+   "text": "Calm vibe and fast Wi-Fi, great for working.",
+   "replied": true
+  },
+  {
+   "date": "2026-10-06",
+   "rating": 5,
+   "platform": "Swiggy",
+   "name": "Priya S.",
+   "text": "Best coffee nearby, the latte was perfect.",
+   "replied": false
+  },
+  {
+   "date": "2026-10-03",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Tanvi C.",
+   "text": "Their cappuccino and banana cake are worth the trip.",
+   "replied": true
+  },
+  {
+   "date": "2026-10-01",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Ishita B.",
+   "text": "Friendly staff who remembered my order.",
+   "replied": true
+  },
+  {
+   "date": "2026-10-01",
+   "rating": 3,
+   "platform": "Google",
+   "name": "Rohan K.",
+   "text": "Table was not clean when we sat down.",
+   "replied": false
+  },
+  {
+   "date": "2026-09-29",
+   "rating": 5,
+   "platform": "Swiggy",
+   "name": "Zoya A.",
+   "text": "Fresh food and generous portions, great value.",
+   "replied": true
+  },
+  {
+   "date": "2026-09-29",
+   "rating": 4,
+   "platform": "Google",
+   "name": "Neha T.",
+   "text": "Best coffee nearby, the latte was perfect.",
+   "replied": false
+  },
+  {
+   "date": "2026-09-29",
+   "rating": 5,
+   "platform": "Zomato",
+   "name": "Ishita B.",
+   "text": "Best coffee nearby, the latte was perfect.",
+   "replied": false
+  },
+  {
+   "date": "2026-09-27",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Neha T.",
+   "text": "Their cappuccino and banana cake are worth the trip.",
+   "replied": true
+  },
+  {
+   "date": "2026-09-27",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Meera J.",
+   "text": "Their cappuccino and banana cake are worth the trip.",
+   "replied": false
+  },
+  {
+   "date": "2026-09-26",
+   "rating": 4,
+   "platform": "Zomato",
+   "name": "Rahul V.",
+   "text": "Fresh food and generous portions, great value.",
+   "replied": true
+  },
+  {
+   "date": "2026-09-26",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Priya S.",
+   "text": "Their cappuccino and banana cake are worth the trip.",
+   "replied": false
+  },
+  {
+   "date": "2026-09-25",
+   "rating": 5,
+   "platform": "Zomato",
+   "name": "Dev N.",
+   "text": "Spotless tables and lovely music.",
+   "replied": true
+  },
+  {
+   "date": "2026-09-24",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Vikram L.",
+   "text": "Fresh food and generous portions, great value.",
+   "replied": true
+  },
+  {
+   "date": "2026-09-24",
+   "rating": 4,
+   "platform": "Zomato",
+   "name": "Rohan K.",
+   "text": "Their cappuccino and banana cake are worth the trip.",
+   "replied": true
+  },
+  {
+   "date": "2026-09-22",
+   "rating": 4,
+   "platform": "Google",
+   "name": "Ishita B.",
+   "text": "Best coffee nearby, the latte was perfect.",
+   "replied": true
+  },
+  {
+   "date": "2026-09-22",
+   "rating": 2,
+   "platform": "Swiggy",
+   "name": "Neha T.",
+   "text": "Waited 40 minutes and the staff seemed overwhelmed.",
+   "replied": false
+  },
+  {
+   "date": "2026-09-21",
+   "rating": 3,
+   "platform": "Google",
+   "name": "Dev N.",
+   "text": "Table was not clean when we sat down.",
+   "replied": false
+  },
+  {
+   "date": "2026-09-20",
+   "rating": 2,
+   "platform": "Zomato",
+   "name": "Rohan K.",
+   "text": "Too loud and the washroom was dirty.",
+   "replied": false
+  },
+  {
+   "date": "2026-09-19",
+   "rating": 5,
+   "platform": "Swiggy",
+   "name": "Dev N.",
+   "text": "Friendly staff who remembered my order.",
+   "replied": false
+  },
+  {
+   "date": "2026-09-19",
+   "rating": 1,
+   "platform": "Swiggy",
+   "name": "Ishita B.",
+   "text": "Too loud and the washroom was dirty.",
+   "replied": false
+  },
+  {
+   "date": "2026-09-17",
+   "rating": 5,
+   "platform": "Zomato",
+   "name": "Aarav M.",
+   "text": "Best coffee nearby, the latte was perfect.",
+   "replied": true
+  },
+  {
+   "date": "2026-09-13",
+   "rating": 1,
+   "platform": "Zomato",
+   "name": "Kabir D.",
+   "text": "Too loud and the washroom was dirty.",
+   "replied": true
+  },
+  {
+   "date": "2026-09-12",
+   "rating": 1,
+   "platform": "Zomato",
+   "name": "Vikram L.",
+   "text": "Cold food and a watery latte.",
+   "replied": true
+  },
+  {
+   "date": "2026-09-11",
+   "rating": 4,
+   "platform": "Google",
+   "name": "Rahul V.",
+   "text": "Friendly staff who remembered my order.",
+   "replied": false
+  },
+  {
+   "date": "2026-09-09",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Zoya A.",
+   "text": "Spotless tables and lovely music.",
+   "replied": true
+  },
+  {
+   "date": "2026-09-08",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Priya S.",
+   "text": "Best coffee nearby, the latte was perfect.",
+   "replied": false
+  },
+  {
+   "date": "2026-09-08",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Ishita B.",
+   "text": "Calm vibe and fast Wi-Fi, great for working.",
+   "replied": true
+  },
+  {
+   "date": "2026-09-04",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Vikram L.",
+   "text": "Best coffee nearby, the latte was perfect.",
+   "replied": true
+  },
+  {
+   "date": "2026-09-03",
+   "rating": 3,
+   "platform": "Swiggy",
+   "name": "Kabir D.",
+   "text": "Nice vibe but a bit pricey for the size.",
+   "replied": true
+  },
+  {
+   "date": "2026-09-01",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Vikram L.",
+   "text": "Best coffee nearby, the latte was perfect.",
+   "replied": true
+  },
+  {
+   "date": "2026-08-29",
+   "rating": 2,
+   "platform": "Swiggy",
+   "name": "Kabir D.",
+   "text": "Too loud and the washroom was dirty.",
+   "replied": false
+  },
+  {
+   "date": "2026-08-28",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Meera J.",
+   "text": "Fresh food and generous portions, great value.",
+   "replied": true
+  },
+  {
+   "date": "2026-08-28",
+   "rating": 5,
+   "platform": "Swiggy",
+   "name": "Rahul V.",
+   "text": "Calm vibe and fast Wi-Fi, great for working.",
+   "replied": false
+  },
+  {
+   "date": "2026-08-24",
+   "rating": 4,
+   "platform": "Google",
+   "name": "Rohan K.",
+   "text": "Best coffee nearby, the latte was perfect.",
+   "replied": true
+  },
+  {
+   "date": "2026-08-21",
+   "rating": 1,
+   "platform": "Swiggy",
+   "name": "Sara F.",
+   "text": "Too loud and the washroom was dirty.",
+   "replied": true
+  },
+  {
+   "date": "2026-08-21",
+   "rating": 4,
+   "platform": "Google",
+   "name": "Arjun R.",
+   "text": "Their cappuccino and banana cake are worth the trip.",
+   "replied": false
+  },
+  {
+   "date": "2026-08-18",
+   "rating": 4,
+   "platform": "Google",
+   "name": "Dev N.",
+   "text": "Fresh food and generous portions, great value.",
+   "replied": false
+  },
+  {
+   "date": "2026-08-16",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Zoya A.",
+   "text": "Friendly staff who remembered my order.",
+   "replied": true
+  },
+  {
+   "date": "2026-08-16",
+   "rating": 2,
+   "platform": "Google",
+   "name": "Kabir D.",
+   "text": "Cold food and a watery latte.",
+   "replied": true
+  },
+  {
+   "date": "2026-08-14",
+   "rating": 5,
+   "platform": "Zomato",
+   "name": "Rahul V.",
+   "text": "Their cappuccino and banana cake are worth the trip.",
+   "replied": false
+  },
+  {
+   "date": "2026-08-10",
+   "rating": 5,
+   "platform": "Zomato",
+   "name": "Tanvi C.",
+   "text": "Best coffee nearby, the latte was perfect.",
+   "replied": false
+  },
+  {
+   "date": "2026-08-09",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Dev N.",
+   "text": "Friendly staff who remembered my order.",
+   "replied": true
+  },
+  {
+   "date": "2026-08-08",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Aarav M.",
+   "text": "Calm vibe and fast Wi-Fi, great for working.",
+   "replied": true
+  },
+  {
+   "date": "2026-08-07",
+   "rating": 4,
+   "platform": "Swiggy",
+   "name": "Vikram L.",
+   "text": "Best coffee nearby, the latte was perfect.",
+   "replied": true
+  },
+  {
+   "date": "2026-08-07",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Sneha P.",
+   "text": "Fresh food and generous portions, great value.",
+   "replied": true
+  },
+  {
+   "date": "2026-08-07",
+   "rating": 5,
+   "platform": "Zomato",
+   "name": "Arjun R.",
+   "text": "Spotless tables and lovely music.",
+   "replied": false
+  },
+  {
+   "date": "2026-08-06",
+   "rating": 1,
+   "platform": "Google",
+   "name": "Tanvi C.",
+   "text": "Cold food and a watery latte.",
+   "replied": true
+  },
+  {
+   "date": "2026-08-05",
+   "rating": 4,
+   "platform": "Swiggy",
+   "name": "Vikram L.",
+   "text": "Best coffee nearby, the latte was perfect.",
+   "replied": false
+  },
+  {
+   "date": "2026-08-05",
+   "rating": 3,
+   "platform": "Google",
+   "name": "Tanvi C.",
+   "text": "Nice vibe but a bit pricey for the size.",
+   "replied": false
+  },
+  {
+   "date": "2026-08-04",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Dev N.",
+   "text": "Calm vibe and fast Wi-Fi, great for working.",
+   "replied": true
+  },
+  {
+   "date": "2026-08-03",
+   "rating": 3,
+   "platform": "Google",
+   "name": "Dev N.",
+   "text": "Coffee was fine but we waited 25 minutes for food.",
+   "replied": true
+  },
+  {
+   "date": "2026-07-31",
+   "rating": 5,
+   "platform": "Google",
+   "name": "Priya S.",
+   "text": "Their cappuccino and banana cake are worth the trip.",
+   "replied": false
+  }
+ ]
+}

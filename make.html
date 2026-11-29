@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>New prospect · Review Dashboard</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1d140f;--mut:#6b5d55;--line:#ece2db;--card:#faf6f3;--acc:#e0532f;--good:#1d8656;--bad:#cf3d26}
+@media(prefers-color-scheme:dark){:root{--bg:#14100d;--ink:#f4ece6;--mut:#b4a79e;--line:#33271f;--card:#1d1612;--acc:#ff7650;--good:#4fc48e;--bad:#ff7a5c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:28px;margin:0 0 4px;letter-spacing:-.02em}
+h2{font-size:18px;margin:0 0 6px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 12px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+input[type=text],textarea{width:100%;font-size:16px;line-height:1.4;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+textarea{min-height:180px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.check{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:12px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{all:unset;cursor:pointer;min-height:42px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;background:var(--bg);border:1px solid var(--line)}
+.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ok{color:var(--good);font-weight:600}.err{color:var(--bad)}
+code,.link{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;overflow-wrap:anywhere}
+.link{display:block;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:6px;user-select:all}
+table{border-collapse:collapse;font-size:13px;margin-top:6px}td,th{border:1px solid var(--line);padding:4px 8px;text-align:left}
+ol{padding-left:20px;margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Add a prospect</h1>
+<p class="sub">Paste a café's reviews, download their file, and get the link to send them. Nothing you paste leaves this page.</p>
+
+<section>
+ <h2>1. The café</h2>
+ <label for="name">Café name</label><input type="text" id="name" placeholder="Blue Door Café" autocomplete="off">
+ <label for="loc">Area or city (optional)</label><input type="text" id="loc" placeholder="Bandra, Mumbai" autocomplete="off">
+ <label for="slug">Link name</label><input type="text" id="slug" placeholder="blue-door-cafe" autocomplete="off">
+ <p class="sub" style="margin-top:4px">Lowercase letters, numbers and dashes. It's filled in from the name.</p>
+</section>
+
+<section>
+ <h2>2. Their reviews</h2>
+ <p class="sub">In Google Sheets or Excel, select the table including the header row, copy, and paste it here. A CSV file's text works too.</p>
+ <table><tr><th>date</th><th>rating</th><th>platform</th><th>name</th><th>review</th><th>replied</th></tr>
+ <tr><td>2026-11-20</td><td>4</td><td>Google</td><td>Priya Sharma</td><td>Great coffee, slow service</td><td>yes</td></tr></table>
+ <p class="sub" style="margin-top:6px">Only <b>date</b> and <b>rating</b> are required. Dates can be 2026-11-20 or 20/11/2026 (day first). "replied" is yes or no: did the café answer the review.</p>
+ <textarea id="paste" aria-label="Reviews table" spellcheck="false"></textarea>
+ <label class="check"><input type="checkbox" id="short" checked> Shorten surnames (Priya Sharma becomes Priya S.)</label>
+ <p id="status" role="status"></p>
+</section>
+
+<section>
+ <h2>3. Check it and save it</h2>
+ <div class="acts">
+  <button class="btn" id="preview" disabled>Preview dashboard</button>
+  <button class="btn pri" id="dl" disabled>Download file</button>
+ </div>
+ <div id="after" hidden>
+  <ol>
+   <li>Put the downloaded file <code id="fname"></code> in the <b>prospects</b> folder, next to index.html.</li>
+   <li>Upload the whole folder to your site again (on Netlify Drop, drag it onto the Deploys page).</li>
+   <li>Send this link:</li>
+  </ol>
+  <span class="link" id="link"></span>
+ </div>
+</section>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const slugify=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);
+let slugTouched=false;
+$('name').addEventListener('input',()=>{if(!slugTouched)$('slug').value=slugify($('name').value);check();});
+$('slug').addEventListener('input',()=>{slugTouched=true;check();});
+$('loc').addEventListener('input',check);$('paste').addEventListener('input',check);$('short').addEventListener('change',check);
+
+const parse=t=>{const delim=t.split('\n')[0].includes('\t')?'\t':(t.split('\n')[0].split(';').length>t.split('\n')[0].split(',').length?';':',');
+ const rows=[];let row=[],f='',q=false;
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c;continue;}
+  if(c==='"'&&f==='')q=true;else if(c===delim){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c;}
+ if(f!==''||row.length){row.push(f);rows.push(row);}
+ return rows.filter(r=>r.some(x=>x.trim()!==''));};
+const COLS={date:/^(date|day|posted|time)/,rating:/^(rating|stars?|score)/,platform:/^(platform|source|site|app)/,name:/^(name|reviewer|author|customer|guest|user)/,text:/^(review|text|comment|content|message)/,replied:/^(replied|reply|responded|answered)/};
+const toDate=s=>{s=s.trim();let m;
+ if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))return iso(+m[1],+m[2],+m[3]);
+ if(m=s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/)){let y=+m[3];if(y<100)y+=2000;return iso(y,+m[2],+m[1]);}
+ const d=new Date(s);return isNaN(d)?null:d.toISOString().slice(0,10);};
+const iso=(y,mo,d)=>{if(mo<1||mo>12||d<1||d>31)return null;return `${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`};
+const shortName=n=>{const p=n.trim().split(/\s+/);return p.length>1?p[0]+' '+p[p.length-1][0].toUpperCase()+'.':p[0]};
+let result=null;
+function check(){result=null;const st=$('status');st.className='';
+ const t=$('paste').value.trim();const name=$('name').value.trim();const slug=$('slug').value.trim();
+ let msg='',reviews=[];
+ if(t){const rows=parse(t);const head=rows[0].map(h=>h.trim().toLowerCase());const idx={};
+  for(const k in COLS)idx[k]=head.findIndex(h=>COLS[k].test(h));
+  if(idx.date<0||idx.rating<0){msg='The first row needs headings, including "date" and "rating".';}
+  else{const bad=[];
+   rows.slice(1).forEach((r,i)=>{const g=k=>idx[k]>=0?(r[idx[k]]||'').trim():'';
+    const d=toDate(g('date'));const rt=parseFloat((g('rating').match(/[\d.]+/)||[''])[0]);
+    if(!d||!(rt>=1&&rt<=5)){bad.push(i+2);return;}
+    let nm=g('name')||'Guest';if($('short').checked)nm=shortName(nm);
+    reviews.push({date:d,rating:Math.round(rt),platform:g('platform')||'Google',name:nm.slice(0,40),text:g('text').slice(0,1000),replied:/^(y|yes|true|1|replied|done)$/i.test(g('replied'))});});
+   reviews.sort((a,b)=>b.date.localeCompare(a.date));
+   if(!reviews.length)msg='No usable reviews found. Each row needs a date and a 1 to 5 rating.';
+   else{const avg=reviews.reduce((s,v)=>s+v.rating,0)/reviews.length;
+    msg=`✓ ${reviews.length} reviews, average ${avg.toFixed(1)} stars, ${reviews[reviews.length-1].date} to ${reviews[0].date}.`+(bad.length?` Skipped ${bad.length} row${bad.length>1?'s':''} with a missing date or rating (row ${bad.slice(0,5).join(', ')}${bad.length>5?'…':''}).`:'');
+    st.className='ok';
+    if(reviews.length<15){msg+=' Tip: 30 or more reviews from the last 3 months make the charts look much better.';}}}
+ }
+ if(reviews.length&&!name){msg+=' Add the café name above.';}
+ if(reviews.length&&name&&!/^[a-z0-9-]{1,60}$/.test(slug)){msg+=' Fix the link name: lowercase letters, numbers and dashes only.';}
+ if(st.className!=='ok'&&msg)st.className='err';
+ st.textContent=msg;
+ const ready=reviews.length&&name&&/^[a-z0-9-]{1,60}$/.test(slug);
+ if(ready)result={slug,data:{name,location:$('loc').value.trim(),real:true,reviews}};
+ $('preview').disabled=$('dl').disabled=!ready;$('after').hidden=true;}
+
+const siteBase=()=>{const u=location.href.split(/[?#]/)[0];return u.replace(/[^\/]*$/,'')};
+$('preview').addEventListener('click',()=>{if(!result)return;
+ try{localStorage.setItem('rd-preview',JSON.stringify(result.data))}catch(e){alert('Your browser blocked the preview. Download the file instead.');return;}
+ window.open(siteBase()+'index.html?preview=1','_blank');});
+$('dl').addEventListener('click',()=>{if(!result)return;
+ const blob=new Blob([JSON.stringify(result.data,null,1)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=result.slug+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ $('fname').textContent=result.slug+'.json';
+ const base=location.protocol.startsWith('http')?siteBase():'https://YOUR-SITE.netlify.app/';
+ $('link').textContent=base+'?p='+result.slug;$('after').hidden=false;});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+date,rating,platform,name,review,replied
+18/10/2026,1,Google,Rohan Kapoor,Cold food and a watery latte.,no
+16/11/2026,5,Google,Priya Sharma,"Best coffee nearby, the latte was perfect.",yes
+06/10/2026,5,Swiggy,Priya Sharma,"Best coffee nearby, the latte was perfect.",no
+13/11/2026,1,Google,Sara Fernandes,Too loud and the washroom was dirty.,yes
+31/10/2026,5,Zomato,Tanvi Chopra,Friendly staff who remembered my order.,yes
+13/11/2026,4,Google,Sneha Patil,Spotless tables and lovely music.,yes
+08/09/2026,5,Google,Priya Sharma,"Best coffee nearby, the latte was perfect.",no
+26/09/2026,4,Zomato,Rahul Verma,"Fresh food and generous portions, great value.",yes
+01/10/2026,5,Google,Ishita Bose,Friendly staff who remembered my order.,yes
+21/10/2026,4,Swiggy,Ananya Gupta,"Calm vibe and fast Wi-Fi, great for working.",no
+19/11/2026,5,Google,Neha Thomas,"Fresh food and generous portions, great value.",yes
+27/09/2026,5,Google,Neha Thomas,Their cappuccino and banana cake are worth the trip.,yes
+15/10/2026,4,Swiggy,Rohan Kapoor,Spotless tables and lovely music.,no
+31/07/2026,5,Google,Priya Sharma,Their cappuccino and banana cake are worth the trip.,no
+20/10/2026,4,Swiggy,Ananya Gupta,Their cappuccino and banana cake are worth the trip.,no
+07/08/2026,4,Swiggy,Vikram Lal,"Best coffee nearby, the latte was perfect.",yes
+14/11/2026,4,Zomato,Kabir Das,Friendly staff who remembered my order.,no
+09/10/2026,5,Google,Meera Joshi,"Fresh food and generous portions, great value.",yes
+19/09/2026,5,Swiggy,Dev Nair,Friendly staff who remembered my order.,no
+14/10/2026,4,Google,Kabir Das,"Fresh food and generous portions, great value.",yes
+09/11/2026,5,Google,Zoya Ali,Friendly staff who remembered my order.,no
+05/11/2026,5,Google,Tanvi Chopra,"Best coffee nearby, the latte was perfect.",yes
+11/09/2026,4,Google,Rahul Verma,Friendly staff who remembered my order.,no
+21/08/2026,1,Swiggy,Sara Fernandes,Too loud and the washroom was dirty.,yes
+15/11/2026,4,Google,Arjun Rao,"Fresh food and generous portions, great value.",yes
+02/11/2026,5,Zomato,Priya Sharma,"Best coffee nearby, the latte was perfect.",yes
+17/09/2026,5,Zomato,Aarav Mehta,"Best coffee nearby, the latte was perfect.",yes
+02/11/2026,4,Zomato,Vikram Lal,Friendly staff who remembered my order.,no
+29/09/2026,5,Swiggy,Zoya Ali,"Fresh food and generous portions, great value.",yes
+18/11/2026,5,Zomato,Dev Nair,Their cappuccino and banana cake are worth the trip.,yes
+01/09/2026,5,Google,Vikram Lal,"Best coffee nearby, the latte was perfect.",yes
+20/09/2026,2,Zomato,Rohan Kapoor,Too loud and the washroom was dirty.,no
+26/10/2026,4,Zomato,Ishita Bose,Friendly staff who remembered my order.,yes
+21/08/2026,4,Google,Arjun Rao,Their cappuccino and banana cake are worth the trip.,no
+16/08/2026,5,Google,Zoya Ali,Friendly staff who remembered my order.,yes
+25/11/2026,1,Swiggy,Dev Nair,Cold food and a watery latte.,yes
+12/09/2026,1,Zomato,Vikram Lal,Cold food and a watery latte.,yes
+15/11/2026,5,Zomato,Arjun Rao,Friendly staff who remembered my order.,yes
+05/08/2026,4,Swiggy,Vikram Lal,"Best coffee nearby, the latte was perfect.",no
+18/11/2026,3,Swiggy,Arjun Rao,Coffee was fine but we waited 25 minutes for food.,yes
+06/11/2026,5,Zomato,Rohan Kapoor,Their cappuccino and banana cake are worth the trip.,no
+28/08/2026,5,Google,Meera Joshi,"Fresh food and generous portions, great value.",yes
+12/11/2026,5,Swiggy,Kabir Das,Spotless tables and lovely music.,no
+13/09/2026,1,Zomato,Kabir Das,Too loud and the washroom was dirty.,yes
+12/11/2026,5,Google,Kabir Das,Their cappuccino and banana cake are worth the trip.,yes
+09/08/2026,5,Google,Dev Nair,Friendly staff who remembered my order.,yes
+25/09/2026,5,Zomato,Dev Nair,Spotless tables and lovely music.,yes
+14/08/2026,5,Zomato,Rahul Verma,Their cappuccino and banana cake are worth the trip.,no
+16/08/2026,2,Google,Kabir Das,Cold food and a watery latte.,yes
+26/11/2026,2,Google,Kabir Das,Waited 40 minutes and the staff seemed overwhelmed.,yes
+29/09/2026,4,Google,Neha Thomas,"Best coffee nearby, the latte was perfect.",no
+22/09/2026,4,Google,Ishita Bose,"Best coffee nearby, the latte was perfect.",yes
+23/11/2026,3,Swiggy,Aarav Mehta,Table was not clean when we sat down.,no
+04/08/2026,5,Google,Dev Nair,"Calm vibe and fast Wi-Fi, great for working.",yes
+21/09/2026,3,Google,Dev Nair,Table was not clean when we sat down.,no
+06/08/2026,1,Google,Tanvi Chopra,Cold food and a watery latte.,yes
+03/10/2026,5,Google,Tanvi Chopra,Their cappuccino and banana cake are worth the trip.,yes
+04/09/2026,5,Google,Vikram Lal,"Best coffee nearby, the latte was perfect.",yes
+07/08/2026,5,Google,Sneha Patil,"Fresh food and generous portions, great value.",yes
+27/09/2026,5,Google,Meera Joshi,Their cappuccino and banana cake are worth the trip.,no
+24/09/2026,5,Google,Vikram Lal,"Fresh food and generous portions, great value.",yes
+28/08/2026,5,Swiggy,Rahul Verma,"Calm vibe and fast Wi-Fi, great for working.",no
+10/10/2026,5,Zomato,Rohan Kapoor,Spotless tables and lovely music.,yes
+03/08/2026,3,Google,Dev Nair,Coffee was fine but we waited 25 minutes for food.,yes
+05/08/2026,3,Google,Tanvi Chopra,Nice vibe but a bit pricey for the size.,no
+03/09/2026,3,Swiggy,Kabir Das,Nice vibe but a bit pricey for the size.,yes
+24/09/2026,4,Zomato,Rohan Kapoor,Their cappuccino and banana cake are worth the trip.,yes
+18/08/2026,4,Google,Dev Nair,"Fresh food and generous portions, great value.",no
+08/09/2026,5,Google,Ishita Bose,"Calm vibe and fast Wi-Fi, great for working.",yes
+10/08/2026,5,Zomato,Tanvi Chopra,"Best coffee nearby, the latte was perfect.",no
+25/10/2026,4,Google,Sneha Patil,"Best coffee nearby, the latte was perfect.",no
+26/10/2026,5,Zomato,Ananya Gupta,Friendly staff who remembered my order.,yes
+02/11/2026,5,Google,Dev Nair,Spotless tables and lovely music.,yes
+26/11/2026,1,Google,Aarav Mehta,Waited 40 minutes and the staff seemed overwhelmed.,no
+19/09/2026,1,Swiggy,Ishita Bose,Too loud and the washroom was dirty.,no
+15/11/2026,4,Swiggy,Zoya Ali,Their cappuccino and banana cake are worth the trip.,yes
+07/08/2026,5,Zomato,Arjun Rao,Spotless tables and lovely music.,no
+16/10/2026,5,Google,Sara Fernandes,Their cappuccino and banana cake are worth the trip.,no
+22/11/2026,3,Google,Dev Nair,Coffee was fine but we waited 25 minutes for food.,yes
+21/11/2026,5,Zomato,Ishita Bose,"Fresh food and generous portions, great value.",no
+23/11/2026,4,Zomato,Rahul Verma,Friendly staff who remembered my order.,yes
+13/10/2026,1,Zomato,Ishita Bose,Too loud and the washroom was dirty.,yes
+08/08/2026,5,Google,Aarav Mehta,"Calm vibe and fast Wi-Fi, great for working.",yes
+18/11/2026,4,Google,Ishita Bose,Spotless tables and lovely music.,yes
+28/11/2026,5,Google,Sara Fernandes,"Best coffee nearby, the latte was perfect.",yes
+09/10/2026,5,Google,Rohan Kapoor,"Calm vibe and fast Wi-Fi, great for working.",yes
+22/09/2026,2,Swiggy,Neha Thomas,Waited 40 minutes and the staff seemed overwhelmed.,no
+26/09/2026,5,Google,Priya Sharma,Their cappuccino and banana cake are worth the trip.,no
+29/08/2026,2,Swiggy,Kabir Das,Too loud and the washroom was dirty.,no
+24/08/2026,4,Google,Rohan Kapoor,"Best coffee nearby, the latte was perfect.",yes
+11/11/2026,4,Swiggy,Rahul Verma,"Best coffee nearby, the latte was perfect.",yes
+09/09/2026,5,Google,Zoya Ali,Spotless tables and lovely music.,yes
+01/10/2026,3,Google,Rohan Kapoor,Table was not clean when we sat down.,no
+29/09/2026,5,Zomato,Ishita Bose,"Best coffee nearby, the latte was perfect.",no
+02/11/2026,5,Swiggy,Zoya Ali,Their cappuccino and banana cake are worth the trip.,no

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Scorecard</title>
+<meta name="description" content="A one-page scorecard of your restaurant's reviews, with a few concrete things to improve.">
+<meta property="og:title" content="Your review scorecard">
+<meta property="og:description" content="One score for your reviews, and 5 to 10 concrete suggestions drawn from what guests actually wrote.">
+<style>
+/* A one-page scorecard a restaurant owner reads on their phone in two minutes:
+   espresso band with the score, then the four parts of the score, then numbered suggestions. */
+:root{color-scheme:light dark;--bg:#fff;--ink:#1d140f;--mut:#6b5d55;--line:#ece2db;--card:#faf6f3;--brew:#3a2418;--acc:#e0532f;--good:#1d8656;--mid:#c98a12;--bad:#cf3d26;--bar:#e9dcd3}
+@media(prefers-color-scheme:dark){:root{--bg:#14100d;--ink:#f4ece6;--mut:#b4a79e;--line:#33271f;--card:#1d1612;--brew:#24160f;--acc:#ff7650;--good:#4fc48e;--mid:#f0b545;--bad:#ff7a5c;--bar:#3a2c23}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+h1,h2,.num{font-family:Outfit,ui-rounded,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+header{background:var(--brew);color:#fbf3ec;padding:22px 0 26px}
+h1{font-size:clamp(26px,7vw,36px);font-weight:700}
+.loc{color:#d9c6b8;font-size:14px;margin:4px 0 0}
+.hero{display:flex;gap:20px;align-items:center;margin-top:22px}
+.ring{flex:none;width:128px;height:128px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:44px;font-weight:700}
+.ring .num small{font-size:13px;font-weight:500;color:#d9c6b8;letter-spacing:0;font-family:Inter,system-ui,sans-serif}
+.grade{display:inline-block;font-weight:700;font-size:14px;padding:3px 10px;border-radius:99px;background:#fbf3ec;color:#3a2418}
+.summary{font-size:17px;line-height:1.4;margin:8px 0 0}
+.basis{color:#d9c6b8;font-size:13px;margin:8px 0 0}
+section{margin-top:26px}
+h2{font-size:20px;font-weight:700;margin-bottom:4px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 12px}
+.parts{display:grid;gap:10px}
+.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.part .row{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.part .row b{font-variant-numeric:tabular-nums}
+.track{height:8px;border-radius:9px;background:var(--bar);margin:8px 0 6px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:9px}
+.part p{margin:0;color:var(--mut);font-size:14px}
+.loves{display:flex;flex-wrap:wrap;gap:8px}
+.loves span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px}
+ol.tips{list-style:none;padding:0;margin:0;counter-reset:t;display:grid;gap:12px}
+ol.tips li{counter-increment:t;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 54px;position:relative}
+ol.tips li::before{content:counter(t);position:absolute;left:14px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+ol.tips h3{font-size:16px;margin:2px 0 4px;line-height:1.3}
+ol.tips p{margin:0;font-size:15px}
+blockquote{margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--line);color:var(--mut);font-size:14px;font-style:italic}
+blockquote span{font-style:normal;display:block;font-size:12px;margin-top:2px}
+.cmp{display:grid;gap:10px}
+.cmp .row{display:grid;grid-template-columns:7.5em 1fr 3.2em;gap:8px;align-items:center;font-size:14px}
+.cmp .row b{text-align:right;font-variant-numeric:tabular-nums}
+.cmp .track{margin:0}
+.lead{font-size:15px;margin:10px 0 0}
+.bars{display:flex;gap:8px;align-items:flex-end;height:120px;margin-top:6px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--mut)}
+.bars i{display:block;width:100%;max-width:56px;background:var(--acc);border-radius:6px 6px 2px 2px;min-height:3px}
+.bars b{color:var(--ink);font-size:14px}
+.split{display:flex;height:14px;border-radius:9px;overflow:hidden;margin:4px 0 10px}
+.split i{display:block;height:100%}
+.legend2{display:grid;gap:6px;font-size:14px}
+.legend2 div{display:flex;gap:8px;align-items:center}
+.legend2 .dot{width:10px;height:10px;border-radius:3px;flex:none}
+.legend2 .r{margin-left:auto;color:var(--mut);font-variant-numeric:tabular-nums}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.two{display:grid;gap:12px}@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+.box h3{font-size:15px;margin:0 0 4px}
+.muted{color:var(--mut);font-size:13px;margin:8px 0 0}
+.warn{background:#fff3cd;color:#664d03;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;margin:0 0 10px}
+.rank{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}.rank b{font-family:Outfit,ui-rounded,system-ui,sans-serif;font-size:40px;line-height:1}.rank span{color:var(--mut);font-size:15px}
+.first{background:#fbf3ec;color:#3a2418;border-radius:14px;padding:12px 14px;margin-top:18px}
+.first span{font-size:12px;font-weight:700;color:var(--acc);text-transform:none}.first p{margin:2px 0 0;font-weight:600;font-size:16px;line-height:1.35}
+ul.dl,ul.goals{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+ul.dl b,ul.goals b{display:block}ul.dl span{color:var(--mut);font-size:13px}
+ul.goals li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline}ul.goals .tick{width:18px;height:18px;border:2px solid var(--acc);border-radius:5px;transform:translateY(3px)}
+.reply{white-space:pre-line;font-size:15px;margin:12px 0}
+.btn{all:unset;cursor:pointer;min-height:44px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;background:var(--acc);color:#fff}.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cta{background:var(--brew);color:#fbf3ec;border-radius:16px;padding:18px;margin-top:28px}
+.cta h2{color:#fbf3ec}.cta p{margin:6px 0 0;color:#e8d8cc;font-size:15px}
+.note{color:var(--mut);font-size:13px;margin:20px 0 40px}
+@media print{header,.cta{-webkit-print-color-adjust:exact;print-color-adjust:exact}ol.tips li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <h1 id="biz">Loading…</h1>
+  <p class="loc" id="loc">Review scorecard</p>
+  <div class="hero">
+   <div class="ring" aria-hidden="true">
+    <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#ffffff22" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#fbf3ec" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 400"/></svg>
+    <div class="num"><span id="score">–</span><small>out of 100</small></div>
+   </div>
+   <div><span class="grade" id="grade"></span><p class="summary" id="summary"></p></div>
+  </div>
+  <div class="first" id="firstBox" hidden><span>Fix this first</span><p id="first"></p></div>
+  <p class="basis" id="basis"></p>
+ </div>
+</header>
+<main class="wrap">
+ <section>
+  <h2>How the score is made</h2>
+  <p class="sub">Four things guests and Google notice, weighted by how much they matter.</p>
+  <div class="parts" id="parts"></div>
+ </section>
+ <section id="areaSec" hidden>
+  <h2>Compared with the area</h2>
+  <p class="sub" id="areaSub"></p>
+  <p class="warn" id="areaWarn" hidden>Placeholder figures for this draft. Replace with real nearby ratings before sending.</p>
+  <div class="rank" id="rank"></div>
+  <div class="box"><div class="cmp" id="area"></div><p class="lead" id="areaLead"></p><p class="muted" id="areaList"></p></div>
+ </section>
+ <section>
+  <h2>Reviews over time</h2>
+  <p class="sub">How many reviews came in, and their average rating</p>
+  <div class="two">
+   <div class="box"><h3>Last 3 months</h3><div class="bars" id="months"></div></div>
+   <div class="box"><h3 id="weeksTitle">This month, week by week</h3><div class="bars" id="weeks"></div></div>
+  </div>
+ </section>
+ <section>
+  <h2>Where reviews come from</h2>
+  <p class="sub">Share of reviews and average rating on each platform</p>
+  <div class="box"><div class="split" id="split"></div><div class="legend2" id="plats"></div><p class="muted" id="platNote"></p></div>
+ </section>
+ <section>
+  <h2>Star mix</h2>
+  <p class="sub" id="mixSub"></p>
+  <div class="box"><div class="cmp" id="mix"></div></div>
+ </section>
+ <section id="areasSec" hidden>
+  <h2>Biggest improvement areas</h2>
+  <p class="sub">What unhappy guests (1 to 3 stars) complain about most</p>
+  <div class="box"><div class="cmp" id="areas"></div><p class="lead" id="repeat"></p></div>
+ </section>
+ <section id="dishSec" hidden>
+  <h2>Best and worst dishes</h2>
+  <p class="sub">Dishes guests name in their reviews</p>
+  <div class="two"><div class="box"><h3 style="color:var(--good)">Guests rave about</h3><ul class="dl" id="best"></ul></div><div class="box"><h3 style="color:var(--bad)">Guests complain about</h3><ul class="dl" id="worst"></ul></div></div>
+ </section>
+ <section id="lovesSec" hidden>
+  <h2>What guests love</h2>
+  <p class="sub">Mentioned again and again in happy reviews</p>
+  <div class="loves" id="loves"></div>
+ </section>
+ <section>
+  <h2 id="tipsTitle">What to improve</h2>
+  <p class="sub">Drawn from what guests actually wrote, most important first</p>
+  <ol class="tips" id="tips"></ol>
+ </section>
+ <section id="replySec" hidden>
+  <h2>A reply you could post today</h2>
+  <p class="sub">To your worst unanswered review. Edit it, then post it from your Google Business Profile.</p>
+  <div class="box"><blockquote id="worstQ" style="margin-top:0"></blockquote><p class="reply" id="replyTxt"></p><button class="btn" id="copy" type="button">Copy reply</button></div>
+ </section>
+ <section>
+  <h2>Your 90-day target</h2>
+  <p class="sub">What success looks like by the next scorecard</p>
+  <div class="box"><ul class="goals" id="goals"></ul></div>
+ </section>
+ <div class="cta">
+  <h2>Want this every month?</h2>
+  <p>We track your reviews, draft replies, and send you a fresh scorecard each month. Free for the first month.</p>
+ </div>
+ <p class="note" id="note"></p>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY=864e5;
+const canon=x=>{x=String(x||'').trim();const l=x.toLowerCase();return !x?'Google':/google/.test(l)?'Google':/zomato/.test(l)?'Zomato':/swiggy/.test(l)?'Swiggy':x.slice(0,30)};
+const clamp=(x,a=0,b=100)=>Math.max(a,Math.min(b,x));
+const avg=a=>a.length?a.reduce((s,x)=>s+x.rating,0)/a.length:0;
+const pct=(n,d)=>d?Math.round(n/d*100):0;
+const fmtDate=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const fmtMonth=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'});
+const stars=r=>'★'.repeat(r)+'☆'.repeat(5-r);
+const clip=(t,n=180)=>{t=String(t||'').trim();return t.length>n?t.slice(0,n).replace(/\s+\S*$/,'')+'…':t};
+
+/* Complaint themes for the automatic suggestions, used when a prospect file has no hand-written ones */
+const THEMES=[
+ {k:'Wait time',re:/wait|slow|late|ages|took (so )?long|minutes|delay|no ?1 taking order|crowd/i,
+  t:'Cut the wait at busy times',d:n=>`${n} unhappy guests mentioned waiting. Tell guests the expected wait when they arrive, and take drinks orders straight away so the table isn't left empty-handed.`},
+ {k:'Price',re:/price|pricey|expensive|overpriced|over priced|cost|value|money|rate/i,
+  t:'Make the value obvious',d:n=>`${n} low reviews say it costs too much for what they got. Point guests to half portions, combos or a fixed-price lunch, and make sure portions look generous on the plate.`},
+ {k:'Food quality',re:/cold|stale|tasteless|bland|raw|undercooked|burnt|charred|dry|chewy|smell|odou?r|oily|salty|not fresh|average taste|below average/i,
+  t:'Check every plate before it leaves the kitchen',d:n=>`${n} low reviews describe food that was cold, stale, burnt or badly cooked. A quick pass check by one senior cook catches most of these.`},
+ {k:'Staff',re:/rude|attitude|ignored|unprofessional|nobody|no one|careless|behaviou?r/i,
+  t:'Brief the team on how guests are greeted',d:n=>`${n} low reviews are about how staff treated them. A short pre-shift reminder on greeting, checking back and handling complaints goes a long way.`},
+ {k:'Cleanliness',re:/dirty|clean|hygien|unhygienic|washroom|toilet|smell|cockroach|fly|flies/i,
+  t:'Fix the cleanliness complaints',d:n=>`${n} low reviews mention hygiene. Guests notice tables, cutlery and washrooms first; a visible cleaning checklist reassures them.`},
+ {k:'Order mistakes',re:/wrong|missing|different|forgot|mix ?up|not what/i,
+  t:'Read orders back to guests',d:n=>`${n} low reviews say the order was wrong. Reading the order back, and labelling takeaway bags, prevents most of these.`},
+ {k:'Delivery',re:/deliver|swiggy|zomato|packag|takeaway|take away|parcel|ordered (it )?at night/i,
+  t:'Protect delivery and takeaway quality',d:n=>`${n} low reviews are about food ordered out. Pack hot and cold items separately and give a number guests can call after hours.`},
+ {k:'Parking & space',re:/parking|seating|space|cramped|crowded|noisy|loud/i,
+  t:'Tell guests about parking and seating',d:n=>`${n} reviews mention parking, space or noise. Add parking tips and quieter time slots to your Google listing so guests arrive prepared.`},
+];
+const PRAISE=/amazing|awesome|best|delicious|tasty|great|must try|must-try|loved?|favourite|favorite|excellent/i;
+
+let data=null;
+
+function score(rv){
+ const ref=rv.reduce((m,v)=>Math.max(m,Date.parse(v.date)||0),0);
+ const recent=rv.filter(v=>ref-Date.parse(v.date)<90*DAY),prior=rv.filter(v=>ref-Date.parse(v.date)>=90*DAY&&ref-Date.parse(v.date)<270*DAY);
+ const a=avg(rv),low=rv.filter(v=>v.rating<=2),lowRep=low.filter(v=>v.replied).length,rep=rv.filter(v=>v.replied).length;
+ const ra=avg(recent),pa=prior.length>=5?avg(prior):null;
+ const parts=[
+  {name:'Star rating',w:40,s:clamp((a-1)/4*100),val:a.toFixed(1)+' ★',
+   txt:`Average of ${rv.length} reviews. Most guests skip places under 4.0.`},
+  {name:'Replying to reviews',w:25,s:clamp(pct(rep,rv.length)*.5+(low.length?pct(lowRep,low.length):100)*.5),val:pct(rep,rv.length)+'% answered',
+   txt:(low.length?`${lowRep} of ${low.length} unhappy (1 to 2 star) reviews got a reply.`:'No unhappy reviews to answer.')+(data.replySpeed?` Typical reply time: ${data.replySpeed}.`:'')},
+  {name:'Unhappy guests',w:20,s:clamp(100-pct(low.length,rv.length)*4),val:pct(low.length,rv.length)+'% are 1–2 ★',
+   txt:'Share of reviews with 1 or 2 stars. Under 5% is strong.'},
+  {name:'Recent trend',w:15,s:pa===null?clamp((ra-1)/4*100):clamp(60+(ra-pa)*80),val:recent.length?ra.toFixed(1)+' ★ lately':'–',
+   txt:pa===null?`Last 90 days, ${recent.length} reviews.`:`Last 90 days ${ra.toFixed(1)} ★ (${recent.length} reviews) vs ${pa.toFixed(1)} ★ the six months before.`},
+ ];
+ const total=Math.round(parts.reduce((s,p)=>s+p.s*p.w/100,0));
+ return {total,parts,low,ra,pa,recent};
+}
+const gradeOf=n=>n>=85?['Excellent','Guests love you and it shows. Keep it up.']:n>=70?['Good','Strong reviews, with a few easy wins left.']:n>=50?['Room to grow','Guests like the food, but a few fixable problems are costing you stars.']:n>=35?['Needs work','Some recurring problems are pulling the rating down.']:['Urgent','Reviews are hurting new-guest visits right now.'];
+
+function autoTips(rv,sc){
+ const tips=[],low=rv.filter(v=>v.rating<=3&&v.text);
+ const unanswered=sc.low.filter(v=>!v.replied);
+ if(unanswered.length){const q=unanswered.find(v=>v.text)||unanswered[0];
+  tips.push({title:`Reply to the ${unanswered.length} unhappy review${unanswered.length>1?'s':''} with no answer`,detail:'Future guests read how you respond more than the complaint itself. Apologise, say what you changed, and invite them back.',quote:q.text?q:null});}
+ const found=THEMES.map(t=>({t,m:low.filter(v=>t.re.test(v.text))})).filter(x=>x.m.length>=2).sort((a,b)=>b.m.length-a.m.length);
+ for(const x of found.slice(0,5))tips.push({title:x.t.t,detail:x.t.d(x.m.length),quote:x.m[0]});
+ if(sc.pa!==null&&sc.ra<sc.pa-0.15)tips.push({title:'Find out what changed recently',detail:`Your rating slipped from ${sc.pa.toFixed(1)} to ${sc.ra.toFixed(1)} in the last 90 days. Look at what changed in that time: staff, suppliers, menu or opening hours.`});
+ const blank=rv.filter(v=>!v.text.trim()).length;
+ if(pct(blank,rv.length)>=25)tips.push({title:'Ask happy guests to say what they loved',detail:`${pct(blank,rv.length)}% of reviews are stars with no words. A review that names a dish helps you show up when people search for it.`});
+ const happy=rv.filter(v=>v.rating>=4),hr=happy.filter(v=>v.replied).length;
+ if(happy.length&&pct(hr,happy.length)<50)tips.push({title:'Thank your happy reviewers too',detail:`Only ${pct(hr,happy.length)}% of 4 and 5 star reviews got a reply. A one-line thank you, using their name, makes regulars feel noticed.`});
+ const ref=rv.reduce((m,v)=>Math.max(m,Date.parse(v.date)||0),0),perMonth=sc.recent.length/3;
+ if(perMonth<15)tips.push({title:'Ask for a review at the bill',detail:`You got about ${Math.round(perMonth)} reviews a month lately. A small QR card with the bill, handed over by the server, often doubles that.`});
+ tips.push({title:'Answer every new review within a day',detail:'Fast replies tell Google and guests that someone is listening. Set aside ten minutes each morning.'});
+ tips.push({title:'Keep your Google listing fresh',detail:'Add new photos of your best dishes every month, and keep hours and menu up to date.'});
+ return tips.slice(0,8);
+}
+
+const PCOL={Google:'#4285f4',Zomato:'#e23744',Swiggy:'#fc8019'};
+const OTHER=['#8d6e63','#26a69a','#7e57c2'];
+const bar=(label,val,max,shown,col='var(--acc)')=>`<div class="row"><span>${esc(label)}</span><div class="track"><i style="width:${max?Math.max(3,val/max*100):0}%;background:${col}"></i></div><b>${esc(shown)}</b></div>`;
+const bars=(el,cols)=>{const mx=Math.max(1,...cols.map(c=>c.n));$(el).innerHTML=cols.map(c=>`<div><b>${c.n}</b><span>${c.n?c.a.toFixed(1)+' ★':'–'}</span><i style="height:${c.n/mx*70}%"></i><span>${esc(c.l)}</span></div>`).join('');};
+function extras(rv,sc){
+ const ref=new Date(rv.reduce((m,v)=>v.date>m?v.date:m,'')+'T12:00:00');
+ const ym=d=>d.slice(0,7);
+ const months=[2,1,0].map(k=>{const d=new Date(ref.getFullYear(),ref.getMonth()-k,15);const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');const m=rv.filter(v=>ym(v.date)===key);
+  return {l:d.toLocaleDateString('en-GB',{month:'short'}),n:m.length,a:avg(m)};});
+ bars('months',months);
+ const cur=ym(ref.toISOString().slice(0,10)),last=new Date(ref.getFullYear(),ref.getMonth()+1,0).getDate();
+ const weeks=[];for(let w=0;w*7<last;w++){const a=w*7+1,b=Math.min(last,a+6);const m=rv.filter(v=>ym(v.date)===cur&&+v.date.slice(8,10)>=a&&+v.date.slice(8,10)<=b);weeks.push({l:`${a}–${b}`,n:m.length,a:avg(m)});}
+ bars('weeks',weeks);
+ $('weeksTitle').textContent=ref.toLocaleDateString('en-GB',{month:'long'})+', week by week';
+ // platforms
+ const names=['Google','Zomato','Swiggy',...new Set(rv.map(v=>v.platform).filter(p=>!PCOL[p]))];
+ let oi=0;const ps=names.map(p=>{const m=rv.filter(v=>v.platform===p);return{p,n:m.length,a:avg(m),c:PCOL[p]||OTHER[oi++%3]}}).filter(x=>x.n||PCOL[x.p]);
+ $('split').innerHTML=ps.filter(x=>x.n).map(x=>`<i style="width:${x.n/rv.length*100}%;background:${x.c}" title="${esc(x.p)}"></i>`).join('');
+ $('plats').innerHTML=ps.map(x=>`<div><span class="dot" style="background:${x.c}"></span><span>${esc(x.p)}</span><span class="r">${x.n?`${pct(x.n,rv.length)}% · ${x.n} reviews · ${x.a.toFixed(1)} ★`:'not collected'}</span></div>`).join('');
+ const missing=ps.filter(x=>!x.n).map(x=>x.p);
+ $('platNote').textContent=missing.length?`${missing.join(' and ')} reviews aren't in this scorecard yet.`:'';
+ // improvement areas
+ const low=rv.filter(v=>v.rating<=3&&v.text);
+ const ar=THEMES.map(t=>({k:t.k,n:low.filter(v=>t.re.test(v.text)).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,6);
+ if(ar.length){$('areasSec').hidden=false;$('areas').innerHTML=ar.map(x=>bar(x.k,x.n,ar[0].n,x.n+'×','var(--bad)')).join('');}
+
+
+ // fix first, dishes, sample reply, target
+ const tipsList=(Array.isArray(data.suggestions)&&data.suggestions.length?data.suggestions:autoTips(rv,sc));
+ $('first').textContent=data.fixFirst||tipsList[0].title;$('firstBox').hidden=false;
+ const D=data.dishes;if(D&&(D.best||D.worst)){$('dishSec').hidden=false;
+  const li=a=>(a||[]).map(x=>`<li><b>${esc(x.name)}</b><span>${esc(x.note||'')}</span></li>`).join('')||'<li><span>None named</span></li>';
+  $('best').innerHTML=li(D.best);$('worst').innerHTML=li(D.worst);}
+ const un=rv.filter(v=>v.rating<=2&&!v.replied&&v.text).sort((a,b)=>a.rating-b.rating||b.text.length-a.text.length||b.date.localeCompare(a.date));
+ const SR=data.sampleReply,wq=SR&&SR.quote?SR.quote:un[0];
+ if(wq){$('replySec').hidden=false;
+  $('worstQ').innerHTML=`“${esc(clip(wq.text,220))}”<span>${stars(wq.rating)} · ${esc(wq.name||'Guest')} · ${esc(fmtDate(wq.date))}</span>`;
+  const first=String(wq.name||'').split(' ')[0]||'there';
+  const txt=SR&&SR.reply?SR.reply:`Dear ${first},\nWe're truly sorry about your visit. This is not the standard we hold ourselves to, and we've shared your feedback with our team so it doesn't happen again.\nWe'd love the chance to make it right. Please message us and your next meal is on us.\nTeam ${data.name}`;
+  $('replyTxt').textContent=txt;
+  $('copy').onclick=()=>{navigator.clipboard.writeText(txt).then(()=>{$('copy').textContent='Copied'},()=>{$('copy').textContent='Select the text to copy'})};}
+ const ra=sc.recent.length?sc.ra:avg(rv),tgt=Math.min(4.8,Math.round((ra+0.3)*10)/10);
+ const perMo=Math.max(1,Math.round(sc.recent.length/3)),lowN=sc.low.length,lowRep=sc.low.filter(v=>v.replied).length;
+ const goals=data.targets||[
+  {t:`Lift your recent rating from ${ra.toFixed(1)} ★ to ${tgt.toFixed(1)} ★`,d:'Measured on reviews from the next 90 days.'},
+  {t:'Reply to every 1 and 2 star review',d:`Right now ${lowRep} of ${lowN} have a reply.`},
+  {t:`Get ${Math.round(perMo*1.5)} reviews a month`,d:`Up from about ${perMo} a month lately, by asking at the bill.`},
+  {t:`Bring the score to ${Math.min(100,sc.total+15)} out of 100`,d:`It's ${sc.total} today.`}];
+ $('goals').innerHTML=goals.map(g=>`<li><span class="tick"></span><div><b>${esc(g.t)}</b><span style="color:var(--mut);font-size:13px">${esc(g.d)}</span></div></li>`).join('');
+ // star mix
+ $('mix').innerHTML=[5,4,3,2,1].map(r=>{const n=rv.filter(v=>v.rating===r).length;return bar(r+' ★',n,rv.length,pct(n,rv.length)+'%',r>=4?'var(--good)':r===3?'var(--mid)':'var(--bad)')}).join('');
+ $('mixSub').textContent=`${rv.filter(v=>v.rating===5).length} five-star and ${rv.filter(v=>v.rating<=2).length} one- or two-star reviews out of ${rv.length}`;
+ // repeat complaints: themes seen in 2 or more of the last 3 months
+ const rep=THEMES.map(t=>({k:t.k,m:months.filter((mo,i)=>{const d=new Date(ref.getFullYear(),ref.getMonth()-(2-i),15);const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');return low.some(v=>ym(v.date)===key&&t.re.test(v.text))}).map(m=>m.l)})).filter(x=>x.m.length>=2);
+ $('repeat').textContent=rep.length?'Repeat complaints, coming up month after month: '+rep.map(x=>`${x.k} (${x.m.join(', ')})`).join('; ')+'.':'No complaint came up in more than one of the last 3 months.';
+ // area comparison
+ const A=data.area;const comps=A&&Array.isArray(A.competitors)?A.competitors.filter(c=>c&&+c.rating):[];
+ if(comps.length){$('areaSec').hidden=false;
+  const ar2=comps.reduce((s,c)=>s+ +c.rating,0)/comps.length;
+  const mine=+data.googleRating||avg(rv);
+  const rows=[`<p class="muted" style="margin:0">Google rating</p>`,bar('You',mine,5,mine.toFixed(1)+' ★','var(--acc)'),bar('Area average',ar2,5,ar2.toFixed(1)+' ★','var(--mut)')];
+  const pm=comps.filter(c=>+c.perMonth);const myPm=months.reduce((s,m)=>s+m.n,0)/3;
+  let lead=mine>=ar2+0.05?`You're rated ${(mine-ar2).toFixed(1)} ★ above the area average.`:mine<=ar2-0.05?`You're ${(ar2-mine).toFixed(1)} ★ below the area average.`:'You match the area average.';
+  if(pm.length){const ap=pm.reduce((s,c)=>s+ +c.perMonth,0)/pm.length;const mx=Math.max(ap,myPm);
+   rows.push(`<p class="muted" style="margin:4px 0 0">Reviews per month</p>`,bar('You, per month',myPm,mx,Math.round(myPm)+''),bar('Area, per month',ap,mx,Math.round(ap)+''));
+   lead+=myPm<ap?` Nearby places get about ${Math.round(ap)} reviews a month, you get ${Math.round(myPm)}.`:` You get more reviews a month than nearby places (${Math.round(myPm)} vs ${Math.round(ap)}).`;}
+  $('area').innerHTML=rows.join('');$('areaLead').textContent=lead;
+  $('areaSub').textContent=`Google ratings of ${comps.length} similar restaurants nearby`+(A.label?` in ${A.label}`:'');
+  const all=[...comps.map(c=>+c.rating),mine].sort((a,b)=>b-a);const pos=all.indexOf(mine)+1;
+  $('rank').innerHTML=`<b>#${pos}</b><span>of ${all.length} nearby restaurants by Google rating</span>`;
+  $('areaWarn').hidden=!A.placeholder;
+  $('areaList').textContent='Compared with: '+comps.map(c=>`${c.name} ${(+c.rating).toFixed(1)} ★`).join(' · ');}
+}
+
+function render(){
+ const rv=data.reviews;
+ document.title=data.name+' · Review Scorecard';
+ $('biz').textContent=data.name;
+ $('loc').textContent=(data.location?data.location+' · ':'')+'Review scorecard';
+ const sc=score(rv),g=gradeOf(sc.total);
+ $('score').textContent=sc.total;
+ $('arc').setAttribute('stroke-dasharray',`${(sc.total/100*2*Math.PI*52).toFixed(1)} 400`);
+ $('grade').textContent=g[0];
+ $('summary').textContent=data.summary||g[1];
+ const dates=rv.map(v=>v.date).sort();
+ const pl=[...new Set(rv.map(v=>v.platform))],plats=pl.length>1?pl.slice(0,-1).join(', ')+' and '+pl[pl.length-1]:pl[0];
+ $('basis').textContent=`Based on ${rv.length} ${plats} reviews, ${fmtMonth(dates[0])} to ${fmtMonth(dates[dates.length-1])}`+(data.googleRating?`. Google shows ${data.googleRating.toFixed(1)} ★ from ${data.googleReviewCount.toLocaleString('en-IN')} reviews.`:'.');
+ $('parts').innerHTML=sc.parts.map(p=>{const c=p.s>=75?'var(--good)':p.s>=50?'var(--mid)':'var(--bad)';
+  return `<div class="part"><div class="row"><span>${esc(p.name)} <span style="color:var(--mut);font-weight:400">· ${p.w}%</span></span><b>${esc(p.val)}</b></div><div class="track"><i style="width:${Math.max(3,p.s)}%;background:${c}"></i></div><p>${esc(p.txt)}</p></div>`}).join('');
+ extras(rv,sc);
+ if(Array.isArray(data.loves)&&data.loves.length){$('lovesSec').hidden=false;$('loves').innerHTML=data.loves.slice(0,5).map(x=>`<span>${esc(x)}</span>`).join('');}
+ const tips=(Array.isArray(data.suggestions)&&data.suggestions.length?data.suggestions:autoTips(rv,sc)).slice(0,10);
+ $('tipsTitle').textContent=`${tips.length} things to improve`;
+ $('tips').innerHTML=tips.map(t=>{const q=t.quote;
+  return `<li><h3>${esc(t.title)}</h3><p>${esc(t.detail)}</p>${q&&q.text?`<blockquote>“${esc(clip(q.text))}”<span>${stars(q.rating)} · ${esc(q.name||'Guest')} · ${esc(fmtDate(q.date))}</span></blockquote>`:''}</li>`}).join('');
+ $('note').textContent=data.real?`Built from public reviews of ${data.name}. The score is our own measure, not a Google rating.`:'All names, reviews and numbers on this page are fictional sample data.';
+}
+
+const normalize=j=>{const list=Array.isArray(j)?j:j.reviews;
+ if(!Array.isArray(list)||!list.length)throw new Error('no reviews');
+ const reviews=list.filter(v=>v&&v.date&&!isNaN(Date.parse(v.date))&&v.rating).map(v=>({date:String(v.date).slice(0,10),rating:Math.round(+v.rating),platform:canon(v.platform),name:String(v.name||'Guest'),text:String(v.text||''),replied:!!v.replied}));
+ return {...(Array.isArray(j)?{}:j),name:String((j.name||'Your restaurant')).slice(0,60),reviews};};
+const qs=new URLSearchParams(location.search);
+const slug=(qs.get('p')||'example').toLowerCase().trim();
+let preview=null;try{if(qs.get('preview')==='1')preview=localStorage.getItem('rd-preview')}catch(e){}
+const fail=()=>{$('biz').textContent='Scorecard not found';$('summary').textContent='Check the link you were sent.';};
+if(preview){try{data=normalize(JSON.parse(preview));render()}catch(e){fail()}}
+else if(/^[a-z0-9-]{1,60}$/.test(slug)){
+ fetch('prospects/'+slug+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+ .then(j=>{data=normalize(j);render()}).catch(fail);
+}else fail();
+}
+</script>
+</body>
+</html>

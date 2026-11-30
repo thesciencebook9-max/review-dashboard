@@ -3,283 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Café Review Dashboard</title>
-<meta name="description" content="A preview of your café's review dashboard, built with sample data.">
-<meta property="og:title" content="Your café review dashboard">
-<meta property="og:description" content="See your ratings, what guests talk about and which reviews need a reply, in one place.">
+<title>Competitor Card</title>
+<meta name="description" content="How your restaurant's reviews compare with the places nearby.">
+<meta property="og:title" content="How you compare with nearby restaurants">
 <style>
-/* VOICE work: a café owner's phone dashboard, shown in a sales pitch
-   IDEA the receipt-and-espresso world of a café counter: a dark espresso band holding the score, white tickets below
-   PICTURE rating trend line over review-volume bars, live with the period switch
-   COLOUR espresso brown band, white ground, coral accent; green and red only for praise and complaints
-   TYPE Outfit display + Inter text
-   LAYOUT phone: band with score and KPIs, trend, themes, reviews, actions, bottom tab bar; laptop: two columns */
-:root{color-scheme:light dark;--bg:#ffffff;--ink:#1d140f;--mut:#6b5d55;--line:#ece2db;--card:#faf6f3;--brew:#3a2418;--acc:#e0532f;--good:#1d8656;--bad:#cf3d26;--star:#f2a71b;--bar:#e9dcd3}
-@media(prefers-color-scheme:dark){:root{--bg:#14100d;--ink:#f4ece6;--mut:#b4a79e;--line:#33271f;--card:#1d1612;--brew:#24160f;--acc:#ff7650;--good:#4fc48e;--bad:#ff7a5c;--bar:#3a2c23}}
+/* VOICE a quiet, exact one-card comparison a restaurant owner reads in thirty seconds
+   IDEA a printed league table: one line per restaurant, yours in ink, theirs in grey
+   PICTURE a rating ladder, every nearby place a dot on one scale
+   COLOUR white card, near-black ink, one coral accent for "you"; night is the same in reverse
+   TYPE Inter throughout, tabular figures
+   LAYOUT one column, max 520px: header, rank, ladder, table, three moves */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ef,#0f0e0d);--card:light-dark(#fff,#1a1917);--ink:light-dark(#151413,#f2efeb);--mut:light-dark(#7a756f,#9c968f);--line:light-dark(#e8e4df,#2c2a27);--acc:light-dark(#e0532f,#ff7650);--good:light-dark(#1d8656,#4fc48e);--bad:light-dark(#cf3d26,#ff7a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip;padding-bottom:76px}
-h1,h2,.big{font-family:Outfit,ui-rounded,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
-h2{font-size:20px;font-weight:700;margin-bottom:4px}
-.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
-.band{padding:20px max(5vw,16px) 24px;background:var(--brew);color:#fbf3ec}
-.wrap{max-width:1040px;margin:0 auto}
-.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-h1{font-size:clamp(28px,7vw,40px);font-weight:700;outline:none;border-radius:6px}
-h1:focus-visible{box-shadow:0 0 0 2px var(--acc)}
-.loc{color:#d9c6b8;font-size:14px;margin:4px 0 0}
-.seg{display:flex;background:#ffffff1a;border-radius:12px;padding:3px}
-.seg button{all:unset;cursor:pointer;min-height:38px;padding:0 14px;border-radius:9px;font-size:14px;font-weight:600;color:#e8d8cc;display:flex;align-items:center}
-.seg button[aria-pressed=true]{background:#fbf3ec;color:#3a2418}
-.seg button:focus-visible{outline:2px solid var(--acc)}
-.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 24px;align-items:end;margin-top:22px}
-.big{font-size:clamp(64px,18vw,88px);font-weight:700}
-.stars{color:var(--star);font-size:20px;letter-spacing:2px}
-.delta{font-weight:600;font-size:15px;white-space:nowrap}
-.up{color:#7fe0ad}.dn{color:#ff9a80}
-.find{font-size:17px;line-height:1.4;color:#fbf3ec;margin:0;max-width:34em;grid-column:1/-1}
-.kpis{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.kpi{background:#ffffff14;border-radius:14px;padding:12px}
-.kpi b{display:block;font:700 24px Outfit,system-ui,-apple-system,sans-serif;white-space:nowrap}
-.kpi span{font-size:13px;color:#d9c6b8}
-main{padding:8px max(5vw,16px) 24px}
-.grid{display:grid;gap:14px}
-section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin-top:14px}
-.fig{position:relative;height:220px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-svg text{font:13px Inter,system-ui,-apple-system,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--card);stroke-width:4px}
-.row{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px;margin:7px 0}
-.row .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mut)}
-.track{height:10px;border-radius:5px;background:var(--bar);overflow:hidden}
-.track i{display:block;height:100%;background:var(--acc);border-radius:5px}
-.plat{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;font-size:15px}
-.plat div{padding:8px 0;border-bottom:1px solid var(--line)}
-.plat .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.th{display:grid;grid-template-columns:minmax(0,1fr) 6.6em minmax(0,1fr);gap:8px;align-items:center;font-size:14px;margin:9px 0}
-.th .l,.th .r{height:22px;display:flex;align-items:center;font-size:13px;font-weight:600;white-space:nowrap}
-.th .l{justify-content:flex-end}
-.th .l i,.th .r i{display:block;height:100%;border-radius:5px}
-.th .l i{background:var(--bad);margin-left:6px}.th .r i{background:var(--good);margin-right:6px}
-.th .nm{text-align:center;font-weight:600}
-.legend{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
-.chip{all:unset;cursor:pointer;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);font-size:14px;font-weight:500;display:flex;align-items:center;background:var(--bg)}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.rev{border-top:1px solid var(--line);padding:14px 0}
-.rev:first-of-type{border-top:0}
-.rh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
-.rh b{font-weight:600}.rh .m{color:var(--mut);font-size:13px}
-.rev .stars{font-size:15px}
-.rev p{margin:6px 0 8px}
-.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:8px;margin:0 4px 4px 0}
-.tag.g{background:#1d86562a;background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
-.tag.b{background:#cf3d262a;background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
-.need{color:var(--bad);font-weight:600;font-size:13px}
-.done{color:var(--good);font-weight:600;font-size:13px}
-.acts{display:flex;flex-wrap:wrap;gap:8px}
-.btn{all:unset;cursor:pointer;min-height:40px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;background:var(--bg);border:1px solid var(--line)}
-.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
-textarea{width:100%;font:16px/1.45 Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
-ol{margin:0;padding-left:20px}ol li{margin:8px 0}
-.note{font-size:13px;color:var(--mut);margin-top:18px}
-details summary{cursor:pointer;font-weight:600;min-height:32px}
-code{font-size:13px;overflow-wrap:anywhere}
-.err{color:var(--bad);font-size:14px}
-nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
-nav a{color:var(--mut);text-decoration:none;font-size:13px;font-weight:600;min-height:56px;display:flex;align-items:center;justify-content:center}
-nav a:focus-visible{outline:2px solid var(--acc)}
-@media(min-width:760px){body{padding-bottom:0}nav{display:none}.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid .wide{grid-column:1/-1}.hero{grid-template-columns:auto minmax(0,1fr) minmax(0,1.2fr)}.find{grid-column:auto}.kpis{grid-column:auto}.fig{height:260px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums;padding:clamp(12px,4vw,40px) 12px}
+.card{max-width:520px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,5vw,32px)}
+.k{font-size:13px;color:var(--mut);margin:0}
+h1{font-size:clamp(24px,6vw,30px);line-height:1.1;letter-spacing:-.02em;margin:4px 0 0;text-wrap:balance}
+.rank{display:flex;align-items:baseline;gap:12px;margin:22px 0 4px}
+.rank b{font-size:clamp(52px,15vw,68px);line-height:1;letter-spacing:-.04em;font-weight:700}
+.rank span{color:var(--mut);font-size:15px;line-height:1.3}
+.verdict{margin:0;font-size:16px}
+.warn{margin:16px 0 0;padding:8px 12px;border-radius:10px;background:light-dark(#fff3cd,#3a2f0b);color:light-dark(#664d03,#f3d27a);font-size:13px;font-weight:600}
+.ladder{position:relative;height:84px;margin:26px 6px 6px}
+.ladder .axis{position:absolute;left:0;right:0;top:40px;height:2px;background:var(--line)}
+.ladder .tick{position:absolute;top:48px;font-size:12px;color:var(--mut);transform:translateX(-50%)}
+.dot{position:absolute;top:34px;width:14px;height:14px;border-radius:50%;background:var(--mut);transform:translateX(-50%);border:2px solid var(--card)}
+.dot.me{background:var(--acc);width:18px;height:18px;top:32px}
+.lab{position:absolute;font-size:12px;white-space:nowrap;transform:translateX(-50%);color:var(--mut)}
+.lab.me{top:4px;color:var(--acc);font-weight:700;font-size:13px}
+.lab.avg{top:64px}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+th{font-weight:500;color:var(--mut);font-size:12px;text-align:right;padding:0 0 8px 8px}
+th:first-child{text-align:left;padding-left:0}
+td{padding:9px 0 9px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+td:first-child{text-align:left;padding-left:0;white-space:normal}
+tr.me td{color:var(--acc);font-weight:700}
+tr.avg td{color:var(--mut);font-style:italic}
+.up{color:var(--good)}.dn{color:var(--bad)}
+h2{font-size:15px;margin:26px 0 8px}
+ol{margin:0;padding:0;list-style:none;counter-reset:m;display:grid;gap:12px}
+ol li{counter-increment:m;display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px}
+ol li::before{content:counter(m);color:var(--acc);font-weight:700}
+ol b{display:block}ol span{color:var(--mut);font-size:14px}
+.foot{margin:24px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+@media(max-width:400px){.hide-s{display:none}}
 </style>
 </head>
 <body>
-<header class="band" id="overview">
- <div class="wrap">
-  <div class="top">
-   <div><h1 id="biz" contenteditable="true" spellcheck="false" aria-label="Business name, tap to edit">Copper Kettle Café</h1>
-   <p class="loc" id="loc">Review dashboard · free trial preview with sample data</p></div>
-   <div class="seg" role="group" aria-label="Period">
-    <button id="p7" data-p="7">7 days</button><button id="p30" data-p="30" aria-pressed="true">30 days</button><button id="p90" data-p="90">90 days</button>
-   </div>
-  </div>
-  <div class="hero">
-   <div><div class="big" id="avg">4.4</div><div class="stars" id="avgStars" aria-hidden="true"></div><div class="delta" id="delta"></div></div>
-   <p class="find" id="finding"></p>
-   <div class="kpis" id="kpis"></div>
-  </div>
- </div>
-</header>
-<main class="wrap">
- <div class="grid">
-  <section class="wide">
-   <h2 id="trendTitle">Rating trend</h2>
-   <p class="sub">Average star rating (line) and number of reviews (bars)</p>
-   <div class="fig"><svg id="trend" role="img" aria-label="Rating trend chart"></svg></div>
-  </section>
-  <section>
-   <h2>Star breakdown</h2><p class="sub" id="distSub"></p>
-   <div id="dist"></div>
-  </section>
-  <section>
-   <h2>By platform</h2><p class="sub">Average rating and review count this period</p>
-   <div class="plat" id="plat"></div>
-  </section>
-  <section class="wide" id="themes">
-   <h2 id="themeTitle">What guests talk about</h2>
-   <p class="sub">Mentions in complaints (1 to 3 stars) and praise (4 to 5 stars)</p>
-   <div class="legend"><span>Complaints</span><span>Praise</span></div>
-   <div id="th"></div>
-  </section>
-  <section class="wide" id="reviews">
-   <h2>Latest reviews</h2><p class="sub" id="revSub"></p>
-   <div class="chips" role="group" aria-label="Filter reviews">
-    <button class="chip" id="fAll" data-f="all" aria-pressed="true">All</button>
-    <button class="chip" id="fNeed" data-f="need">Needs reply</button>
-    <button class="chip" id="fLow" data-f="low">1 to 3 stars</button>
-   </div>
-   <div id="feed"></div>
-  </section>
-  <section class="wide" id="actions">
-   <h2>What to do this week</h2><p class="sub">Generated from this period's reviews</p>
-   <ol id="todo"></ol>
-  </section>
- </div>
- <p class="note">All names, reviews and numbers on this page are fictional sample data.</p>
- <details>
-  <summary>Use your own reviews</summary>
-  <p class="sub">Paste a JSON array, one object per review: <code>{"date":"2026-11-20","rating":4,"platform":"Google","name":"Priya S.","text":"Great coffee","replied":false}</code>. Themes are picked up from keywords in the text.</p>
-  <textarea id="paste" rows="6" aria-label="Reviews JSON"></textarea>
-  <div class="acts"><button class="btn pri" id="load">Load reviews</button><button class="btn" id="reset">Back to sample data</button></div>
-  <p class="err" id="err" role="status"></p>
- </details>
-</main>
-<nav aria-label="Sections"><a href="#overview">Overview</a><a href="#themes">Themes</a><a href="#reviews">Reviews</a><a href="#actions">Actions</a></nav>
+<article class="card">
+ <p class="k" id="k">Competitor card</p>
+ <h1 id="biz">Loading…</h1>
+ <div class="rank"><b id="pos">–</b><span id="of"></span></div>
+ <p class="verdict" id="verdict"></p>
+ <p class="warn" id="warn" hidden>Draft: competitor figures are placeholders until real nearby data is added.</p>
+ <div class="ladder" id="ladder" aria-hidden="true"></div>
+ <table>
+  <thead><tr><th>Restaurant</th><th>Rating</th><th class="hide-s">Reviews</th><th>Reviews/mo</th><th>Replies</th></tr></thead>
+  <tbody id="rows"></tbody>
+ </table>
+ <h2>Three moves to close the gap</h2>
+ <ol id="moves"></ol>
+ <p class="foot" id="foot"></p>
+</article>
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const st=r=>'★'.repeat(r)+'☆'.repeat(5-r);
 const DAY=864e5;
-let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const NAMES=['Aarav M.','Priya S.','Rohan K.','Sneha P.','Kabir D.','Meera J.','Arjun R.','Ishita B.','Dev N.','Ananya G.','Neha T.','Vikram L.','Sara F.','Tanvi C.','Rahul V.','Zoya A.','Kunal H.','Riya W.'];
-const POOL={
-5:['Best cold coffee in the area, and the staff remembered my order.','Lovely quiet corner to work from. Fast Wi-Fi and the cappuccino was spot on.','The masala omelette and bun maska were fresh and hot. Back on Sunday for sure.','Great value for the portion sizes and a really friendly team.','Spotless tables and such a calm vibe in the evening.','Their filter coffee and banana cake are worth the trip.'],
-4:['Good food and strong coffee. Nice place to catch up with friends.','Tasty sandwiches and quick, polite service.','Pretty interior and good music. Desserts were lovely.','Solid latte, fair prices. Would come again.'],
-3:['Coffee was fine but we waited 25 minutes for two pancakes.','Average experience. Our table was not cleaned when we sat down.','Food was okay but a bit pricey for the size.','Nice vibe, but service was slow on a weekday.'],
-2:['Order came out wrong and nobody from the staff checked on us.','Cold fries and a watery latte. Expected better for the price.','Waited ages for the bill and the place was too loud.'],
-1:['Waited 40 minutes on a Saturday and the staff seemed overwhelmed.','Found the washroom and tables dirty. Food was cold.']};
-const PLATS=['Google','Zomato','Swiggy','TripAdvisor'];
-const THEMES={'Coffee':/coffee|latte|cappuccino|espresso|chai|tea/i,'Food':/food|omelette|sandwich|pancake|fries|dessert|bun|cake|biryani|meal/i,'Service':/staff|service|team|waiter|nobody|polite|remembered/i,'Wait time':/wait|ages|slow|minutes|quick/i,'Ambience':/vibe|quiet|loud|corner|ambience|music|wi-fi|interior|calm/i,'Price':/price|pricey|value|cheap|expensive|fair/i,'Cleanliness':/clean|spotless|dirty|washroom/i};
-const WORD={'Coffee':'coffee','Food':'food','Service':'service','Wait time':'wait','Ambience':'atmosphere','Price':'value','Cleanliness':'cleanliness'};
-const makeSample=()=>{seed=11;const out=[];const now=new Date('2026-11-29T12:00:00');
- for(let i=0;i<330;i++){const ago=Math.floor(rnd()*180);const q=rnd()*.9+(180-ago)/180*.14;
-  const r=q>.5?5:q>.3?4:q>.19?3:q>.09?2:1;const L=POOL[r];
-  out.push({date:new Date(now-ago*DAY).toISOString().slice(0,10),rating:r,platform:PLATS[Math.floor(rnd()**1.7*4)],name:NAMES[Math.floor(rnd()*NAMES.length)],text:L[Math.floor(rnd()*L.length)],replied:ago>3&&rnd()<(r<=3?.5:.75)});}
- return out.sort((a,b)=>b.date.localeCompare(a.date));};
-const S={period:30,filter:'all',data:makeSample(),open:null};
-const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const biz=$('biz');
-let fromUrl='';try{fromUrl=(new URLSearchParams(location.search).get('cafe')||'').trim().slice(0,60)}catch(e){}
-if(fromUrl)biz.textContent=fromUrl;else{const saved=store.get('rd-biz');if(saved)biz.textContent=saved;}
-const setTitle=()=>{document.title=(biz.textContent.trim()||'Café')+' · Review Dashboard'};setTitle();
-const bizName=()=>biz.textContent.trim()||'our café';
-const themesOf=t=>Object.keys(THEMES).filter(k=>THEMES[k].test(t||''));
-const avg=a=>a.length?a.reduce((s,x)=>s+x.rating,0)/a.length:0;
-const pct=(n,d)=>d?Math.round(n/d*100):0;
-const draft=v=>{const first=String(v.name).split(' ')[0];const th=themesOf(v.text);
- if(v.rating>=4){const t=th.find(x=>x!=='Wait time');return `Thank you, ${first}! We're so glad you enjoyed the ${t?WORD[t]:'visit'}. See you again soon. Team ${bizName()}`;}
- return `Hi ${first}, we're sorry about the ${th[0]?WORD[th[0]]:'experience'} on your visit. That isn't the standard we aim for. Please message us so we can make it right next time. Team ${bizName()}`;};
-const prep=()=>{const ref=S.data.reduce((m,v)=>Math.max(m,Date.parse(v.date)||0),0);
- return S.data.map((v,i)=>({...v,i,rating:Math.min(5,Math.max(1,Math.round(+v.rating)||1)),ago:Math.floor((ref-Date.parse(v.date))/DAY)}));};
-let cur=[],buckets=[];
-const render=()=>{const P=S.period,all=prep();
- cur=all.filter(v=>v.ago<P);const prev=all.filter(v=>v.ago>=P&&v.ago<2*P);
- const a=avg(cur),pa=avg(prev),d=a-pa;
- $('avg').textContent=cur.length?a.toFixed(1):'–';$('avgStars').textContent=st(Math.round(a)||0);
- $('delta').className='delta '+(d>=0?'up':'dn');
- $('delta').textContent=prev.length&&cur.length?`${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(2)} vs previous ${P} days`:'No earlier data';
- const low=cur.filter(v=>v.rating<=3);const need=low.filter(v=>!v.replied);
- const tc={};for(const k in THEMES)tc[k]={b:0,g:0};
- for(const v of cur)for(const t of themesOf(v.text))tc[t][v.rating>=4?'g':'b']++;
- const keys=Object.keys(tc).sort((x,y)=>(tc[y].b+tc[y].g)-(tc[x].b+tc[x].g));
- const topBad=[...keys].sort((x,y)=>tc[y].b-tc[x].b)[0],topGood=[...keys].sort((x,y)=>tc[y].g-tc[x].g)[0];
- $('finding').textContent=cur.length?`Guests love the ${WORD[topGood]}. ${topBad} is the most common complaint, in ${tc[topBad].b} of ${low.length} unhappy reviews.`:'No reviews in this period.';
- const rep=cur.filter(v=>v.replied).length;
- $('kpis').innerHTML=[[cur.length,'Reviews',`${cur.length-prev.length>=0?'+':''}${cur.length-prev.length} vs before`],[pct(rep,cur.length)+'%','Replied to',`${need.length} unhappy waiting`],[pct(cur.length-low.length,cur.length)+'%','4 or 5 stars','of all reviews']]
-  .map(k=>`<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}<br>${esc(k[2])}</span></div>`).join('');
- const n=P===7?7:P===30?10:13,sz=P/n;buckets=[];
- for(let i=0;i<n;i++){const lo=P-(i+1)*sz,hi=P-i*sz;const b=cur.filter(v=>v.ago>=lo&&v.ago<hi);buckets.push({c:b.length,a:b.length?avg(b):null});}
- $('trendTitle').textContent=d>=0?`Rating is up over the last ${P} days`:`Rating dipped over the last ${P} days`;
- drawTrend();
- $('distSub').textContent=`${cur.length} reviews in the last ${P} days`;
- $('dist').innerHTML=[5,4,3,2,1].map(r=>{const c=cur.filter(v=>v.rating===r).length,p=pct(c,cur.length);return `<div class="row"><span>${r} star${r>1?'s':''}</span><div class="track"><i style="width:${p}%"></i></div><span class="n">${p}%</span></div>`}).join('');
- const plats=[...new Set(cur.map(v=>String(v.platform)))].map(p=>{const s=cur.filter(v=>String(v.platform)===p);return{p,a:avg(s),c:s.length}}).sort((x,y)=>y.c-x.c);
- $('plat').innerHTML=plats.map(x=>`<div>${esc(x.p)}</div><div class="num">${x.a.toFixed(1)} <span style="color:var(--star)">★</span></div><div class="num" style="color:var(--mut)">${x.c} reviews</div>`).join('')||'<div>No reviews</div>';
- const mx=Math.max(1,...keys.map(k=>Math.max(tc[k].b,tc[k].g)));
- $('th').innerHTML=keys.filter(k=>tc[k].b+tc[k].g).map(k=>`<div class="th"><div class="l">${tc[k].b}<i style="width:${tc[k].b/mx*85}%"></i></div><div class="nm">${esc(k)}</div><div class="r"><i style="width:${tc[k].g/mx*85}%"></i>${tc[k].g}</div></div>`).join('');
- $('themeTitle').textContent=cur.length?`${topGood} wins praise, ${topBad.toLowerCase()} draws complaints`:'What guests talk about';
- renderFeed();
- const worst=[...plats].filter(x=>x.c>=3).sort((x,y)=>x.a-y.a)[0];
- const todo=[];
- if(need.length)todo.push(`Reply to the ${need.length} unhappy review${need.length>1?'s':''} still waiting. Use the filter above for drafted replies.`);
- if(tc[topBad]&&tc[topBad].b)todo.push(`Work on ${topBad.toLowerCase()}: it came up in ${tc[topBad].b} complaint${tc[topBad].b>1?'s':''} this period.`);
- if(worst&&plats.length>1)todo.push(`${worst.p} is your lowest-rated platform at ${worst.a.toFixed(1)} stars. Check recent reviews there first.`);
- if(topGood&&tc[topGood].g)todo.push(`Feature your ${WORD[topGood]} in posts and menus: it earned ${tc[topGood].g} mentions in 4 and 5 star reviews.`);
- $('todo').innerHTML=todo.map(t=>`<li>${esc(t)}</li>`).join('')||'<li>Nothing urgent this period.</li>';
-};
-const rel=g=>g===0?'today':g===1?'yesterday':g<30?`${g} days ago`:`${Math.round(g/30)} mo ago`;
-const renderFeed=()=>{const f=S.filter;const L=cur.filter(v=>f==='all'||(f==='need'?v.rating<=3&&!v.replied:v.rating<=3));
- $('revSub').textContent=`Showing ${Math.min(8,L.length)} of ${L.length}`;
- $('feed').innerHTML=L.slice(0,8).map(v=>{const th=themesOf(v.text);const open=S.open===v.i;
-  return `<div class="rev"><div class="rh"><b>${esc(v.name)}</b><span class="stars" aria-label="${v.rating} stars">${st(v.rating)}</span><span class="m">${esc(v.platform)} · ${rel(v.ago)}</span></div>
-  <p>${esc(v.text)}</p><div>${th.map(t=>`<span class="tag ${v.rating>=4?'g':'b'}">${esc(t)}</span>`).join('')}</div>
-  <div class="acts" style="align-items:center;margin-top:6px">${v.replied?'<span class="done">Replied</span>':`${v.rating<=3?'<span class="need">Needs reply</span>':''}<button class="btn" data-open="${v.i}">${open?'Hide reply':'Draft reply'}</button>`}</div>
-  ${open&&!v.replied?`<textarea id="dr${v.i}" rows="3" aria-label="Draft reply">${esc(draft(v))}</textarea><div class="acts"><button class="btn pri" data-copy="${v.i}">Copy reply</button><button class="btn" data-done="${v.i}">Mark as replied</button></div>`:''}</div>`}).join('')||'<p class="sub">No reviews match this filter.</p>';};
-const drawTrend=()=>{const s=$('trend');const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
- const m={l:30,r:40,t:14,b:26},iw=W-m.l-m.r,ih=H-m.t-m.b,n=buckets.length;
- const vals=buckets.filter(b=>b.a!==null).map(b=>b.a);const lo=Math.min(3,Math.floor(Math.min(5,...vals)*2)/2),hi=5;
- const x=i=>m.l+(i+.5)*iw/n,y=v=>m.t+(hi-v)/(hi-lo)*ih*.72;const cm=Math.max(1,...buckets.map(b=>b.c));
- const bw=Math.max(4,iw/n*.55);let g='';
- for(let v=lo;v<=hi+.01;v+=hi-lo>1.5?1:.5)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v.toFixed(1)}</text>`;
- buckets.forEach((b,i)=>{const h=b.c/cm*ih*.24;g+=`<rect x="${x(i)-bw/2}" y="${m.t+ih-h}" width="${bw}" height="${h}" rx="3" fill="var(--bar)"/>`;});
- const pts=buckets.map((b,i)=>b.a===null?null:[x(i),y(b.a)]).filter(Boolean);
- if(pts.length){g+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
-  g+=pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="var(--acc)"/>`).join('');
-  const lp=pts[pts.length-1],lb=buckets.filter(b=>b.a!==null).pop();g+=`<text x="${lp[0]+8}" y="${lp[1]+4}" style="fill:var(--ink);font-weight:600">${lb.a.toFixed(1)}</text>`;}
- g+=`<text x="${m.l}" y="${H-6}">${S.period} days ago</text><text x="${W-m.r}" y="${H-6}" text-anchor="end">Now</text>`;
- s.innerHTML=g;};
-const ro=new ResizeObserver(drawTrend);ro.observe($('trend'));
-document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{S.period=+b.dataset.p;S.open=null;document.querySelectorAll('.seg button').forEach(o=>o.setAttribute('aria-pressed',o===b));render();}));
-document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{S.filter=b.dataset.f;S.open=null;document.querySelectorAll('.chip').forEach(o=>o.setAttribute('aria-pressed',o===b));renderFeed();}));
-$('feed').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
- if(t.dataset.open){const i=+t.dataset.open;S.open=S.open===i?null:i;renderFeed();}
- else if(t.dataset.copy){const ta=$('dr'+t.dataset.copy);const done=()=>{t.textContent='Copied';setTimeout(()=>t.textContent='Copy reply',1500)};
-  try{navigator.clipboard.writeText(ta.value).then(done,()=>{ta.select();t.textContent='Press copy on your keyboard'})}catch(x){ta.select();t.textContent='Press copy on your keyboard'}}
- else if(t.dataset.done){S.data[+t.dataset.done].replied=true;S.open=null;render();}});
-biz.addEventListener('input',()=>{setTitle();if(!fromUrl)store.set('rd-biz',biz.textContent.trim())});
-biz.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();biz.blur();}});
-const normalize=a=>{if(!Array.isArray(a)||!a.length)throw new Error('Expected a list of reviews.');
- if(a.some(v=>!v||!v.date||isNaN(Date.parse(v.date))||!v.rating))throw new Error('Every review needs a valid date and rating.');
- return a.map(v=>({date:String(v.date),rating:+v.rating,platform:String(v.platform||'Other'),name:String(v.name||'Guest'),text:String(v.text||''),replied:!!v.replied}));};
-let base=null;
-$('load').addEventListener('click',()=>{try{const a=JSON.parse($('paste').value);
- S.data=normalize(a);S.open=null;$('err').textContent=`Loaded ${a.length} reviews.`;render();}
- catch(x){$('err').textContent='Could not read that: '+x.message;}});
-$('reset').addEventListener('click',()=>{S.data=base?base.slice():makeSample();S.open=null;$('err').textContent='Sample data restored.';render();});
-const slug=(()=>{try{return(new URLSearchParams(location.search).get('p')||'').toLowerCase().trim()}catch(e){return''}})();
-const usePreview=/[?&]preview=1/.test(location.search)&&store.get('rd-preview');
-const applyProspect=j=>{
-  const list=Array.isArray(j)?j:j.reviews;S.data=normalize(list);base=S.data.map(v=>({...v}));
-  if(j.name&&!fromUrl){biz.textContent=String(j.name).slice(0,60);fromUrl=biz.textContent;setTitle();}
-  if(j.location)$('loc').textContent=String(j.location).slice(0,80)+' · review dashboard preview';
-  if(j.real)document.querySelector('.note').textContent='Built from public reviews of '+biz.textContent+'. Reply drafts are suggestions only.';
-  const dt=document.querySelector('details');if(dt)dt.hidden=true;};
-if(usePreview){try{applyProspect(JSON.parse(usePreview))}catch(e){}render();}
+const avgOf=(a,k)=>{const v=a.map(x=>+x[k]).filter(x=>x>0||x===0&&k==='replyRate');return v.length?v.reduce((s,x)=>s+x,0)/v.length:null};
+const fmt={rating:x=>x==null?'–':x.toFixed(1)+' ★',reviews:x=>x==null?'–':Math.round(x).toLocaleString('en-IN'),perMonth:x=>x==null?'–':Math.round(x)+'',replyRate:x=>x==null?'–':Math.round(x)+'%'};
+const ord=n=>n+(n%10===1&&n%100!==11?'st':n%10===2&&n%100!==12?'nd':n%10===3&&n%100!==13?'rd':'th');
+
+function mine(d){
+ const rv=(d.reviews||[]).filter(v=>v&&v.date&&+v.rating);
+ const ref=rv.reduce((m,v)=>Math.max(m,Date.parse(v.date)||0),0);
+ const recent=rv.filter(v=>ref-Date.parse(v.date)<90*DAY);
+ const avg=rv.length?rv.reduce((s,v)=>s+ +v.rating,0)/rv.length:null;
+ return {name:d.name,me:true,rating:+d.googleRating||avg,reviews:+d.googleReviewCount||rv.length,
+  perMonth:recent.length/3,replyRate:rv.length?rv.filter(v=>v.replied).length/rv.length*100:null,rv};
+}
+function autoMoves(me,av){
+ const m=[];
+ if(av.rating!=null&&me.rating<av.rating)m.push({title:'Fix the most common complaint',detail:`You're ${(av.rating-me.rating).toFixed(1)} ★ behind the area. Your 1 and 2 star reviews show what to fix first.`});
+ if(av.replyRate!=null&&me.replyRate<av.replyRate)m.push({title:'Reply to more reviews',detail:`You answer ${Math.round(me.replyRate)}% of reviews, nearby places answer ${Math.round(av.replyRate)}%.`});
+ if(av.perMonth!=null&&me.perMonth<av.perMonth)m.push({title:'Ask for a review at the bill',detail:`You get about ${Math.round(me.perMonth)} reviews a month, nearby places get ${Math.round(av.perMonth)}.`});
+ m.push({title:'Reply to every new review within a day',detail:'Fast replies show guests and Google that someone is listening.'});
+ m.push({title:'Add fresh dish photos every month',detail:'Listings with recent photos get more clicks than those nearby without.'});
+ return m.slice(0,3);
+}
+function render(d){
+ const A=d.area||{},comps=(A.competitors||[]).filter(c=>c&&+c.rating).map(c=>({name:String(c.name).slice(0,40),rating:+c.rating,reviews:+c.reviews||null,perMonth:+c.perMonth||null,replyRate:c.replyRate==null?null:+c.replyRate}));
+ const me=mine(d);
+ document.title=d.name+' · Competitor Card';
+ $('biz').textContent=d.name;
+ $('k').textContent='Competitor card'+(A.label?' · '+A.label:'');
+ $('warn').hidden=!A.placeholder;
+ const all=[me,...comps].sort((a,b)=>b.rating-a.rating||(b.reviews||0)-(a.reviews||0));
+ const pos=all.indexOf(me)+1;
+ $('pos').textContent='#'+pos;
+ $('of').innerHTML=`of ${all.length} restaurants nearby<br>by Google rating`;
+ const av={rating:avgOf(comps,'rating'),reviews:avgOf(comps,'reviews'),perMonth:avgOf(comps,'perMonth'),replyRate:avgOf(comps,'replyRate')};
+ if(!comps.length){$('verdict').textContent='Add nearby restaurants to compare.';}
+ else{const g=me.rating-av.rating;
+  $('verdict').textContent=Math.abs(g)<0.05?`Level with the nearby average of ${av.rating.toFixed(1)} ★.`:g>0?`${g.toFixed(1)} ★ above the nearby average of ${av.rating.toFixed(1)} ★.`:`${(-g).toFixed(1)} ★ below the nearby average of ${av.rating.toFixed(1)} ★.`;}
+ // ladder
+ const vals=all.map(x=>x.rating);const lo=Math.min(3.5,Math.floor(Math.min(...vals)*2)/2),hi=Math.max(4.5,Math.ceil(Math.max(...vals)*2)/2);
+ const X=v=>((v-lo)/(hi-lo)*100).toFixed(2)+'%';
+ let h='<div class="axis"></div>';
+ for(let t=lo;t<=hi+1e-9;t+=0.5)h+=`<span class="tick" style="left:${X(t)}">${t.toFixed(1)}</span>`;
+ h+=comps.map(c=>`<span class="dot" style="left:${X(c.rating)}" title="${esc(c.name)}"></span>`).join('');
+ h+=`<span class="dot me" style="left:${X(me.rating)}"></span><span class="lab me" style="left:${X(me.rating)}">You ${me.rating.toFixed(1)}</span>`;
+ if(av.rating!=null)h+=`<span class="lab avg" style="left:${X(av.rating)}">▲ avg ${av.rating.toFixed(1)}</span>`;
+ $('ladder').innerHTML=h;
+ // table
+ const cell=(r,k)=>{let s=fmt[k](r[k]);if(r.me&&av[k]!=null&&r[k]!=null){const up=r[k]>=av[k];s=`<span class="${up?'up':'dn'}">${up?'▲':'▼'}</span> `+s;}return s;};
+ const row=(r,cls)=>`<tr class="${cls||''}"><td>${esc(r.me?'You':r.name)}</td><td>${cell(r,'rating')}</td><td class="hide-s">${cell(r,'reviews')}</td><td>${cell(r,'perMonth')}</td><td>${cell(r,'replyRate')}</td></tr>`;
+ $('rows').innerHTML=all.map(r=>row(r,r.me?'me':'')).join('')+(comps.length?row({name:'Nearby average',...av},'avg'):'');
+ const mv=(Array.isArray(d.moves)&&d.moves.length?d.moves:autoMoves(me,av)).slice(0,3);
+ $('moves').innerHTML=mv.map(x=>`<li><div><b>${esc(x.title)}</b><span>${esc(x.detail)}</span></div></li>`).join('');
+ const dates=me.rv.map(v=>v.date).sort();
+ $('foot').textContent=`Your per-month and reply figures come from ${me.rv.length} recent Google reviews`+(dates.length?` (to ${new Date(dates[dates.length-1]+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})})`:'')+'. Rating and review totals are from Google. ▲▼ compare you with the nearby average.';
+}
+const qs=new URLSearchParams(location.search);
+const slug=(qs.get('p')||'example').toLowerCase().trim();
+let preview=null;try{if(qs.get('preview')==='1')preview=localStorage.getItem('rd-preview')}catch(e){}
+const fail=()=>{$('biz').textContent='Card not found';$('verdict').textContent='Check the link you were sent.';};
+if(preview){try{render(JSON.parse(preview))}catch(e){fail()}}
 else if(/^[a-z0-9-]{1,60}$/.test(slug)){
- document.body.style.visibility='hidden';
- fetch('prospects/'+slug+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(applyProspect)
- .catch(()=>{}).finally(()=>{document.body.style.visibility='';render();});
-}else render();
+ fetch('prospects/'+slug+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(render).catch(fail);
+}else fail();
 }
 </script>
 </body>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>New prospect · Review Dashboard</title>
+<title>New prospect · Competitor Card</title>
 <style>
 :root{color-scheme:light dark;--bg:#fff;--ink:#1d140f;--mut:#6b5d55;--line:#ece2db;--card:#faf6f3;--acc:#e0532f;--good:#1d8656;--bad:#cf3d26}
 @media(prefers-color-scheme:dark){:root{--bg:#14100d;--ink:#f4ece6;--mut:#b4a79e;--line:#33271f;--card:#1d1612;--acc:#ff7650;--good:#4fc48e;--bad:#ff7a5c}}
@@ -56,9 +56,16 @@ ol{padding-left:20px;margin:6px 0}
 </section>
 
 <section>
- <h2>3. Check it and save it</h2>
+ <h2>3. Nearby competitors</h2>
+ <p class="sub">One per line: name, Google rating, total Google reviews, reviews per month, % of reviews they reply to. Only name and rating are required.</p>
+ <textarea id="comps" aria-label="Competitors" spellcheck="false" style="min-height:100px" placeholder="Corner Brew, 4.3, 1200, 22, 40&#10;Bean There, 4.1"></textarea>
+ <label for="area">Area name (optional)</label><input type="text" id="area" placeholder="Wanowrie, Pune" autocomplete="off">
+</section>
+
+<section>
+ <h2>4. Check it and save it</h2>
  <div class="acts">
-  <button class="btn" id="preview" disabled>Preview dashboard</button>
+  <button class="btn" id="preview" disabled>Preview card</button>
   <button class="btn pri" id="dl" disabled>Download file</button>
  </div>
  <div id="after" hidden>
@@ -78,7 +85,7 @@ const slugify=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace
 let slugTouched=false;
 $('name').addEventListener('input',()=>{if(!slugTouched)$('slug').value=slugify($('name').value);check();});
 $('slug').addEventListener('input',()=>{slugTouched=true;check();});
-$('loc').addEventListener('input',check);$('paste').addEventListener('input',check);$('short').addEventListener('change',check);
+$('loc').addEventListener('input',check);$('comps').addEventListener('input',check);$('area').addEventListener('input',check);$('paste').addEventListener('input',check);$('short').addEventListener('change',check);
 
 const parse=t=>{const delim=t.split('\n')[0].includes('\t')?'\t':(t.split('\n')[0].split(';').length>t.split('\n')[0].split(',').length?';':',');
  const rows=[];let row=[],f='',q=false;
@@ -95,6 +102,7 @@ const toDate=s=>{s=s.trim();let m;
 const iso=(y,mo,d)=>{if(mo<1||mo>12||d<1||d>31)return null;return `${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`};
 const shortName=n=>{const p=n.trim().split(/\s+/);return p.length>1?p[0]+' '+p[p.length-1][0].toUpperCase()+'.':p[0]};
 let result=null;
+const canon=x=>{x=String(x||'').trim();const l=x.toLowerCase();return !x?'Google':/google/.test(l)?'Google':/zomato/.test(l)?'Zomato':/swiggy/.test(l)?'Swiggy':x.slice(0,30)};
 function check(){result=null;const st=$('status');st.className='';
  const t=$('paste').value.trim();const name=$('name').value.trim();const slug=$('slug').value.trim();
  let msg='',reviews=[];
@@ -106,20 +114,21 @@ function check(){result=null;const st=$('status');st.className='';
     const d=toDate(g('date'));const rt=parseFloat((g('rating').match(/[\d.]+/)||[''])[0]);
     if(!d||!(rt>=1&&rt<=5)){bad.push(i+2);return;}
     let nm=g('name')||'Guest';if($('short').checked)nm=shortName(nm);
-    reviews.push({date:d,rating:Math.round(rt),platform:g('platform')||'Google',name:nm.slice(0,40),text:g('text').slice(0,1000),replied:/^(y|yes|true|1|replied|done)$/i.test(g('replied'))});});
+    reviews.push({date:d,rating:Math.round(rt),platform:canon(g('platform')),name:nm.slice(0,40),text:g('text').slice(0,1000),replied:/^(y|yes|true|1|replied|done)$/i.test(g('replied'))});});
    reviews.sort((a,b)=>b.date.localeCompare(a.date));
    if(!reviews.length)msg='No usable reviews found. Each row needs a date and a 1 to 5 rating.';
    else{const avg=reviews.reduce((s,v)=>s+v.rating,0)/reviews.length;
     msg=`✓ ${reviews.length} reviews, average ${avg.toFixed(1)} stars, ${reviews[reviews.length-1].date} to ${reviews[0].date}.`+(bad.length?` Skipped ${bad.length} row${bad.length>1?'s':''} with a missing date or rating (row ${bad.slice(0,5).join(', ')}${bad.length>5?'…':''}).`:'');
     st.className='ok';
-    if(reviews.length<15){msg+=' Tip: 30 or more reviews from the last 3 months make the charts look much better.';}}}
+    if(reviews.length<15){msg+=' Tip: 30 or more reviews from the last 6 months make the score more reliable.';}}}
  }
  if(reviews.length&&!name){msg+=' Add the café name above.';}
  if(reviews.length&&name&&!/^[a-z0-9-]{1,60}$/.test(slug)){msg+=' Fix the link name: lowercase letters, numbers and dashes only.';}
  if(st.className!=='ok'&&msg)st.className='err';
  st.textContent=msg;
  const ready=reviews.length&&name&&/^[a-z0-9-]{1,60}$/.test(slug);
- if(ready)result={slug,data:{name,location:$('loc').value.trim(),real:true,reviews}};
+ const comps=$('comps').value.split('\n').map(l=>l.split(/[,\t]/).map(x=>x.trim())).filter(c=>c[0]&&parseFloat(c[1])>=1&&parseFloat(c[1])<=5).map(c=>{const o={name:c[0].slice(0,60),rating:parseFloat(c[1])},n=i=>parseFloat(String(c[i]||'').replace(/[^\d.]/g,''));if(n(2)>0)o.reviews=n(2);if(n(3)>0)o.perMonth=n(3);if(n(4)>=0)o.replyRate=n(4);return o;});
+ if(ready){result={slug,data:{name,location:$('loc').value.trim(),real:true,reviews}};if(comps.length)result.data.area={label:$('area').value.trim(),competitors:comps};}
  $('preview').disabled=$('dl').disabled=!ready;$('after').hidden=true;}
 
 const siteBase=()=>{const u=location.href.split(/[?#]/)[0];return u.replace(/[^\/]*$/,'')};

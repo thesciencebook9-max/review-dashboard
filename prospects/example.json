@@ -763,5 +763,38 @@
    "text": "Their cappuccino and banana cake are worth the trip.",
    "replied": false
   }
- ]
+ ],
+ "area": {
+  "label": "Example Street (sample)",
+  "competitors": [
+   {
+    "name": "Corner Brew",
+    "rating": 4.3,
+    "reviews": 1240,
+    "perMonth": 22,
+    "replyRate": 40
+   },
+   {
+    "name": "Bean There",
+    "rating": 4.1,
+    "reviews": 860,
+    "perMonth": 15,
+    "replyRate": 10
+   },
+   {
+    "name": "The Daily Grind",
+    "rating": 4.4,
+    "reviews": 2100,
+    "perMonth": 28,
+    "replyRate": 75
+   },
+   {
+    "name": "Mocha House",
+    "rating": 3.9,
+    "reviews": 430,
+    "perMonth": 11,
+    "replyRate": 0
+   }
+  ]
+ }
 }

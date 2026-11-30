@@ -1141,24 +1141,32 @@
   "placeholder": true,
   "competitors": [
    {
-    "name": "Nearby restaurant A",
+    "name": "Restaurant A",
     "rating": 4.3,
-    "perMonth": 45
+    "reviews": 3100,
+    "perMonth": 45,
+    "replyRate": 60
    },
    {
-    "name": "Nearby restaurant B",
+    "name": "Restaurant B",
     "rating": 4.1,
-    "perMonth": 30
+    "reviews": 1800,
+    "perMonth": 30,
+    "replyRate": 15
    },
    {
-    "name": "Nearby restaurant C",
+    "name": "Restaurant C",
     "rating": 3.9,
-    "perMonth": 20
+    "reviews": 950,
+    "perMonth": 20,
+    "replyRate": 5
    },
    {
-    "name": "Nearby restaurant D",
+    "name": "Restaurant D",
     "rating": 4.4,
-    "perMonth": 60
+    "reviews": 4200,
+    "perMonth": 60,
+    "replyRate": 80
    }
   ]
  },
@@ -1209,5 +1217,19 @@
    "date": "2026-08-17"
   },
   "reply": "Dear Daniel,\nWe're very sorry. Stale rice should never leave our kitchen, and we understand how upsetting that is when you've ordered for your family. We've reviewed how our rice is stored and now cook it fresh through the evening.\nWe'd like to make this right. Please WhatsApp or call us with your order details and your next family meal is on us.\nTeam Green Sampan"
- }
+ },
+ "moves": [
+  {
+   "title": "Stop burnt and stale dishes",
+   "detail": "Tandoori chicken, rice and mutton drew most of your 1 star reviews. One senior check at the pass closes the biggest part of the rating gap."
+  },
+  {
+   "title": "Reply to every unhappy review",
+   "detail": "You answer 27% of reviews. The top-rated place nearby answers most of theirs, and guests notice."
+  },
+  {
+   "title": "Ask for a review at the bill",
+   "detail": "A QR card with the bill is the quickest way to catch up on reviews per month."
+  }
+ ]
 }

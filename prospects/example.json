@@ -765,27 +765,35 @@
   }
  ],
  "area": {
-  "label": "the same neighbourhood (sample)",
+  "label": "Example Street (sample)",
   "competitors": [
    {
     "name": "Corner Brew",
     "rating": 4.3,
-    "perMonth": 22
+    "reviews": 1240,
+    "perMonth": 22,
+    "replyRate": 40
    },
    {
     "name": "Bean There",
     "rating": 4.1,
-    "perMonth": 15
+    "reviews": 860,
+    "perMonth": 15,
+    "replyRate": 10
    },
    {
     "name": "The Daily Grind",
     "rating": 4.4,
-    "perMonth": 28
+    "reviews": 2100,
+    "perMonth": 28,
+    "replyRate": 75
    },
    {
     "name": "Mocha House",
     "rating": 3.9,
-    "perMonth": 11
+    "reviews": 430,
+    "perMonth": 11,
+    "replyRate": 0
    }
   ]
  }

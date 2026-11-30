@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>New prospect · Review Scorecard</title>
+<title>New prospect · Competitor Card</title>
 <style>
 :root{color-scheme:light dark;--bg:#fff;--ink:#1d140f;--mut:#6b5d55;--line:#ece2db;--card:#faf6f3;--acc:#e0532f;--good:#1d8656;--bad:#cf3d26}
 @media(prefers-color-scheme:dark){:root{--bg:#14100d;--ink:#f4ece6;--mut:#b4a79e;--line:#33271f;--card:#1d1612;--acc:#ff7650;--good:#4fc48e;--bad:#ff7a5c}}
@@ -56,16 +56,16 @@ ol{padding-left:20px;margin:6px 0}
 </section>
 
 <section>
- <h2>3. Nearby competitors (optional)</h2>
- <p class="sub">One per line: name, Google rating, and reviews per month if you know it. Shown as "Compared with the area".</p>
- <textarea id="comps" aria-label="Competitors" spellcheck="false" style="min-height:100px" placeholder="Corner Brew, 4.3, 22&#10;Bean There, 4.1"></textarea>
+ <h2>3. Nearby competitors</h2>
+ <p class="sub">One per line: name, Google rating, total Google reviews, reviews per month, % of reviews they reply to. Only name and rating are required.</p>
+ <textarea id="comps" aria-label="Competitors" spellcheck="false" style="min-height:100px" placeholder="Corner Brew, 4.3, 1200, 22, 40&#10;Bean There, 4.1"></textarea>
  <label for="area">Area name (optional)</label><input type="text" id="area" placeholder="Wanowrie, Pune" autocomplete="off">
 </section>
 
 <section>
  <h2>4. Check it and save it</h2>
  <div class="acts">
-  <button class="btn" id="preview" disabled>Preview scorecard</button>
+  <button class="btn" id="preview" disabled>Preview card</button>
   <button class="btn pri" id="dl" disabled>Download file</button>
  </div>
  <div id="after" hidden>
@@ -127,7 +127,7 @@ function check(){result=null;const st=$('status');st.className='';
  if(st.className!=='ok'&&msg)st.className='err';
  st.textContent=msg;
  const ready=reviews.length&&name&&/^[a-z0-9-]{1,60}$/.test(slug);
- const comps=$('comps').value.split('\n').map(l=>l.split(/[,\t]/).map(x=>x.trim())).filter(c=>c[0]&&parseFloat(c[1])>=1&&parseFloat(c[1])<=5).map(c=>{const o={name:c[0].slice(0,60),rating:parseFloat(c[1])};if(parseFloat(c[2])>0)o.perMonth=parseFloat(c[2]);return o;});
+ const comps=$('comps').value.split('\n').map(l=>l.split(/[,\t]/).map(x=>x.trim())).filter(c=>c[0]&&parseFloat(c[1])>=1&&parseFloat(c[1])<=5).map(c=>{const o={name:c[0].slice(0,60),rating:parseFloat(c[1])},n=i=>parseFloat(String(c[i]||'').replace(/[^\d.]/g,''));if(n(2)>0)o.reviews=n(2);if(n(3)>0)o.perMonth=n(3);if(n(4)>=0)o.replyRate=n(4);return o;});
  if(ready){result={slug,data:{name,location:$('loc').value.trim(),real:true,reviews}};if(comps.length)result.data.area={label:$('area').value.trim(),competitors:comps};}
  $('preview').disabled=$('dl').disabled=!ready;$('after').hidden=true;}
 

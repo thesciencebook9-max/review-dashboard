@@ -1,10 +1,11 @@
-# Give each prospect their own review scorecard (free, no login)
+# Give each prospect their own competitor card (free, no login)
 
 This repository is your whole website. It's hosted free with GitHub Pages at **https://thesciencebook9-max.github.io/review-dashboard/** once Pages is turned on (Settings > Pages > Branch `main`, `/ (root)` > Save).
 
 Files:
 
-- `index.html`: the scorecard: one score out of 100 plus 5 to 10 suggestions drawn from the prospect's reviews
+- `index.html`: the competitor card: the prospect's rank and rating against nearby restaurants, plus three moves to close the gap
+- `scorecard.html`: the longer scorecard (score out of 100 and suggestions), same `?p=` links
 - `make.html`: your page for adding a prospect
 - `prospects/`: one small file per prospect, holding their reviews
 
@@ -23,7 +24,7 @@ Check that it works: `https://thesciencebook9-max.github.io/review-dashboard/?p=
 ## Add a prospect (about 5 minutes each)
 1. **Collect their reviews** in a spreadsheet with these columns: `date, rating, platform, name, review, replied`. Start from `spreadsheets/reviews-template.csv`, or see `spreadsheets/example-reviews.csv` for an example. Only date and rating are required. Aim for 30 or more reviews from the last 3 months so the score is reliable.
 2. Open **`https://thesciencebook9-max.github.io/review-dashboard/make.html`**. Type the café's name, select the spreadsheet table including the headings, copy it, and paste it in.
-3. Click **Preview scorecard** to check it, then click **Download file**.
+3. Fill in 4 or 5 nearby competitors (name, rating, total reviews, reviews per month, reply %), click **Preview card** to check it, then click **Download file**.
 4. Upload the downloaded file (for example `blue-door-cafe.json`) to the `prospects` folder: on GitHub open `prospects`, click Add file > Upload files, then Commit. (On Netlify: put it in `prospects/` on your computer.)
 5. Wait about a minute for GitHub Pages to update. (On Netlify: open your site > **Deploys** and drag the folder in again.)
 6. Send the link the page shows you, for example `https://thesciencebook9-max.github.io/review-dashboard/?p=blue-door-cafe`.

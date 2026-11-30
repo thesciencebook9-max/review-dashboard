@@ -1161,5 +1161,53 @@
     "perMonth": 60
    }
   ]
+ },
+ "fixFirst": "Stop burnt and stale dishes reaching the table, and answer the 11 unhappy reviews still waiting for a reply.",
+ "dishes": {
+  "best": [
+   {
+    "name": "Kashmiri Velvet dessert",
+    "note": "Three 5 star reviews call it a must-try"
+   },
+   {
+    "name": "Chicken wings",
+    "note": "\"Must-try chicken wings\", \"specially baby wings\""
+   },
+   {
+    "name": "Hakka noodles",
+    "note": "\"The highlight of the meal\""
+   },
+   {
+    "name": "Butter roti and naan",
+    "note": "\"Their Butter Roti is the best\", \"Naan was good 5/5\""
+   }
+  ],
+  "worst": [
+   {
+    "name": "Tandoori chicken",
+    "note": "Two 1 star reviews: \"charred black\", \"charred stones\""
+   },
+   {
+    "name": "Butter chicken",
+    "note": "\"Overly sweet\", \"dry\", rated 2/5"
+   },
+   {
+    "name": "Chicken saiyo",
+    "note": "Two 1 star reviews: \"chewy and dry\", \"tasted like chicken crispy\""
+   },
+   {
+    "name": "Mutton biryani",
+    "note": "\"The mutton wasn't cooked properly\""
+   }
+  ]
+ },
+ "sampleReply": {
+  "quote": {
+   "text": "Very Disappointing Food Quality Very bad experience with the food. The rice served was stale/poor quality and clearly not acceptable. My family could not eat it at all. Since I ordered it at night, I was unable to contact the restaurant again to get the issue resolved. For the price paid, this quality of food is completely unacceptable. Very disappointed with the service and food quality. I would not recommend this restaurant unless they seriously improve their food standards and quality control.",
+   "rating": 1,
+   "name": "Daniel P.",
+   "date": "2026-08-17"
+  },
+  "reply": "Dear Daniel,\nWe're very sorry. Stale rice should never leave our kitchen, and we understand how upsetting that is when you've ordered for your family. We've reviewed how our rice is stored and now cook it fresh through the evening.\nWe'd like to make this right. Please WhatsApp or call us with your order details and your next family meal is on us.\nTeam Green Sampan"
  }
 }

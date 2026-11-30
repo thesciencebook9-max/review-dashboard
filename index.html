@@ -67,6 +67,13 @@ blockquote span{font-style:normal;display:block;font-size:12px;margin-top:2px}
 .muted{color:var(--mut);font-size:13px;margin:8px 0 0}
 .warn{background:#fff3cd;color:#664d03;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;margin:0 0 10px}
 .rank{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}.rank b{font-family:Outfit,ui-rounded,system-ui,sans-serif;font-size:40px;line-height:1}.rank span{color:var(--mut);font-size:15px}
+.first{background:#fbf3ec;color:#3a2418;border-radius:14px;padding:12px 14px;margin-top:18px}
+.first span{font-size:12px;font-weight:700;color:var(--acc);text-transform:none}.first p{margin:2px 0 0;font-weight:600;font-size:16px;line-height:1.35}
+ul.dl,ul.goals{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+ul.dl b,ul.goals b{display:block}ul.dl span{color:var(--mut);font-size:13px}
+ul.goals li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline}ul.goals .tick{width:18px;height:18px;border:2px solid var(--acc);border-radius:5px;transform:translateY(3px)}
+.reply{white-space:pre-line;font-size:15px;margin:12px 0}
+.btn{all:unset;cursor:pointer;min-height:44px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;background:var(--acc);color:#fff}.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .cta{background:var(--brew);color:#fbf3ec;border-radius:16px;padding:18px;margin-top:28px}
 .cta h2{color:#fbf3ec}.cta p{margin:6px 0 0;color:#e8d8cc;font-size:15px}
 .note{color:var(--mut);font-size:13px;margin:20px 0 40px}
@@ -85,6 +92,7 @@ blockquote span{font-style:normal;display:block;font-size:12px;margin-top:2px}
    </div>
    <div><span class="grade" id="grade"></span><p class="summary" id="summary"></p></div>
   </div>
+  <div class="first" id="firstBox" hidden><span>Fix this first</span><p id="first"></p></div>
   <p class="basis" id="basis"></p>
  </div>
 </header>
@@ -124,6 +132,11 @@ blockquote span{font-style:normal;display:block;font-size:12px;margin-top:2px}
   <p class="sub">What unhappy guests (1 to 3 stars) complain about most</p>
   <div class="box"><div class="cmp" id="areas"></div><p class="lead" id="repeat"></p></div>
  </section>
+ <section id="dishSec" hidden>
+  <h2>Best and worst dishes</h2>
+  <p class="sub">Dishes guests name in their reviews</p>
+  <div class="two"><div class="box"><h3 style="color:var(--good)">Guests rave about</h3><ul class="dl" id="best"></ul></div><div class="box"><h3 style="color:var(--bad)">Guests complain about</h3><ul class="dl" id="worst"></ul></div></div>
+ </section>
  <section id="lovesSec" hidden>
   <h2>What guests love</h2>
   <p class="sub">Mentioned again and again in happy reviews</p>
@@ -133,6 +146,16 @@ blockquote span{font-style:normal;display:block;font-size:12px;margin-top:2px}
   <h2 id="tipsTitle">What to improve</h2>
   <p class="sub">Drawn from what guests actually wrote, most important first</p>
   <ol class="tips" id="tips"></ol>
+ </section>
+ <section id="replySec" hidden>
+  <h2>A reply you could post today</h2>
+  <p class="sub">To your worst unanswered review. Edit it, then post it from your Google Business Profile.</p>
+  <div class="box"><blockquote id="worstQ" style="margin-top:0"></blockquote><p class="reply" id="replyTxt"></p><button class="btn" id="copy" type="button">Copy reply</button></div>
+ </section>
+ <section>
+  <h2>Your 90-day target</h2>
+  <p class="sub">What success looks like by the next scorecard</p>
+  <div class="box"><ul class="goals" id="goals"></ul></div>
  </section>
  <div class="cta">
   <h2>Want this every month?</h2>
@@ -186,7 +209,7 @@ function score(rv){
   {name:'Star rating',w:40,s:clamp((a-1)/4*100),val:a.toFixed(1)+' ★',
    txt:`Average of ${rv.length} reviews. Most guests skip places under 4.0.`},
   {name:'Replying to reviews',w:25,s:clamp(pct(rep,rv.length)*.5+(low.length?pct(lowRep,low.length):100)*.5),val:pct(rep,rv.length)+'% answered',
-   txt:low.length?`${lowRep} of ${low.length} unhappy (1 to 2 star) reviews got a reply.`:'No unhappy reviews to answer.'},
+   txt:(low.length?`${lowRep} of ${low.length} unhappy (1 to 2 star) reviews got a reply.`:'No unhappy reviews to answer.')+(data.replySpeed?` Typical reply time: ${data.replySpeed}.`:'')},
   {name:'Unhappy guests',w:20,s:clamp(100-pct(low.length,rv.length)*4),val:pct(low.length,rv.length)+'% are 1–2 ★',
    txt:'Share of reviews with 1 or 2 stars. Under 5% is strong.'},
   {name:'Recent trend',w:15,s:pa===null?clamp((ra-1)/4*100):clamp(60+(ra-pa)*80),val:recent.length?ra.toFixed(1)+' ★ lately':'–',
@@ -242,6 +265,29 @@ function extras(rv,sc){
  const ar=THEMES.map(t=>({k:t.k,n:low.filter(v=>t.re.test(v.text)).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,6);
  if(ar.length){$('areasSec').hidden=false;$('areas').innerHTML=ar.map(x=>bar(x.k,x.n,ar[0].n,x.n+'×','var(--bad)')).join('');}
 
+
+ // fix first, dishes, sample reply, target
+ const tipsList=(Array.isArray(data.suggestions)&&data.suggestions.length?data.suggestions:autoTips(rv,sc));
+ $('first').textContent=data.fixFirst||tipsList[0].title;$('firstBox').hidden=false;
+ const D=data.dishes;if(D&&(D.best||D.worst)){$('dishSec').hidden=false;
+  const li=a=>(a||[]).map(x=>`<li><b>${esc(x.name)}</b><span>${esc(x.note||'')}</span></li>`).join('')||'<li><span>None named</span></li>';
+  $('best').innerHTML=li(D.best);$('worst').innerHTML=li(D.worst);}
+ const un=rv.filter(v=>v.rating<=2&&!v.replied&&v.text).sort((a,b)=>a.rating-b.rating||b.text.length-a.text.length||b.date.localeCompare(a.date));
+ const SR=data.sampleReply,wq=SR&&SR.quote?SR.quote:un[0];
+ if(wq){$('replySec').hidden=false;
+  $('worstQ').innerHTML=`“${esc(clip(wq.text,220))}”<span>${stars(wq.rating)} · ${esc(wq.name||'Guest')} · ${esc(fmtDate(wq.date))}</span>`;
+  const first=String(wq.name||'').split(' ')[0]||'there';
+  const txt=SR&&SR.reply?SR.reply:`Dear ${first},\nWe're truly sorry about your visit. This is not the standard we hold ourselves to, and we've shared your feedback with our team so it doesn't happen again.\nWe'd love the chance to make it right. Please message us and your next meal is on us.\nTeam ${data.name}`;
+  $('replyTxt').textContent=txt;
+  $('copy').onclick=()=>{navigator.clipboard.writeText(txt).then(()=>{$('copy').textContent='Copied'},()=>{$('copy').textContent='Select the text to copy'})};}
+ const ra=sc.recent.length?sc.ra:avg(rv),tgt=Math.min(4.8,Math.round((ra+0.3)*10)/10);
+ const perMo=Math.max(1,Math.round(sc.recent.length/3)),lowN=sc.low.length,lowRep=sc.low.filter(v=>v.replied).length;
+ const goals=data.targets||[
+  {t:`Lift your recent rating from ${ra.toFixed(1)} ★ to ${tgt.toFixed(1)} ★`,d:'Measured on reviews from the next 90 days.'},
+  {t:'Reply to every 1 and 2 star review',d:`Right now ${lowRep} of ${lowN} have a reply.`},
+  {t:`Get ${Math.round(perMo*1.5)} reviews a month`,d:`Up from about ${perMo} a month lately, by asking at the bill.`},
+  {t:`Bring the score to ${Math.min(100,sc.total+15)} out of 100`,d:`It's ${sc.total} today.`}];
+ $('goals').innerHTML=goals.map(g=>`<li><span class="tick"></span><div><b>${esc(g.t)}</b><span style="color:var(--mut);font-size:13px">${esc(g.d)}</span></div></li>`).join('');
  // star mix
  $('mix').innerHTML=[5,4,3,2,1].map(r=>{const n=rv.filter(v=>v.rating===r).length;return bar(r+' ★',n,rv.length,pct(n,rv.length)+'%',r>=4?'var(--good)':r===3?'var(--mid)':'var(--bad)')}).join('');
  $('mixSub').textContent=`${rv.filter(v=>v.rating===5).length} five-star and ${rv.filter(v=>v.rating<=2).length} one- or two-star reviews out of ${rv.length}`;

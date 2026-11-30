@@ -1,10 +1,10 @@
-# Give each prospect their own review dashboard (free, no login)
+# Give each prospect their own review scorecard (free, no login)
 
 This repository is your whole website. It's hosted free with GitHub Pages at **https://thesciencebook9-max.github.io/review-dashboard/** once Pages is turned on (Settings > Pages > Branch `main`, `/ (root)` > Save).
 
 Files:
 
-- `index.html`: the dashboard
+- `index.html`: the scorecard: one score out of 100 plus 5 to 10 suggestions drawn from the prospect's reviews
 - `make.html`: your page for adding a prospect
 - `prospects/`: one small file per prospect, holding their reviews
 
@@ -21,9 +21,9 @@ Check that it works: `https://thesciencebook9-max.github.io/review-dashboard/?p=
 **GitHub Pages instead:** make a public repository, upload everything inside `export` (keeping the `prospects` folder), then go to Settings > Pages > Branch `main`, `/ (root)`, and Save. Your site will be at `https://YOUR-USERNAME.github.io/REPO-NAME/`.
 
 ## Add a prospect (about 5 minutes each)
-1. **Collect their reviews** in a spreadsheet with these columns: `date, rating, platform, name, review, replied`. Start from `spreadsheets/reviews-template.csv`, or see `spreadsheets/example-reviews.csv` for an example. Only date and rating are required. Aim for 30 or more reviews from the last 3 months so the charts fill out.
+1. **Collect their reviews** in a spreadsheet with these columns: `date, rating, platform, name, review, replied`. Start from `spreadsheets/reviews-template.csv`, or see `spreadsheets/example-reviews.csv` for an example. Only date and rating are required. Aim for 30 or more reviews from the last 3 months so the score is reliable.
 2. Open **`https://thesciencebook9-max.github.io/review-dashboard/make.html`**. Type the café's name, select the spreadsheet table including the headings, copy it, and paste it in.
-3. Click **Preview dashboard** to check it, then click **Download file**.
+3. Click **Preview scorecard** to check it, then click **Download file**.
 4. Upload the downloaded file (for example `blue-door-cafe.json`) to the `prospects` folder: on GitHub open `prospects`, click Add file > Upload files, then Commit. (On Netlify: put it in `prospects/` on your computer.)
 5. Wait about a minute for GitHub Pages to update. (On Netlify: open your site > **Deploys** and drag the folder in again.)
 6. Send the link the page shows you, for example `https://thesciencebook9-max.github.io/review-dashboard/?p=blue-door-cafe`.
@@ -31,6 +31,6 @@ Check that it works: `https://thesciencebook9-max.github.io/review-dashboard/?p=
 Each prospect only sees their own link. Surnames are shortened by default (Priya Sharma becomes Priya S.).
 
 ## Good to know
-- Themes like "Wait time" or "Coffee" are picked up from English keywords in the review text. Reviews in other languages still count toward ratings and charts.
-- "Today" on the dashboard means the date of the newest review in the file, so a dashboard still makes sense if the prospect opens it a week later.
-- Without `?p=`, the page shows the fictional Copper Kettle Café. `?cafe=Some+Name` still works for a quick demo with sample data.
+- The score (out of 100) is made of: star rating 40%, replying to reviews 25%, share of 1 to 2 star reviews 20%, and the last 90 days compared with the six months before 15%.
+- Suggestions are written automatically from keywords in the review text. For a sharper pitch, add hand-written ones to the prospect's file: a `summary` line, a `loves` list, and a `suggestions` list of `{title, detail, quote}`. See `prospects/green-sampan.json`.
+- Without `?p=`, the page shows the fictional Sample Bistro (`prospects/example.json`).

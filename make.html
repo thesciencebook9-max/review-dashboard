@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>New prospect · Review Dashboard</title>
+<title>New prospect · Review Scorecard</title>
 <style>
 :root{color-scheme:light dark;--bg:#fff;--ink:#1d140f;--mut:#6b5d55;--line:#ece2db;--card:#faf6f3;--acc:#e0532f;--good:#1d8656;--bad:#cf3d26}
 @media(prefers-color-scheme:dark){:root{--bg:#14100d;--ink:#f4ece6;--mut:#b4a79e;--line:#33271f;--card:#1d1612;--acc:#ff7650;--good:#4fc48e;--bad:#ff7a5c}}
@@ -58,7 +58,7 @@ ol{padding-left:20px;margin:6px 0}
 <section>
  <h2>3. Check it and save it</h2>
  <div class="acts">
-  <button class="btn" id="preview" disabled>Preview dashboard</button>
+  <button class="btn" id="preview" disabled>Preview scorecard</button>
   <button class="btn pri" id="dl" disabled>Download file</button>
  </div>
  <div id="after" hidden>
@@ -112,7 +112,7 @@ function check(){result=null;const st=$('status');st.className='';
    else{const avg=reviews.reduce((s,v)=>s+v.rating,0)/reviews.length;
     msg=`✓ ${reviews.length} reviews, average ${avg.toFixed(1)} stars, ${reviews[reviews.length-1].date} to ${reviews[0].date}.`+(bad.length?` Skipped ${bad.length} row${bad.length>1?'s':''} with a missing date or rating (row ${bad.slice(0,5).join(', ')}${bad.length>5?'…':''}).`:'');
     st.className='ok';
-    if(reviews.length<15){msg+=' Tip: 30 or more reviews from the last 3 months make the charts look much better.';}}}
+    if(reviews.length<15){msg+=' Tip: 30 or more reviews from the last 6 months make the score more reliable.';}}}
  }
  if(reviews.length&&!name){msg+=' Add the café name above.';}
  if(reviews.length&&name&&!/^[a-z0-9-]{1,60}$/.test(slug)){msg+=' Fix the link name: lowercase letters, numbers and dashes only.';}

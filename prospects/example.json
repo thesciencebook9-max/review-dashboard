@@ -763,5 +763,30 @@
    "text": "Their cappuccino and banana cake are worth the trip.",
    "replied": false
   }
- ]
+ ],
+ "area": {
+  "label": "the same neighbourhood (sample)",
+  "competitors": [
+   {
+    "name": "Corner Brew",
+    "rating": 4.3,
+    "perMonth": 22
+   },
+   {
+    "name": "Bean There",
+    "rating": 4.1,
+    "perMonth": 15
+   },
+   {
+    "name": "The Daily Grind",
+    "rating": 4.4,
+    "perMonth": 28
+   },
+   {
+    "name": "Mocha House",
+    "rating": 3.9,
+    "perMonth": 11
+   }
+  ]
+ }
 }

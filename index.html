@@ -46,6 +46,27 @@ ol.tips h3{font-size:16px;margin:2px 0 4px;line-height:1.3}
 ol.tips p{margin:0;font-size:15px}
 blockquote{margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--line);color:var(--mut);font-size:14px;font-style:italic}
 blockquote span{font-style:normal;display:block;font-size:12px;margin-top:2px}
+.cmp{display:grid;gap:10px}
+.cmp .row{display:grid;grid-template-columns:7.5em 1fr 3.2em;gap:8px;align-items:center;font-size:14px}
+.cmp .row b{text-align:right;font-variant-numeric:tabular-nums}
+.cmp .track{margin:0}
+.lead{font-size:15px;margin:10px 0 0}
+.bars{display:flex;gap:8px;align-items:flex-end;height:120px;margin-top:6px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--mut)}
+.bars i{display:block;width:100%;max-width:56px;background:var(--acc);border-radius:6px 6px 2px 2px;min-height:3px}
+.bars b{color:var(--ink);font-size:14px}
+.split{display:flex;height:14px;border-radius:9px;overflow:hidden;margin:4px 0 10px}
+.split i{display:block;height:100%}
+.legend2{display:grid;gap:6px;font-size:14px}
+.legend2 div{display:flex;gap:8px;align-items:center}
+.legend2 .dot{width:10px;height:10px;border-radius:3px;flex:none}
+.legend2 .r{margin-left:auto;color:var(--mut);font-variant-numeric:tabular-nums}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.two{display:grid;gap:12px}@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+.box h3{font-size:15px;margin:0 0 4px}
+.muted{color:var(--mut);font-size:13px;margin:8px 0 0}
+.warn{background:#fff3cd;color:#664d03;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;margin:0 0 10px}
+.rank{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}.rank b{font-family:Outfit,ui-rounded,system-ui,sans-serif;font-size:40px;line-height:1}.rank span{color:var(--mut);font-size:15px}
 .cta{background:var(--brew);color:#fbf3ec;border-radius:16px;padding:18px;margin-top:28px}
 .cta h2{color:#fbf3ec}.cta p{margin:6px 0 0;color:#e8d8cc;font-size:15px}
 .note{color:var(--mut);font-size:13px;margin:20px 0 40px}
@@ -73,6 +94,36 @@ blockquote span{font-style:normal;display:block;font-size:12px;margin-top:2px}
   <p class="sub">Four things guests and Google notice, weighted by how much they matter.</p>
   <div class="parts" id="parts"></div>
  </section>
+ <section id="areaSec" hidden>
+  <h2>Compared with the area</h2>
+  <p class="sub" id="areaSub"></p>
+  <p class="warn" id="areaWarn" hidden>Placeholder figures for this draft. Replace with real nearby ratings before sending.</p>
+  <div class="rank" id="rank"></div>
+  <div class="box"><div class="cmp" id="area"></div><p class="lead" id="areaLead"></p><p class="muted" id="areaList"></p></div>
+ </section>
+ <section>
+  <h2>Reviews over time</h2>
+  <p class="sub">How many reviews came in, and their average rating</p>
+  <div class="two">
+   <div class="box"><h3>Last 3 months</h3><div class="bars" id="months"></div></div>
+   <div class="box"><h3 id="weeksTitle">This month, week by week</h3><div class="bars" id="weeks"></div></div>
+  </div>
+ </section>
+ <section>
+  <h2>Where reviews come from</h2>
+  <p class="sub">Share of reviews and average rating on each platform</p>
+  <div class="box"><div class="split" id="split"></div><div class="legend2" id="plats"></div><p class="muted" id="platNote"></p></div>
+ </section>
+ <section>
+  <h2>Star mix</h2>
+  <p class="sub" id="mixSub"></p>
+  <div class="box"><div class="cmp" id="mix"></div></div>
+ </section>
+ <section id="areasSec" hidden>
+  <h2>Biggest improvement areas</h2>
+  <p class="sub">What unhappy guests (1 to 3 stars) complain about most</p>
+  <div class="box"><div class="cmp" id="areas"></div><p class="lead" id="repeat"></p></div>
+ </section>
  <section id="lovesSec" hidden>
   <h2>What guests love</h2>
   <p class="sub">Mentioned again and again in happy reviews</p>
@@ -94,6 +145,7 @@ blockquote span{font-style:normal;display:block;font-size:12px;margin-top:2px}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DAY=864e5;
+const canon=x=>{x=String(x||'').trim();const l=x.toLowerCase();return !x?'Google':/google/.test(l)?'Google':/zomato/.test(l)?'Zomato':/swiggy/.test(l)?'Swiggy':x.slice(0,30)};
 const clamp=(x,a=0,b=100)=>Math.max(a,Math.min(b,x));
 const avg=a=>a.length?a.reduce((s,x)=>s+x.rating,0)/a.length:0;
 const pct=(n,d)=>d?Math.round(n/d*100):0;
@@ -164,6 +216,57 @@ function autoTips(rv,sc){
  return tips.slice(0,8);
 }
 
+const PCOL={Google:'#4285f4',Zomato:'#e23744',Swiggy:'#fc8019'};
+const OTHER=['#8d6e63','#26a69a','#7e57c2'];
+const bar=(label,val,max,shown,col='var(--acc)')=>`<div class="row"><span>${esc(label)}</span><div class="track"><i style="width:${max?Math.max(3,val/max*100):0}%;background:${col}"></i></div><b>${esc(shown)}</b></div>`;
+const bars=(el,cols)=>{const mx=Math.max(1,...cols.map(c=>c.n));$(el).innerHTML=cols.map(c=>`<div><b>${c.n}</b><span>${c.n?c.a.toFixed(1)+' ★':'–'}</span><i style="height:${c.n/mx*70}%"></i><span>${esc(c.l)}</span></div>`).join('');};
+function extras(rv,sc){
+ const ref=new Date(rv.reduce((m,v)=>v.date>m?v.date:m,'')+'T12:00:00');
+ const ym=d=>d.slice(0,7);
+ const months=[2,1,0].map(k=>{const d=new Date(ref.getFullYear(),ref.getMonth()-k,15);const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');const m=rv.filter(v=>ym(v.date)===key);
+  return {l:d.toLocaleDateString('en-GB',{month:'short'}),n:m.length,a:avg(m)};});
+ bars('months',months);
+ const cur=ym(ref.toISOString().slice(0,10)),last=new Date(ref.getFullYear(),ref.getMonth()+1,0).getDate();
+ const weeks=[];for(let w=0;w*7<last;w++){const a=w*7+1,b=Math.min(last,a+6);const m=rv.filter(v=>ym(v.date)===cur&&+v.date.slice(8,10)>=a&&+v.date.slice(8,10)<=b);weeks.push({l:`${a}–${b}`,n:m.length,a:avg(m)});}
+ bars('weeks',weeks);
+ $('weeksTitle').textContent=ref.toLocaleDateString('en-GB',{month:'long'})+', week by week';
+ // platforms
+ const names=['Google','Zomato','Swiggy',...new Set(rv.map(v=>v.platform).filter(p=>!PCOL[p]))];
+ let oi=0;const ps=names.map(p=>{const m=rv.filter(v=>v.platform===p);return{p,n:m.length,a:avg(m),c:PCOL[p]||OTHER[oi++%3]}}).filter(x=>x.n||PCOL[x.p]);
+ $('split').innerHTML=ps.filter(x=>x.n).map(x=>`<i style="width:${x.n/rv.length*100}%;background:${x.c}" title="${esc(x.p)}"></i>`).join('');
+ $('plats').innerHTML=ps.map(x=>`<div><span class="dot" style="background:${x.c}"></span><span>${esc(x.p)}</span><span class="r">${x.n?`${pct(x.n,rv.length)}% · ${x.n} reviews · ${x.a.toFixed(1)} ★`:'not collected'}</span></div>`).join('');
+ const missing=ps.filter(x=>!x.n).map(x=>x.p);
+ $('platNote').textContent=missing.length?`${missing.join(' and ')} reviews aren't in this scorecard yet.`:'';
+ // improvement areas
+ const low=rv.filter(v=>v.rating<=3&&v.text);
+ const ar=THEMES.map(t=>({k:t.k,n:low.filter(v=>t.re.test(v.text)).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,6);
+ if(ar.length){$('areasSec').hidden=false;$('areas').innerHTML=ar.map(x=>bar(x.k,x.n,ar[0].n,x.n+'×','var(--bad)')).join('');}
+
+ // star mix
+ $('mix').innerHTML=[5,4,3,2,1].map(r=>{const n=rv.filter(v=>v.rating===r).length;return bar(r+' ★',n,rv.length,pct(n,rv.length)+'%',r>=4?'var(--good)':r===3?'var(--mid)':'var(--bad)')}).join('');
+ $('mixSub').textContent=`${rv.filter(v=>v.rating===5).length} five-star and ${rv.filter(v=>v.rating<=2).length} one- or two-star reviews out of ${rv.length}`;
+ // repeat complaints: themes seen in 2 or more of the last 3 months
+ const rep=THEMES.map(t=>({k:t.k,m:months.filter((mo,i)=>{const d=new Date(ref.getFullYear(),ref.getMonth()-(2-i),15);const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');return low.some(v=>ym(v.date)===key&&t.re.test(v.text))}).map(m=>m.l)})).filter(x=>x.m.length>=2);
+ $('repeat').textContent=rep.length?'Repeat complaints, coming up month after month: '+rep.map(x=>`${x.k} (${x.m.join(', ')})`).join('; ')+'.':'No complaint came up in more than one of the last 3 months.';
+ // area comparison
+ const A=data.area;const comps=A&&Array.isArray(A.competitors)?A.competitors.filter(c=>c&&+c.rating):[];
+ if(comps.length){$('areaSec').hidden=false;
+  const ar2=comps.reduce((s,c)=>s+ +c.rating,0)/comps.length;
+  const mine=+data.googleRating||avg(rv);
+  const rows=[`<p class="muted" style="margin:0">Google rating</p>`,bar('You',mine,5,mine.toFixed(1)+' ★','var(--acc)'),bar('Area average',ar2,5,ar2.toFixed(1)+' ★','var(--mut)')];
+  const pm=comps.filter(c=>+c.perMonth);const myPm=months.reduce((s,m)=>s+m.n,0)/3;
+  let lead=mine>=ar2+0.05?`You're rated ${(mine-ar2).toFixed(1)} ★ above the area average.`:mine<=ar2-0.05?`You're ${(ar2-mine).toFixed(1)} ★ below the area average.`:'You match the area average.';
+  if(pm.length){const ap=pm.reduce((s,c)=>s+ +c.perMonth,0)/pm.length;const mx=Math.max(ap,myPm);
+   rows.push(`<p class="muted" style="margin:4px 0 0">Reviews per month</p>`,bar('You, per month',myPm,mx,Math.round(myPm)+''),bar('Area, per month',ap,mx,Math.round(ap)+''));
+   lead+=myPm<ap?` Nearby places get about ${Math.round(ap)} reviews a month, you get ${Math.round(myPm)}.`:` You get more reviews a month than nearby places (${Math.round(myPm)} vs ${Math.round(ap)}).`;}
+  $('area').innerHTML=rows.join('');$('areaLead').textContent=lead;
+  $('areaSub').textContent=`Google ratings of ${comps.length} similar restaurants nearby`+(A.label?` in ${A.label}`:'');
+  const all=[...comps.map(c=>+c.rating),mine].sort((a,b)=>b-a);const pos=all.indexOf(mine)+1;
+  $('rank').innerHTML=`<b>#${pos}</b><span>of ${all.length} nearby restaurants by Google rating</span>`;
+  $('areaWarn').hidden=!A.placeholder;
+  $('areaList').textContent='Compared with: '+comps.map(c=>`${c.name} ${(+c.rating).toFixed(1)} ★`).join(' · ');}
+}
+
 function render(){
  const rv=data.reviews;
  document.title=data.name+' · Review Scorecard';
@@ -175,11 +278,12 @@ function render(){
  $('grade').textContent=g[0];
  $('summary').textContent=data.summary||g[1];
  const dates=rv.map(v=>v.date).sort();
- const plats=[...new Set(rv.map(v=>v.platform))].join(' and ');
+ const pl=[...new Set(rv.map(v=>v.platform))],plats=pl.length>1?pl.slice(0,-1).join(', ')+' and '+pl[pl.length-1]:pl[0];
  $('basis').textContent=`Based on ${rv.length} ${plats} reviews, ${fmtMonth(dates[0])} to ${fmtMonth(dates[dates.length-1])}`+(data.googleRating?`. Google shows ${data.googleRating.toFixed(1)} ★ from ${data.googleReviewCount.toLocaleString('en-IN')} reviews.`:'.');
  $('parts').innerHTML=sc.parts.map(p=>{const c=p.s>=75?'var(--good)':p.s>=50?'var(--mid)':'var(--bad)';
   return `<div class="part"><div class="row"><span>${esc(p.name)} <span style="color:var(--mut);font-weight:400">· ${p.w}%</span></span><b>${esc(p.val)}</b></div><div class="track"><i style="width:${Math.max(3,p.s)}%;background:${c}"></i></div><p>${esc(p.txt)}</p></div>`}).join('');
- if(Array.isArray(data.loves)&&data.loves.length){$('lovesSec').hidden=false;$('loves').innerHTML=data.loves.slice(0,8).map(x=>`<span>${esc(x)}</span>`).join('');}
+ extras(rv,sc);
+ if(Array.isArray(data.loves)&&data.loves.length){$('lovesSec').hidden=false;$('loves').innerHTML=data.loves.slice(0,5).map(x=>`<span>${esc(x)}</span>`).join('');}
  const tips=(Array.isArray(data.suggestions)&&data.suggestions.length?data.suggestions:autoTips(rv,sc)).slice(0,10);
  $('tipsTitle').textContent=`${tips.length} things to improve`;
  $('tips').innerHTML=tips.map(t=>{const q=t.quote;
@@ -189,7 +293,7 @@ function render(){
 
 const normalize=j=>{const list=Array.isArray(j)?j:j.reviews;
  if(!Array.isArray(list)||!list.length)throw new Error('no reviews');
- const reviews=list.filter(v=>v&&v.date&&!isNaN(Date.parse(v.date))&&v.rating).map(v=>({date:String(v.date).slice(0,10),rating:Math.round(+v.rating),platform:String(v.platform||'Google'),name:String(v.name||'Guest'),text:String(v.text||''),replied:!!v.replied}));
+ const reviews=list.filter(v=>v&&v.date&&!isNaN(Date.parse(v.date))&&v.rating).map(v=>({date:String(v.date).slice(0,10),rating:Math.round(+v.rating),platform:canon(v.platform),name:String(v.name||'Guest'),text:String(v.text||''),replied:!!v.replied}));
  return {...(Array.isArray(j)?{}:j),name:String((j.name||'Your restaurant')).slice(0,60),reviews};};
 const qs=new URLSearchParams(location.search);
 const slug=(qs.get('p')||'example').toLowerCase().trim();

@@ -1052,8 +1052,7 @@
   "Chicken wings",
   "Hakka noodles",
   "Butter roti",
-  "Friendly, personal service",
-  "15+ years of regulars"
+  "Friendly, personal service"
  ],
  "suggestions": [
   {
@@ -1136,5 +1135,31 @@
     "date": "2026-06-10"
    }
   }
- ]
+ ],
+ "area": {
+  "label": "Wanowrie, Pune",
+  "placeholder": true,
+  "competitors": [
+   {
+    "name": "Nearby restaurant A",
+    "rating": 4.3,
+    "perMonth": 45
+   },
+   {
+    "name": "Nearby restaurant B",
+    "rating": 4.1,
+    "perMonth": 30
+   },
+   {
+    "name": "Nearby restaurant C",
+    "rating": 3.9,
+    "perMonth": 20
+   },
+   {
+    "name": "Nearby restaurant D",
+    "rating": 4.4,
+    "perMonth": 60
+   }
+  ]
+ }
 }

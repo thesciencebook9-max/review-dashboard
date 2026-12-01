@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verified Guide · Find places you can trust · ReviewIndex</title>
-<meta name="description" content="Verified ratings and reviews for cafés, restaurants, medical stores and grocery shops in Pune.">
+<meta name="description" content="Verified ratings and reviews for cafés, food stands, medical stores, grocery shops, dentists and carpenters in Pune.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="draftbar">Draft site · prices marked <span class="ph">placeholder</span> and all sample numbers are not final</div>
 <header class="bar"><div class="wrap">
   <a class="logo" href="index.html"><i>RI</i>ReviewIndex</a>
-  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><details class="dd"><summary class="on">Our products</summary><div class="ddm"><a href="automation.html"><b>Data & AI Automation</b><span>Pipelines, dashboards and AI workflows</span></a><a href="analytics.html"><b>Review Analytics</b><span>Weekly ratings, themes and fix plan</span></a><a href="market-index.html"><b>Market Index</b><span>Free: cafés, medicals and grocery ranked</span></a><a href="reports.html"><b>Business Reports</b><span>Custom answers to your questions</span></a><a href="find.html" aria-current="page"><b>Verified Guide</b><span>For everyone: find places and read reviews</span></a></div></details><a href="index.html#contact">Contact</a><a class="btn sm" href="analytics.html#plans">Free month</a></nav>
+  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><details class="dd"><summary class="on">Our products</summary><div class="ddm"><a href="automation.html"><b>Data & AI Automation</b><span>Pipelines, dashboards and AI workflows</span></a><a href="analytics.html"><b>Review Analytics</b><span>Weekly ratings, themes and fix plan</span></a><a href="market-index.html"><b>Market Index</b><span>Free: 6 business types ranked</span></a><a href="reports.html"><b>Business Reports</b><span>Custom answers to your questions</span></a><a href="find.html" aria-current="page"><b>Verified Guide</b><span>For everyone: find places and read reviews</span></a></div></details><a href="index.html#contact">Contact</a><a class="btn sm" href="analytics.html#plans">Free month</a></nav>
 </div></header>
 
 <main>
 <div class="ghero"><div class="wrap">
   <p class="eyebrow" style="color:#7dd3c0">Verified Guide · Pune</p>
   <h1>Find places your neighbours trust.</h1>
-  <p class="lead">One honest rating for every café, restaurant, medical store and grocery shop, built from Google, Zomato and Swiggy reviews and checked for fakes.</p>
+  <p class="lead">One honest rating for cafés, food stands, medical stores, grocery shops, dentists and carpenters, built from Google, Zomato and Swiggy reviews and checked for fakes.</p>
   <form class="gsearch" id="gs" role="search">
-    <label class="gs1"><span>Find</span><input id="q" type="search" placeholder="Cafés, dosa, 24-hour pharmacy, organic…" autocomplete="off"></label>
+    <label class="gs1"><span>Find</span><input id="q" type="search" placeholder="Cafés, vada pav, dentist, carpenter, pharmacy…" autocomplete="off"></label>
     <label class="gs2"><span>Near</span><select id="ar"><option value="">All of Pune</option></select></label>
     <button class="gsb" type="submit" aria-label="Search">Search</button>
   </form>
@@ -95,11 +95,11 @@ const star=r=>`<span class="stars" style="--r:${r}" role="img" aria-label="${r.t
 const fmt=c=>(c>=0?'▲ +':'▼ ')+c.toFixed(2);
 const tp=document.getElementById('tape');if(tp){const t=IDX.map(p=>`<span><b>${p[1]}</b>${p[2].toFixed(2)} <span class="${p[3]>=0?'up':'dn'}">${fmt(p[3])}</span></span>`).join('');tp.innerHTML=t+t;}
 document.addEventListener('click',e=>{document.querySelectorAll('.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false;});});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dd[open]').forEach(d=>d.open=false);});
-const CATS={food:['Café','North Indian','South Indian','Bakery','Chinese','Biryani','Maharashtrian','Desserts'],med:['Pharmacy','24-hour pharmacy','Pharmacy + clinic','Surgical and pharmacy'],gro:['Kirana store','Supermarket','Fruits and vegetables','Organic store']};
-const ICON={food:'☕',med:'✚',gro:'🧺'};
+const CATS={food:['Café','North Indian','South Indian','Bakery','Chinese','Biryani','Maharashtrian','Desserts'],med:['Pharmacy','24-hour pharmacy','Pharmacy + clinic','Surgical and pharmacy'],gro:['Kirana store','Supermarket','Fruits and vegetables','Organic store'],dent:['General dentistry','Orthodontics (braces)','Root canal specialist','Kids dentistry','Implants and cosmetic'],stall:['Vada pav and snacks','Chaat and pani puri','Dosa and South Indian','Momos and Chinese','Chai and tea stall','Sandwich and juice'],carp:['Furniture repair','Modular kitchen','Custom furniture','Doors and windows','Wardrobes and beds']};
+const ICON={food:'☕',med:'✚',gro:'🧺',dent:'🦷',stall:'🥟',carp:'🪚'};
 let sec='',cat='',page=1;const PER=10;
 [...new Set(ALL.map(p=>p.a))].sort().forEach(a=>$('ar').add(new Option(a,a)));
-$('qc').innerHTML=['Café','Biryani','24-hour pharmacy','Organic store','Bakery','Kirana store'].map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+$('qc').innerHTML=['Café','Vada pav and snacks','24-hour pharmacy','Kids dentistry','Modular kitchen','Organic store'].map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('');
 $('catG').innerHTML=Object.entries(SEC).map(([k,S])=>{const L=ALL.filter(p=>p.sec===k),cs=CATS[k].filter(c=>L.some(p=>p.c===c));return `<div class="card catc"><div class="cath"><span class="cico">${ICON[k]}</span><div><h3 style="margin:0">${S.l}</h3><span class="mut sm">${L.length} verified places</span></div></div><div class="cchips">${cs.map(c=>`<button type="button" data-s="${k}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}<button type="button" data-s="${k}" data-c="" class="all">All ${S.l.toLowerCase()} →</button></div></div>`}).join('');
 $('secB').innerHTML=[['','All'],...Object.entries(SEC).map(([k,S])=>[k,S.l])].map(([k,l])=>`<button type="button" data-s="${k}">${l}</button>`).join('');
 const go=()=>{page=1;render();$('results').scrollIntoView({behavior:'smooth'});};

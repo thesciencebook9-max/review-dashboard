@@ -15,23 +15,32 @@
 </div></header>
 
 <main>
-<div class="ghero"><div class="wrap">
-  <div class="abrand"><span class="alogo">asli</span><span>Verified places in Pune · real reviews, checked for fakes</span></div>
-  <h1>What are you looking for?</h1>
-  <form class="gsearch" id="gs" role="search" autocomplete="off">
-    <label class="gs1"><span>Find</span><input id="q" type="search" placeholder="Dentist, vada pav, carpenter, café, pharmacy…" aria-autocomplete="list" aria-controls="sug" autofocus></label>
+<div class="ghero chathero"><div class="wrap">
+  <div class="abrand"><span class="alogo">asli</span><span>Your guide to verified places in Pune</span></div>
+  <div class="chat" id="chat">
+    <div class="clog" id="clog" aria-live="polite"></div>
+    <div class="cchipz" id="cchips"></div>
+    <form class="cform" id="cf" autocomplete="off"><input id="ci" class="cin" placeholder="Ask Asli: best dentist in NIBM, cheap vada pav, fastest pharmacy…" aria-label="Ask Asli a question" autofocus><button class="csend" type="submit" aria-label="Send">↑</button></form>
+    <p class="cnote">Asli answers from its verified listings. Draft: listings are sample data.</p>
+  </div>
+</div></div>
+
+<div class="wrap">
+<section class="gsec" id="browse">
+  <h2>Or search the directory</h2>
+  <form class="gsearch light" id="gs" role="search" autocomplete="off">
+    <label class="gs1"><span>Find</span><input id="q" type="search" placeholder="Dentist, vada pav, carpenter, café, pharmacy…" aria-autocomplete="list" aria-controls="sug"></label>
     <label class="gs2"><span>Near</span><select id="ar"><option value="">All of Pune</option></select></label>
     <button class="gsb" type="submit">Search</button>
     <div class="sug" id="sug" role="listbox" hidden></div>
   </form>
-  <div class="qchips" id="qc"></div>
-</div></div>
+  <div class="qchips dark" id="qc"></div>
+</section>
 
-<div class="wrap">
-<section class="gsec picks" id="picks">
+<section class="gsec picks" id="picks" style="padding-top:10px">
   <div class="rhead"><div><p class="eyebrow" style="margin:0 0 4px">Asli recommends</p><h2 id="pT">Top 5 in Pune</h2></div><span class="mut sm" id="pS"></span></div>
   <ol class="plist" id="pL"></ol>
-  <p class="mut sm" style="margin-top:10px">How we pick: verified rating, weighted by review count and 3-month trend, plus each type's KPIs. Businesses cannot pay to appear here.</p>
+  <p class="mut sm" style="margin-top:10px">How we pick: verified rating (places with few reviews are pulled toward the average), plus the 3-month trend, plus each type's KPIs. Businesses cannot pay to appear here.</p>
 </section>
 
 <section class="gsec" id="cats">
@@ -88,7 +97,7 @@
     <div class="ctas" style="margin-top:14px"><button class="btn" type="submit">Post review</button><button class="btn ghost" type="button" id="wc">Cancel</button></div>
     <p class="note" style="margin:12px 0 0 !important">Draft: reviews are saved in this browser only. Going live needs a database and review checks.</p>
   </form>
-</div><script src="market-data.js"></script><script src="market-lib.js"></script><script src="guide-lib.js"></script>
+</div><script src="market-data.js"></script><script src="market-lib.js"></script><script src="guide-lib.js"></script><script src="asli-bot.js"></script>
 </main>
 <footer><div class="wrap">
   <span>© 2026 ReviewIndex · Pune</span>
@@ -110,7 +119,7 @@ function interpret(raw){const q=raw.trim().toLowerCase();if(!q)return {};
  const c=Object.values(CATS).flat().find(x=>x.toLowerCase()===q||q.includes(x.toLowerCase())||(q.length>=4&&x.toLowerCase().startsWith(q)));if(c)return {cat:c,sec:ALL.find(p=>p.c===c)?.sec||''};
  const lab=Object.entries(SEC).find(([k,S])=>S.l.toLowerCase().includes(q)||q.includes(S.l.toLowerCase()));if(lab)return {sec:lab[0]};
  const m=SYN.find(([re])=>re.test(q));return m?{sec:m[1],text:q}:{text:q};}
-const score=p=>p.r*Math.log10(p.v+10)+p.t*3;
+const score=p=>(p.r*p.v+4*60)/(p.v+60)+p.t*1.5;
 function reason(p,L){const S=SEC[p.sec],peers=ALL.filter(x=>x.sec===p.sec&&x.a===p.a),rk=rankIn(p,peers);
  let best=null;S.k.forEach(f=>{if(f[3]===null)return;const a=kavg(ALL.filter(x=>x.sec===p.sec),f[0]),v=p.k[f[0]],d=(f[3]?v-a:a-v)/(a||1);if(!best||d>best[0])best=[d,f,v,a];});
  const out=[`#${rk} ${SING[p.sec]} in ${p.a}`,`${p.v.toLocaleString('en-IN')} verified reviews`];
@@ -185,6 +194,16 @@ $('wf').onsubmit=e=>{e.preventDefault();const t=$('wt').value.trim(),n=$('wn').v
  try{localStorage.setItem('ri_name',n)}catch(_){}
  closeW();if(typeof onReview==='function')onReview(tk);};
 render();activity();
+// ---- Asli chat ----
+{const log=$('clog');
+ const add=(who,html,extra='')=>{const d=document.createElement('div');d.className='msg '+who;d.innerHTML=(who==='bot'?'<span class="bav">a</span>':'')+`<div class="bub">${html}${extra}</div>`;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;};
+ const ask=t=>{t=t.trim();if(!t)return;add('me',esc(t));const w=add('bot','<span class="dots"><i></i><i></i><i></i></span>');
+  setTimeout(()=>{let a;try{a=BOT.answer(t)}catch(e){a={t:'Sorry, I could not work that out. Try asking another way.'}}w.querySelector('.bub').innerHTML=a.t+(a.h?`<div class="bx">${a.h}</div>`:'');log.scrollTop=log.scrollHeight;},matchMedia('(prefers-reduced-motion: reduce)').matches?0:450);};
+ add('bot',`Namaste! I'm <b>Asli</b>. I know ${ALL.length} verified places in Pune: cafés, food stands, medical stores, grocery shops, dentists and carpenters. What are you looking for?`);
+ const EX=['Best dentist in NIBM','Cheap vada pav in Wanowrie','Which pharmacy delivers fastest?','Carpenter who keeps to the quote','Cafés under ₹500 for two','Which places are rising?'];
+ $('cchips').innerHTML=EX.map(x=>`<button type="button">${esc(x)}</button>`).join('');
+ $('cchips').querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.textContent));
+ $('cf').onsubmit=e=>{e.preventDefault();const v=$('ci').value;$('ci').value='';ask(v);};}
 }
 </script>
 </body>

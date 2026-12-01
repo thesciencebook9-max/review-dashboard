@@ -19,7 +19,6 @@ a{color:var(--acc)}
 .nav a{text-decoration:none;color:var(--mut);font-size:14px;font-weight:600;padding:8px 10px;border-radius:8px}
 .nav a:hover,.nav a[aria-current]{color:var(--ink);background:var(--soft)}
 .nav .btn{margin-left:6px}
-@media(max-width:900px){.bar .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:6px;gap:6px}.nav{order:3;width:100%;margin-left:0;overflow-x:auto;scrollbar-width:none}.nav a{flex:none}}
 .sortb{all:unset;cursor:pointer;font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit}.sortb:hover{color:var(--ink)}.sortb::after{content:" ↕";opacity:.5}
 
 /* ticker tape */
@@ -135,3 +134,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 .fcol.ai{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,var(--bg))}
 .farrow{text-align:center;font-size:13px;color:var(--mut);font-weight:600}
 @media(max-width:560px){.hs{display:none}}
+
+/* products dropdown */
+.dd{position:relative}
+.dd summary{list-style:none;cursor:pointer;color:var(--mut);font-size:14px;font-weight:600;padding:8px 10px;border-radius:8px;display:flex;align-items:center;gap:4px;min-height:36px}
+.dd summary::-webkit-details-marker{display:none}
+.dd summary::after{content:"▾";font-size:11px}
+.dd summary:hover,.dd summary.on,.dd[open] summary{color:var(--ink);background:var(--soft)}
+.ddm{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:300px;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px #0000001f;padding:6px;display:grid;z-index:20}
+.nav .ddm a{display:grid;gap:1px;padding:10px 12px;border-radius:10px;color:var(--ink)}
+.ddm a b{font-size:15px}.ddm a span{font-size:13px;color:var(--mut);font-weight:500}
+.nav .ddm a[aria-current]{background:var(--soft)}
+@media(max-width:600px){.nav{gap:0}.nav>a:not(.btn){padding:8px 7px}.logo{font-size:16px}.ddm{position:fixed;top:64px;left:12px;right:12px;width:auto;transform:none}.nav .btn{display:none}}
+.nav{align-items:center}
+details.dd{border:0;padding:0}
+.dd summary{white-space:nowrap;justify-content:flex-start}
+.dd summary::after,.dd[open] summary::after{content:"▾";color:inherit;font-weight:400;font-size:11px;line-height:1}
+.dd[open] summary::after{content:"▴"}

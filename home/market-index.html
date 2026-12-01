@@ -11,7 +11,7 @@
 <div class="draftbar">Draft site · prices marked <span class="ph">placeholder</span> and all sample numbers are not final</div>
 <header class="bar"><div class="wrap">
   <a class="logo" href="index.html"><i>RI</i>ReviewIndex</a>
-  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="automation.html">Data & AI</a><a href="analytics.html">Review Analytics</a><a href="market-index.html" aria-current="page">Market Index</a><a href="reports.html">Business Reports</a><a href="find.html">Verified Guide</a><a class="btn sm" href="analytics.html#plans">Free month</a></nav>
+  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><details class="dd"><summary class="on">Our products</summary><div class="ddm"><a href="automation.html"><b>Data & AI Automation</b><span>Pipelines, dashboards and AI workflows</span></a><a href="analytics.html"><b>Review Analytics</b><span>Weekly ratings, themes and fix plan</span></a><a href="market-index.html" aria-current="page"><b>Market Index</b><span>Your area ranked like a stock market</span></a><a href="reports.html"><b>Business Reports</b><span>Custom answers to your questions</span></a><a href="find.html"><b>Verified Guide</b><span>For diners: checked ratings</span></a></div></details><a href="index.html#contact">Contact</a><a class="btn sm" href="analytics.html#plans">Free month</a></nav>
 </div></header>
 <div class="tape" aria-label="Sample market index moves"><div id="tape"></div></div>
 <main>
@@ -77,7 +77,7 @@
 </main>
 <footer><div class="wrap">
   <span>© 2026 ReviewIndex · Pune</span>
-  <span><a href="automation.html">Data &amp; AI</a> · <a href="analytics.html">Review Analytics</a> · <a href="market-index.html">Market Index</a> · <a href="reports.html">Business Reports</a> · <a href="find.html">Verified Guide</a></span>
+  <span><b>Our products:</b> <a href="automation.html">Data &amp; AI</a> · <a href="analytics.html">Review Analytics</a> · <a href="market-index.html">Market Index</a> · <a href="reports.html">Business Reports</a> · <a href="find.html">Verified Guide</a></span>
 </div></footer>
 <script>
 {
@@ -85,7 +85,7 @@ const IDX=[["Saffron Lane","SAFL",4.51,.09,58],["The Daily Grind","DGRN",4.44,.0
 const star=r=>`<span class="stars" style="--r:${r}" role="img" aria-label="${r.toFixed(1)} out of 5 stars">★★★★★</span>`;
 const fmt=c=>(c>=0?'▲ +':'▼ ')+c.toFixed(2);
 const tp=document.getElementById('tape');if(tp){const t=IDX.map(p=>`<span><b>${p[1]}</b>${p[2].toFixed(2)} <span class="${p[3]>=0?'up':'dn'}">${fmt(p[3])}</span></span>`).join('');tp.innerHTML=t+t;}
-const nc=document.querySelector('.nav [aria-current]');if(nc&&innerWidth<900)nc.parentNode.scrollLeft=nc.offsetLeft-20;
+document.addEventListener('click',e=>{document.querySelectorAll('.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false;});});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dd[open]').forEach(d=>d.open=false);});
 let srt=[2,-1];
 const draw=()=>{const [k,d]=srt;const r=[...IDX].sort((a,b)=>typeof a[k]==='string'?d*a[k].localeCompare(b[k]):d*(a[k]-b[k]));
 document.querySelector('#idx tbody').innerHTML=r.map((p,i)=>`<tr${p[1]==='CPKT'?' style="background:var(--soft)"':''}><td>${i+1}</td><td><b>${p[0]}</b> <span class="mut" style="font-size:12px">${p[1]}</span></td><td class="r"><span class="hs">${star(p[2])} </span><b>${p[2].toFixed(2)}</b></td><td class="r ${p[3]>=0?'up':'dn'}">${fmt(p[3])}</td><td class="r">${p[4]}</td></tr>`).join('');};

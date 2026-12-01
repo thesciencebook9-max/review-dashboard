@@ -151,3 +151,15 @@ details.dd{border:0;padding:0}
 .dd summary{white-space:nowrap;justify-content:flex-start}
 .dd summary::after,.dd[open] summary::after{content:"▾";color:inherit;font-weight:400;font-size:11px;line-height:1}
 .dd[open] summary::after{content:"▴"}
+/* market index page */
+.search{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin:0 0 10px}
+.search input,.search select{min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;padding:0 12px}
+@media(max-width:700px){.search{grid-template-columns:1fr 1fr}.search input{grid-column:1/-1}}
+.count{font-size:14px;color:var(--mut);margin:6px 0 10px}
+.acard{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:4px}
+.acard:hover{border-color:var(--acc)}.acard:focus-visible{outline:2px solid var(--acc)}
+.acard strong{font-size:34px;letter-spacing:-.02em;line-height:1.1}
+.mvr{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.mvr:last-child{border-bottom:0}
+.mvr>span:last-child{white-space:nowrap;font-weight:700}
+.mkt td{vertical-align:top}.nw{white-space:nowrap}.mkt .stars{font-size:12px}
+@media(max-width:900px){.hs2{display:none}}

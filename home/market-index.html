@@ -4,65 +4,79 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Market Index · ReviewIndex</title>
-<meta name="description" content="A stock-market style index of cafés and restaurants near you, ranked by verified rating.">
+<meta name="description" content="A free, stock-market style index of 150+ cafés and restaurants, ranked by verified rating.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="draftbar">Draft site · prices marked <span class="ph">placeholder</span> and all sample numbers are not final</div>
 <header class="bar"><div class="wrap">
   <a class="logo" href="index.html"><i>RI</i>ReviewIndex</a>
-  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><details class="dd"><summary class="on">Our products</summary><div class="ddm"><a href="automation.html"><b>Data & AI Automation</b><span>Pipelines, dashboards and AI workflows</span></a><a href="analytics.html"><b>Review Analytics</b><span>Weekly ratings, themes and fix plan</span></a><a href="market-index.html" aria-current="page"><b>Market Index</b><span>Your area ranked like a stock market</span></a><a href="reports.html"><b>Business Reports</b><span>Custom answers to your questions</span></a><a href="find.html"><b>Verified Guide</b><span>For diners: checked ratings</span></a></div></details><a href="index.html#contact">Contact</a><a class="btn sm" href="analytics.html#plans">Free month</a></nav>
+  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><details class="dd"><summary class="on">Our products</summary><div class="ddm"><a href="automation.html"><b>Data & AI Automation</b><span>Pipelines, dashboards and AI workflows</span></a><a href="analytics.html"><b>Review Analytics</b><span>Weekly ratings, themes and fix plan</span></a><a href="market-index.html" aria-current="page"><b>Market Index</b><span>Free: 150+ places ranked like a stock market</span></a><a href="reports.html"><b>Business Reports</b><span>Custom answers to your questions</span></a><a href="find.html"><b>Verified Guide</b><span>For diners: checked ratings</span></a></div></details><a href="index.html#contact">Contact</a><a class="btn sm" href="analytics.html#plans">Free month</a></nav>
 </div></header>
 <div class="tape" aria-label="Sample market index moves"><div id="tape"></div></div>
 <main>
 <div class="wrap"><div class="hero">
   <div>
-    <p class="eyebrow">Market Index</p>
-    <h1>Your neighbourhood, read like a stock market.</h1>
-    <p class="lead">Every comparable place near you, ranked by verified rating. See who is rising, who is slipping, and how far you are from the top.</p>
-    <div class="ctas"><a class="btn" href="#sample">See a sample index</a><a class="btn ghost" href="#access">How to get it</a></div>
+    <p class="eyebrow">Market Index · free for everyone</p>
+    <h1>150 places, one honest scoreboard.</h1>
+    <p class="lead">Verified ratings and review data for every café and restaurant we track, free to browse. See who is rising, who is slipping, and what guests praise and complain about across the area.</p>
+    <div class="ctas"><a class="btn" href="#list">Browse all places</a><a class="btn ghost" href="#areas">Area indices</a></div>
   </div>
-  <div class="quote" aria-label="Sample index summary">
-      <div class="tick"><b>WNWR-CAFE</b> Wanowrie café index · sample</div>
-      <h3>Area index, 20 places</h3>
-      <div class="px"><strong>4.24</strong><span class="up">▲ 0.02 3M</span></div>
-      <div class="srow"><span class="stars" style="--r:4.24" role="img" aria-label="4.24 out of 5 stars">★★★★★</span> <span class="mut">area average</span></div>
-      <div class="kv" style="border-top:0;padding-top:4px">
-        <div><span>Top gainer</span><b class="up">SAFL +0.09</b></div>
-        <div><span>Top loser</span><b class="dn">NDLY −0.11</b></div>
-        <div><span>Most reviewed</span><b>CHPC 72/mo</b></div>
-        <div><span>Places rising</span><b>12 of 20</b></div>
+  <div class="quote" aria-label="Index summary">
+      <div class="tick"><b>RIX-150</b> All tracked places · sample</div>
+      <h3 id="sumN">Market index</h3>
+      <div class="px"><strong id="sumR">–</strong><span id="sumC"></span></div>
+      <div class="srow" id="sumS"></div>
+      <div class="kv" style="margin-top:6px">
+        <div><span>Places</span><b id="sumP">–</b></div>
+        <div><span>Rising</span><b id="sumU">–</b></div>
+        <div><span>Verified reviews</span><b id="sumV">–</b></div>
+        <div><span>Top complaint</span><b id="sumB">–</b></div>
       </div>
     </div>
 </div></div>
 
-<section id="score"><div class="wrap">
-  <h2>How a place is scored</h2>
-  <p class="sub">We borrow the stock market's language because it makes change easy to see.</p>
-  <div class="grid g3"><div class="card"><h3>Price = rating</h3><p>The verified blended rating across Google, Zomato and Swiggy, to two decimals.</p></div><div class="card"><h3>Volume = reviews</h3><p>New reviews per month. A rising rating on falling volume means something different from one on rising volume.</p></div><div class="card"><h3>Change = momentum</h3><p>How the rating moved over 1, 3 and 12 months, in green and red.</p></div></div>
+<section id="areas"><div class="wrap">
+  <h2>Area indices</h2>
+  <p class="sub">The review-weighted average rating of every place in each area, with its 3-month move. Tap an area to filter the list.</p>
+  <div class="grid g4" id="areaCards"></div>
 </div></section>
 
-<section id="sample"><div class="wrap">
-  <h2>Sample: Wanowrie café index</h2>
-  <p class="sub">Tap a column heading to sort. Your own place is highlighted in your report.</p>
-  <div class="tblwrap"><table class="tbl" id="idx">
-    <thead><tr><th>#</th><th><button class="sortb" data-k="0">Place</button></th><th class="r"><button class="sortb" data-k="2">Rating</button></th><th class="r"><button class="sortb" data-k="3">3M change</button></th><th class="r"><button class="sortb" data-k="4">Reviews / mo</button></th></tr></thead>
+<section id="movers"><div class="wrap">
+  <h2>Top movers, last 3 months</h2>
+  <div class="grid g2">
+    <div class="card"><h3 class="up">▲ Biggest gainers</h3><div id="gain"></div></div>
+    <div class="card"><h3 class="dn">▼ Biggest fallers</h3><div id="lose"></div></div>
+  </div>
+</div></section>
+
+<section id="list"><div class="wrap">
+  <h2>All places</h2>
+  <p class="sub">Tap a column heading to sort. Ratings blend Google, Zomato and Swiggy, weighted by review count.</p>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search a place, cuisine or complaint" aria-label="Search">
+    <select id="fa" aria-label="Area"><option value="">All areas</option></select>
+    <select id="fc" aria-label="Cuisine"><option value="">All cuisines</option></select>
+  </div>
+  <p class="count" id="cnt"></p>
+  <div class="tblwrap"><table class="tbl mkt" id="idx">
+    <thead><tr><th class="r">#</th><th><button class="sortb" data-k="n">Place</button></th><th class="r"><button class="sortb" data-k="r">Rating</button></th><th class="r"><button class="sortb" data-k="t">3M</button></th><th class="r hs"><button class="sortb" data-k="pm">Reviews/mo</button></th><th class="r hs"><button class="sortb" data-k="v">Total</button></th><th class="hs2">Praised</th><th class="hs2">Complaint</th></tr></thead>
     <tbody></tbody>
   </table></div>
-  <p class="note" style="margin-top:10px !important">Fictional places and numbers, for illustration only.</p>
+  <div style="text-align:center;margin-top:14px"><button class="btn ghost" type="button" id="more">Show more</button></div>
+  <p class="note" style="margin-top:12px !important">Draft: all 150 places and their numbers are fictional sample data.</p>
 </div></section>
 
-<section id="use"><div class="wrap">
-  <h2>What owners use it for</h2>
-  <div class="grid g3"><div class="card"><h3>Spot a rising competitor early</h3><p>A new place climbing fast nearby shows up weeks before you feel it in footfall.</p></div><div class="card"><h3>Set a realistic target</h3><p>See the gap to the next three places above you, and what their guests praise.</p></div><div class="card"><h3>Choose where to open next</h3><p>Compare areas by average rating, volume and gaps in what's on offer.</p></div></div>
+<section id="score"><div class="wrap">
+  <h2>How a place is scored</h2>
+  <div class="grid g3"><div class="card"><h3>Rating = price</h3><p>The verified blended rating across Google, Zomato and Swiggy, to two decimals.</p></div><div class="card"><h3>Reviews = volume</h3><p>New reviews per month. A rising rating on falling volume means something different from one on rising volume.</p></div><div class="card"><h3>Change = momentum</h3><p>How the rating moved over the last 3 months, in green and red.</p></div></div>
 </div></section>
 
-<section id="access"><div class="wrap">
-  <h2>How to get the index</h2>
-  <p class="sub">The index comes with Review Analytics. It isn't sold on its own.</p>
-  <div class="grid g2" style="max-width:760px">
-    <div class="card tier best"><span class="tag">First month free</span><h3>Basic</h3><div class="price">₹468 <small>/month</small></div><ul><li>Your area index of 20 places</li><li>Monthly market report</li></ul><a class="btn" href="analytics.html#plans">See Basic</a></div>
-    <div class="card tier"><h3>Premium</h3><div class="price">₹999 <small>/month</small></div><ul><li>Index of up to 150 places</li><li>Several areas or outlets</li></ul><a class="btn ghost" href="analytics.html#plans">See Premium</a></div>
+<section id="own"><div class="wrap">
+  <div class="card" style="border:2px solid var(--acc);padding:26px">
+    <h2 style="font-size:clamp(22px,3.4vw,28px)">Own one of these places?</h2>
+    <p>The public index shows the headline numbers. Review Analytics adds your weekly trend, every review tagged by theme, your gap to the places above you, and a fix plan.</p>
+    <div class="ctas"><a class="btn" href="analytics.html#plans">Start a free month</a><a class="btn ghost" href="analytics.html">See Review Analytics</a></div>
   </div>
 </div></section>
 
@@ -74,6 +88,7 @@
     <a class="btn ghost" href="tel:+91XXXXXXXXXX">Call +91 XXXXX XXXXX</a>
   </div>
 </div></section>
+<script src="market-data.js"></script>
 </main>
 <footer><div class="wrap">
   <span>© 2026 ReviewIndex · Pune</span>
@@ -86,10 +101,37 @@ const star=r=>`<span class="stars" style="--r:${r}" role="img" aria-label="${r.t
 const fmt=c=>(c>=0?'▲ +':'▼ ')+c.toFixed(2);
 const tp=document.getElementById('tape');if(tp){const t=IDX.map(p=>`<span><b>${p[1]}</b>${p[2].toFixed(2)} <span class="${p[3]>=0?'up':'dn'}">${fmt(p[3])}</span></span>`).join('');tp.innerHTML=t+t;}
 document.addEventListener('click',e=>{document.querySelectorAll('.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false;});});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dd[open]').forEach(d=>d.open=false);});
-let srt=[2,-1];
-const draw=()=>{const [k,d]=srt;const r=[...IDX].sort((a,b)=>typeof a[k]==='string'?d*a[k].localeCompare(b[k]):d*(a[k]-b[k]));
-document.querySelector('#idx tbody').innerHTML=r.map((p,i)=>`<tr${p[1]==='CPKT'?' style="background:var(--soft)"':''}><td>${i+1}</td><td><b>${p[0]}</b> <span class="mut" style="font-size:12px">${p[1]}</span></td><td class="r"><span class="hs">${star(p[2])} </span><b>${p[2].toFixed(2)}</b></td><td class="r ${p[3]>=0?'up':'dn'}">${fmt(p[3])}</td><td class="r">${p[4]}</td></tr>`).join('');};
-document.querySelectorAll('.sortb').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;srt=[k,srt[0]===k?-srt[1]:(k===0?1:-1)];draw();});
+const D=typeof MKT!=='undefined'?MKT:[];
+const $=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wavg=(L,k)=>L.reduce((a,p)=>a+p[k]*p.v,0)/L.reduce((a,p)=>a+p.v,0);
+const mode=(L,k)=>{const m={};L.forEach(p=>m[p[k]]=(m[p[k]]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])[0]?.[0]||'–'};
+const chg=c=>{c=Math.round(c*100)/100;return c===0?'<span class="mut">• 0.00</span>':`<span class="${c>0?'up':'dn'}">${c>0?'▲ +':'▼ '}${Math.abs(c).toFixed(2)}</span>`};
+if(D.length){
+ const R=wavg(D,'r'),C=wavg(D,'t');
+ $('sumN').textContent=`Index of ${D.length} places`;$('sumR').textContent=R.toFixed(2);$('sumC').innerHTML=chg(C)+' 3M';$('sumS').innerHTML=star(R)+' <span class="mut">review-weighted average</span>';
+ $('sumP').textContent=D.length;$('sumU').textContent=`${D.filter(p=>p.t>0).length} of ${D.length}`;$('sumV').textContent=D.reduce((a,p)=>a+p.v,0).toLocaleString('en-IN');$('sumB').textContent=mode(D,'bad');
+ const AR=[...new Set(D.map(p=>p.a))].sort();
+ $('areaCards').innerHTML=AR.map(a=>{const L=D.filter(p=>p.a===a),r=wavg(L,'r'),c=wavg(L,'t');return `<button class="card acard" type="button" data-a="${esc(a)}"><span class="mut" style="font-size:13px">${esc(a)} · ${L.length} places</span><strong>${r.toFixed(2)}</strong>${star(r)}<span style="font-size:14px;font-weight:700">${chg(c)} 3M</span><span class="mut" style="font-size:13px">Top complaint: ${esc(mode(L,'bad'))}</span></button>`}).join('');
+ document.querySelectorAll('.acard').forEach(b=>b.onclick=()=>{$('fa').value=b.dataset.a;page=1;draw();$('list').scrollIntoView({behavior:'smooth'});});
+ const mv=L=>L.map(p=>`<div class="mvr"><span><b>${esc(p.n)}</b> <span class="mut">${esc(p.a)}</span></span><span>${p.r.toFixed(2)} ${chg(p.t)}</span></div>`).join('');
+ const byT=[...D].sort((a,b)=>b.t-a.t);$('gain').innerHTML=mv(byT.slice(0,5));$('lose').innerHTML=mv(byT.slice(-5).reverse());
+ AR.forEach(v=>$('fa').add(new Option(v,v)));[...new Set(D.map(p=>p.c))].sort().forEach(v=>$('fc').add(new Option(v,v)));
+}
+let srt=['r',-1],page=1;const PER=25;
+const rank=new Map([...D].sort((a,b)=>b.r-a.r||b.v-a.v).map((p,i)=>[p.tk,i+1]));
+function draw(){
+ const q=$('q').value.trim().toLowerCase(),fa=$('fa').value,fc=$('fc').value;
+ let L=D.filter(p=>(!fa||p.a===fa)&&(!fc||p.c===fc)&&(!q||(p.n+' '+p.c+' '+p.a+' '+p.good+' '+p.bad+' '+p.tk).toLowerCase().includes(q)));
+ const [k,d]=srt;L.sort((a,b)=>typeof a[k]==='string'?d*a[k].localeCompare(b[k]):d*(a[k]-b[k]));
+ const show=L.slice(0,page*PER);
+ $('cnt').textContent=`Showing ${show.length} of ${L.length} places`;
+ $('idx').tBodies[0].innerHTML=show.map(p=>`<tr><td class="r mut">${rank.get(p.tk)}</td><td><b>${esc(p.n)}</b> <span class="mut" style="font-size:12px">${esc(p.tk)}</span><div class="mut" style="font-size:13px">${esc(p.c)} · ${esc(p.a)} · ₹${p.two} for two</div></td><td class="r nw"><b>${p.r.toFixed(2)}</b><div>${star(p.r)}</div></td><td class="r nw">${chg(p.t)}</td><td class="r hs">${p.pm}</td><td class="r hs">${p.v.toLocaleString('en-IN')}</td><td class="hs2 up">${esc(p.good)}</td><td class="hs2 dn">${esc(p.bad)}</td></tr>`).join('')||'<tr><td colspan="8" class="mut">No places match. Try another search.</td></tr>';
+ $('more').style.display=show.length<L.length?'':'none';$('more').textContent=`Show ${Math.min(PER,L.length-show.length)} more`;
+}
+['q','fa','fc'].forEach(id=>$(id).addEventListener('input',()=>{page=1;draw();}));
+$('more').onclick=()=>{page++;draw();};
+document.querySelectorAll('.sortb').forEach(b=>b.onclick=()=>{const k=b.dataset.k;srt=[k,srt[0]===k?-srt[1]:(k==='n'?1:-1)];draw();});
 draw();
 }
 </script>

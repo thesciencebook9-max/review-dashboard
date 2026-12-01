@@ -35,12 +35,7 @@
 
 <header class="bar"><div class="wrap">
   <a class="logo" href="index.html"><i>RI</i>ReviewIndex</a>
-  <nav class="nav" aria-label="Main">
-    <a href="index.html">For businesses</a>
-    <a href="find.html" aria-current="page">Find a place</a>
-    <a href="#plans">Plans</a>
-    <a class="btn sm" href="#plans" id="navTrial">Start free trial</a>
-  </nav>
+  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="analytics.html">Review Analytics</a><a href="market-index.html">Market Index</a><a href="reports.html">Business Reports</a><a href="find.html" aria-current="page">Verified Guide</a><a class="btn sm" href="#plans" id="navTrial">Start free trial</a></nav>
 </div></header>
 
 <main><div class="wrap">
@@ -117,7 +112,7 @@
 
 <footer><div class="wrap">
   <span>© 2026 ReviewIndex · Pune</span>
-  <span>Own a café or restaurant? <a href="index.html">See your own numbers</a></span>
+  <span>Own a café or restaurant? <a href="analytics.html">See your own numbers</a></span>
 </div></footer>
 
 <script>
@@ -174,6 +169,7 @@ function render(){
 }
 ['q','area','cui','sort'].forEach(id=>$(id).addEventListener('input',render));
 render();
+const nc=document.querySelector('.nav [aria-current]');if(nc&&innerWidth<900)nc.parentNode.scrollLeft=nc.offsetLeft-20;
 </script>
 </body>
 </html>

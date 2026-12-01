@@ -19,7 +19,8 @@ a{color:var(--acc)}
 .nav a{text-decoration:none;color:var(--mut);font-size:14px;font-weight:600;padding:8px 10px;border-radius:8px}
 .nav a:hover,.nav a[aria-current]{color:var(--ink);background:var(--soft)}
 .nav .btn{margin-left:6px}
-@media(max-width:760px){.nav a:not(.btn){display:none}}
+@media(max-width:900px){.bar .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:6px;gap:6px}.nav{order:3;width:100%;margin-left:0;overflow-x:auto;scrollbar-width:none}.nav a{flex:none}}
+.sortb{all:unset;cursor:pointer;font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit}.sortb:hover{color:var(--ink)}.sortb::after{content:" ↕";opacity:.5}
 
 /* ticker tape */
 .tape{border-bottom:1px solid var(--line);background:var(--soft);overflow:hidden;white-space:nowrap;font-size:13px}

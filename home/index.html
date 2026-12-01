@@ -3,39 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ReviewIndex · Review analytics and market reports for cafés and restaurants</title>
-<meta name="description" content="Track your reviews like a share price. Review analytics, a local market index, custom business reports, and a verified food guide for Pune.">
+<title>ReviewIndex · Review research for cafés and restaurants</title>
+<meta name="description" content="Verified review analytics, a local market index, custom business reports and a verified food guide for Pune.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="draftbar">Draft site · prices marked <span class="ph">placeholder</span> and all sample numbers are not final</div>
-
 <header class="bar"><div class="wrap">
   <a class="logo" href="index.html"><i>RI</i>ReviewIndex</a>
-  <nav class="nav" aria-label="Main">
-    <a href="#products">Products</a>
-    <a href="#subscriptions">Subscriptions</a>
-    <a href="#reports">Business reports</a>
-    <a href="find.html">Find a place</a>
-    <a class="btn sm" href="#contact">Free month</a>
-  </nav>
+  <nav class="nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="analytics.html">Review Analytics</a><a href="market-index.html">Market Index</a><a href="reports.html">Business Reports</a><a href="find.html">Verified Guide</a><a class="btn sm" href="analytics.html#plans">Free month</a></nav>
 </div></header>
-
 <div class="tape" aria-label="Sample market index moves"><div id="tape"></div></div>
-
 <main>
-<div class="wrap">
-  <div class="hero">
-    <div>
-      <p class="eyebrow">Review analytics for cafés and restaurants</p>
-      <h1>Know where you stand, like a share price.</h1>
-      <p class="lead">We collect every review from Google, Zomato and Swiggy, verify it, and turn it into one rating you can track week by week against the places around you.</p>
-      <div class="ctas">
-        <a class="btn" href="#contact">Start a free month</a>
-        <a class="btn ghost" href="#subscriptions">See plans</a>
-      </div>
-    </div>
-    <div class="quote" aria-label="Sample quote card">
+<div class="wrap"><div class="hero">
+  <div>
+    <p class="eyebrow">Review research for cafés and restaurants in Pune</p>
+    <h1>Know where you stand, like a share price.</h1>
+    <p class="lead">Your reviews are spread across Google, Zomato and Swiggy, mixed with fakes and duplicates, and never compared with the places down the road. We research them, verify them, and turn them into numbers you can act on.</p>
+    <div class="ctas"><a class="btn" href="#products">Explore products</a><a class="btn ghost" href="#how">How it works</a></div>
+  </div>
+  <div class="quote" aria-label="Sample quote card">
       <div class="tick"><b>CPKT</b> Wanowrie · Café · sample</div>
       <h3>Copper Kettle Café</h3>
       <div class="px"><strong>4.32</strong><span class="up">▲ 0.07 (1.6%) 3M</span></div>
@@ -51,118 +38,22 @@
         <div><span>Top complaint</span><b>Wait time</b></div>
       </div>
     </div>
-  </div>
-</div>
+</div></div>
+
+<section id="problem"><div class="wrap">
+  <h2>Why owners struggle to read their reviews</h2>
+  <p class="sub">Most owners check one app now and then. That misses the pattern behind the stars.</p>
+  <div class="grid g3"><div class="card"><h3>Three platforms, three numbers</h3><p>A 4.4 on Google and a 3.9 on Zomato don't tell you how guests really feel. We blend them into one rating weighted by review count.</p></div><div class="card"><h3>Fake and duplicate reviews</h3><p>Copy-paste reviews, sudden bursts and repeat posts distort the picture. We remove them before anything is scored.</p></div><div class="card"><h3>No sense of the neighbourhood</h3><p>A 4.2 is great in one area and weak in another. We rank you against the places your guests actually compare you with.</p></div></div>
+</div></section>
 
 <section id="products"><div class="wrap">
   <h2>Four products, one set of verified data</h2>
-  <p class="sub">Everything runs on the same research: reviews gathered from every platform, cleaned of duplicates and spam, and checked against each other.</p>
-  <div class="grid g4">
-    <div class="card"><div class="ico">📈</div><h3>Review Analytics</h3><p>Your rating, review volume, reply rate and top complaints on one page, updated every week.</p><a class="more" href="#subscriptions">Basic and Premium →</a></div>
-    <div class="card"><div class="ico">🏙️</div><h3>Market Index</h3><p>A ranked index of nearby places, so you see who is rising, who is slipping, and where you sit.</p><a class="more" href="#index">See the index →</a></div>
-    <div class="card"><div class="ico">🧾</div><h3>Business Reports</h3><p>Analysis built around your own questions: pricing, menu, staffing, a new branch or a slow month.</p><a class="more" href="#reports">Three packages →</a></div>
-    <div class="card"><div class="ico">🔎</div><h3>Verified Guide</h3><p>For diners: find places by real, checked ratings instead of a single platform's stars.</p><a class="more" href="find.html">Find a place →</a></div>
-  </div>
-</div></section>
-
-<section id="subscriptions"><div class="wrap">
-  <p class="eyebrow">Review analytics subscriptions</p>
-  <h2>Try Basic free for a month.</h2>
-  <p class="sub">Every plan covers Google, Zomato and Swiggy. Cancel before the month ends and you pay nothing.</p>
-  <div class="grid g2" style="max-width:760px">
-    <div class="card tier best">
-      <span class="tag">First month free</span>
-      <h3>Basic</h3>
-      <div class="price">₹468 <small>/month</small></div>
-      <p class="note">Free for your first month, then ₹468/month</p>
-      <ul>
-        <li>Your blended rating and trend, updated weekly</li>
-        <li>Top complaints and praises</li>
-        <li>Full ranking of 20 nearby places</li>
-        <li>Monthly market report with analyst view</li>
-        <li>Fix plan for your top 3 issues</li>
-        <li class="no">Reply drafts and alerts</li>
-      </ul>
-      <a class="btn" href="#contact">Start my free month</a>
-    </div>
-    <div class="card tier">
-      <h3>Premium</h3>
-      <div class="price">₹999 <small>/month</small></div>
-      <p class="note">For busy places and multi-outlet owners</p>
-      <ul>
-        <li>Everything in Basic</li>
-        <li>Reply drafts for every new review</li>
-        <li>Same-day alerts for 1–2 ★ reviews</li>
-        <li>Market index of up to 150 places</li>
-        <li>Monthly 20-minute review call</li>
-      </ul>
-      <a class="btn ghost" href="#contact">Talk to us</a>
-    </div>
-  </div>
-</div></section>
-
-<section id="index"><div class="wrap">
-  <p class="eyebrow">Market index</p>
-  <h2>Wanowrie café index</h2>
-  <p class="sub">Each place is scored like a stock: blended rating is the price, new reviews are the volume. The full index is in Basic and Premium. Sample data shown.</p>
-  <div class="tblwrap"><table class="tbl" id="idx">
-    <thead><tr><th>#</th><th>Place</th><th class="r">Rating</th><th class="r">3M change</th><th class="r">Reviews / mo</th></tr></thead>
-    <tbody></tbody>
-  </table></div>
-  <p class="note" style="margin-top:10px !important">Fictional places and numbers, for illustration only.</p>
-</div></section>
-
-<section id="reports"><div class="wrap">
-  <p class="eyebrow">Business analysis and reporting</p>
-  <h2>Reports built around your questions</h2>
-  <p class="sub">Tell us what you want to know. Paid packages start with a short call where you list your questions, and the report answers those, not a template.</p>
-  <div class="grid g3">
-    <div class="card tier">
-      <h3>Snapshot</h3>
-      <div class="price">Free</div>
-      <p class="note">Standard report, ready in 2 days</p>
-      <ul>
-        <li>12-month rating and volume chart</li>
-        <li>What guests praise and complain about</li>
-        <li>How you compare with the area average</li>
-        <li class="no">Your own questions answered</li>
-      </ul>
-      <a class="btn ghost" href="#contact">Request a snapshot</a>
-    </div>
-    <div class="card tier best">
-      <span class="tag">Customised</span>
-      <h3>Deep-Dive Audit</h3>
-      <div class="price">₹2,500 <small>one-time</small> <span class="ph">placeholder</span></div>
-      <p class="note">Up to 5 of your questions, ready in 7 days</p>
-      <ul>
-        <li>Kick-off call to write down your questions</li>
-        <li>Analysis of every review and competitor that matters</li>
-        <li>Clear answers with the evidence behind them</li>
-        <li>Step-by-step action plan</li>
-        <li>30-minute walkthrough call</li>
-      </ul>
-      <a class="btn" href="#contact">Book a kick-off call</a>
-    </div>
-    <div class="card tier">
-      <span class="tag" style="background:var(--ink);color:var(--bg)">Customised</span>
-      <h3>Growth Partner</h3>
-      <div class="price">₹4,999 <small>/quarter</small> <span class="ph">placeholder</span></div>
-      <p class="note">New questions every month</p>
-      <ul>
-        <li>Everything in Deep-Dive Audit</li>
-        <li>A new custom report each month</li>
-        <li>Menu, pricing and launch tracking</li>
-        <li>Premium subscription included</li>
-        <li>WhatsApp access for quick questions</li>
-      </ul>
-      <a class="btn ghost" href="#contact">Talk to us</a>
-    </div>
-  </div>
-  <h3 style="margin:34px 0 14px;font-size:18px">Questions owners have asked us to answer</h3>
-  <div class="grid g3">
-    <div class="card"><p style="margin:0">"Why did our rating drop after we raised prices in August?"</p></div>
-    <div class="card"><p style="margin:0">"Which dishes get named in 5 ★ reviews, and which in 1 ★?"</p></div>
-    <div class="card"><p style="margin:0">"Is Kharadi or Hadapsar the better area for our second outlet?"</p></div>
+  <p class="sub">Everything runs on the same research, so the number on your report is the number diners see in the guide.</p>
+  <div class="grid g2">
+    <div class="card"><div class="ico">📈</div><h3>Review Analytics</h3><p>A weekly page with your blended rating, review volume, reply rate and top complaints, plus reply drafts and alerts on Premium.</p><p class="note">Basic ₹468/month, first month free · Premium ₹999/month</p><a class="more" href="analytics.html">See Review Analytics →</a></div>
+    <div class="card"><div class="ico">🏙️</div><h3>Market Index</h3><p>A ranked, stock-market style index of nearby places. See who is rising, who is slipping, and where you sit.</p><p class="note">Included in Basic (20 places) and Premium (150 places)</p><a class="more" href="market-index.html">See the Market Index →</a></div>
+    <div class="card"><div class="ico">🧾</div><h3>Business Reports</h3><p>Analysis built around your own questions: pricing, menu, staffing, a slow month or a new branch.</p><p class="note">Free Snapshot · customised packages from ₹2,500 <span class="ph">placeholder</span></p><a class="more" href="reports.html">See Business Reports →</a></div>
+    <div class="card"><div class="ico">🔎</div><h3>Verified Guide</h3><p>For diners: find places by one honest, checked rating instead of a single platform's stars. No paid placements.</p><p class="note">14 days free, then ₹49/month <span class="ph">placeholder</span></p><a class="more" href="find.html">Open the Verified Guide →</a></div>
   </div>
 </div></section>
 
@@ -170,37 +61,39 @@
   <h2>How it works</h2>
   <p class="sub">No login or software to install. Reports arrive on WhatsApp as a link that works on any phone.</p>
   <ol class="steps">
-    <li><b>Collect</b><span>We gather your reviews and your neighbours' from every major platform.</span></li>
+    <li><b>Collect</b><span>We gather your reviews and your neighbours' from Google, Zomato and Swiggy.</span></li>
     <li><b>Verify</b><span>Duplicates, spam and suspicious bursts are removed before anything is scored.</span></li>
     <li><b>Score</b><span>One blended rating per place, tracked weekly and ranked in the local index.</span></li>
     <li><b>Act</b><span>You get a clear page: what changed, why, and what to fix first.</span></li>
   </ol>
 </div></section>
 
-<section id="guide"><div class="wrap">
-  <div class="band">
-    <div>
-      <p class="eyebrow" style="color:#58a6ff">For diners</p>
-      <h2>The Verified Guide</h2>
-      <p>The same checked data, for people choosing where to eat. One honest rating per place, trends that show who is getting better, and no paid placements.</p>
-      <p><b style="color:inherit">14 days free, then ₹49/month</b> <span class="ph">placeholder</span></p>
-      <div class="ctas"><a class="btn" href="find.html">Try the guide</a><a class="btn ghost" href="find.html#plans">Plans</a></div>
-    </div>
-    <div class="mini" aria-label="Sample guide entries">
-      <div><span>☕ Copper Kettle Café</span><b>4.32 <em>▲ rising</em></b></div>
-      <div><span>🍛 Saffron Lane</span><b>4.51 <em>▲ rising</em></b></div>
-      <div><span>🥐 Butter &amp; Bloom</span><b>4.18</b></div>
-      <div><span>🍜 Noodle Yard</span><b>4.05</b></div>
-    </div>
-  </div>
+<section id="method"><div class="wrap">
+  <h2>What "verified" means</h2>
+  <p class="sub">The same checks run on every place, whether it pays us or not.</p>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>Check</th><th>What we do</th></tr></thead>
+    <tbody>
+      <tr><td><b>Blended rating</b></td><td>Google, Zomato and Swiggy ratings combined, weighted by how many reviews each platform has.</td></tr>
+      <tr><td><b>Duplicates</b></td><td>The same review posted twice, or on two platforms, counts once.</td></tr>
+      <tr><td><b>Suspicious bursts</b></td><td>Sudden clusters of 5 ★ or 1 ★ reviews from new accounts are flagged and left out.</td></tr>
+      <tr><td><b>Recency</b></td><td>The last 3 months count most, so a place is judged on how it is today.</td></tr>
+      <tr><td><b>Independence</b></td><td>Businesses cannot pay to change their rating, rank or what the guide shows.</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="who"><div class="wrap">
+  <h2>Who it's for</h2>
+  <div class="grid g3"><div class="card"><h3>Cafés and restaurants</h3><p>See your weekly numbers and what to fix first. Start with a free month of Basic.</p></div><div class="card"><h3>Multi-outlet owners and cloud kitchens</h3><p>Compare outlets side by side and catch a slipping branch early with Premium alerts.</p></div><div class="card"><h3>Diners</h3><p>Pick a place to eat with ratings you can trust, in the Verified Guide.</p></div></div>
 </div></section>
 
 <section id="faq"><div class="wrap" style="max-width:760px">
   <h2>Questions</h2>
-  <details><summary>Where does the data come from?</summary><p>Public reviews on Google, Zomato and Swiggy. We combine them into one weighted rating and remove duplicates, spam and sudden fake-looking bursts.</p></details>
+  <details><summary>Where does the data come from?</summary><p>Public reviews on Google, Zomato and Swiggy. We combine them into one weighted rating and remove duplicates, spam and fake-looking bursts.</p></details>
   <details><summary>Do I need to share any passwords?</summary><p>No. Everything we use is public. Premium reply drafts are sent to you to post yourself.</p></details>
-  <details><summary>What does "customised" mean for reports?</summary><p>Before we start, we agree on your questions in writing. The report is organised around those questions and ends with an answer to each one.</p></details>
-  <details><summary>Can I cancel?</summary><p>Yes. Your first month of Basic is free, and after that it is month to month. Tell us on WhatsApp and the next month is not charged.</p></details>
+  <details><summary>Which areas do you cover?</summary><p>We start with Wanowrie and nearby Pune areas, and add areas as clients join.</p></details>
+  <details><summary>How do I start?</summary><p>Message us on WhatsApp with your place's name and area. Your first month of Basic is free.</p></details>
 </div></section>
 
 <section id="contact" class="contact"><div class="wrap">
@@ -212,18 +105,18 @@
   </div>
 </div></section>
 </main>
-
 <footer><div class="wrap">
   <span>© 2026 ReviewIndex · Pune</span>
-  <span><a href="#subscriptions">Subscriptions</a> · <a href="#reports">Reports</a> · <a href="find.html">Verified Guide</a></span>
+  <span><a href="analytics.html">Review Analytics</a> · <a href="market-index.html">Market Index</a> · <a href="reports.html">Business Reports</a> · <a href="find.html">Verified Guide</a></span>
 </div></footer>
-
 <script>
+{
 const IDX=[["Saffron Lane","SAFL",4.51,.09,58],["The Daily Grind","DGRN",4.44,.02,47],["Butter & Bloom","BTBL",4.38,-.04,33],["Mango Tree Kitchen","MNGT",4.35,.05,39],["Chai Point Corner","CHPC",4.33,-.01,72],["Copper Kettle Café","CPKT",4.32,.07,41],["Noodle Yard","NDLY",4.05,-.11,29],["Brick Oven Co.","BRKO",3.98,-.06,24]];
 const fmt=c=>(c>=0?'▲ +':'▼ ')+c.toFixed(2);
-document.querySelector('#idx tbody').innerHTML=IDX.map((p,i)=>`<tr${p[1]==='CPKT'?' style="background:var(--soft)"':''}><td>${i+1}</td><td><b>${p[0]}</b> <span class="mut" style="font-size:12px">${p[1]}</span></td><td class="r"><b>${p[2].toFixed(2)}</b></td><td class="r ${p[3]>=0?'up':'dn'}">${fmt(p[3])}</td><td class="r">${p[4]}</td></tr>`).join('');
-const t=IDX.map(p=>`<span><b>${p[1]}</b>${p[2].toFixed(2)} <span class="${p[3]>=0?'up':'dn'}">${fmt(p[3])}</span></span>`).join('');
-document.getElementById('tape').innerHTML=t+t;
+const tp=document.getElementById('tape');if(tp){const t=IDX.map(p=>`<span><b>${p[1]}</b>${p[2].toFixed(2)} <span class="${p[3]>=0?'up':'dn'}">${fmt(p[3])}</span></span>`).join('');tp.innerHTML=t+t;}
+const nc=document.querySelector('.nav [aria-current]');if(nc&&innerWidth<900)nc.parentNode.scrollLeft=nc.offsetLeft-20;
+
+}
 </script>
 </body>
 </html>

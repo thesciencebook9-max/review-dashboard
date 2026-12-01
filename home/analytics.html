@@ -11,7 +11,7 @@
 <div class="draftbar">Draft site · prices marked <span class="ph">placeholder</span> and all sample numbers are not final</div>
 <header class="bar"><div class="wrap">
   <a class="logo" href="index.html"><i>RI</i>ReviewIndex</a>
-  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="analytics.html" aria-current="page">Review Analytics</a><a href="market-index.html">Market Index</a><a href="reports.html">Business Reports</a><a href="find.html">Verified Guide</a><a class="btn sm" href="analytics.html#plans">Free month</a></nav>
+  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="automation.html">Data & AI</a><a href="analytics.html" aria-current="page">Review Analytics</a><a href="market-index.html">Market Index</a><a href="reports.html">Business Reports</a><a href="find.html">Verified Guide</a><a class="btn sm" href="analytics.html#plans">Free month</a></nav>
 </div></header>
 <div class="tape" aria-label="Sample market index moves"><div id="tape"></div></div>
 <main>
@@ -26,6 +26,7 @@
       <div class="tick"><b>CPKT</b> Wanowrie · Café · sample</div>
       <h3>Copper Kettle Café</h3>
       <div class="px"><strong>4.32</strong><span class="up">▲ 0.07 (1.6%) 3M</span></div>
+      <div class="srow"><span class="stars" style="--r:4.32" role="img" aria-label="4.32 out of 5 stars">★★★★★</span> <span class="mut">from 1,840 verified reviews</span></div>
       <svg viewBox="0 0 300 110" preserveAspectRatio="none" role="img" aria-label="Rating rose over 12 months">
         <polyline fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linejoin="round" points="0,78 25,74 50,80 75,70 100,72 125,64 150,66 175,55 200,58 225,46 250,40 275,42 300,34"/>
         <line x1="0" x2="300" y1="62" y2="62" stroke="var(--mut)" stroke-dasharray="3 4" stroke-width="1"/>
@@ -44,6 +45,19 @@
   <h2>What's on your weekly page</h2>
   <p class="sub">Every number comes from verified reviews, so it isn't moved by fakes or duplicates.</p>
   <div class="grid g3"><div class="card"><h3>Blended rating and trend</h3><p>Your one rating, its change this week, this month and over 12 months, charted like a share price.</p></div><div class="card"><h3>Review volume</h3><p>New reviews per week and month, so you see when guests stop talking about you.</p></div><div class="card"><h3>Complaint and praise themes</h3><p>Wait time, price, taste, staff, cleanliness: which themes rise or fall, with the reviews behind them.</p></div><div class="card"><h3>Reply rate and speed</h3><p>How many reviews you answer and how fast, against the area average.</p></div><div class="card"><h3>Rank in your area</h3><p>Where you sit among the 20 nearest comparable places, from the Market Index.</p></div><div class="card"><h3>Fix plan</h3><p>The top 3 issues to work on this month, in plain words.</p></div></div>
+</div></section>
+
+<section id="sample"><div class="wrap">
+  <h2>Sample: this week's reviews</h2>
+  <p class="sub">Every review shows its stars, platform and the theme our AI tagged it with. Sample data for a fictional café.</p>
+  <div class="grid g2" style="align-items:start">
+    <div class="card">
+      <h3>Star mix, last 30 days</h3>
+      <div class="srow" style="margin:2px 0 12px"><span class="stars" style="--r:4.32" role="img" aria-label="4.32 out of 5 stars">★★★★★</span> <b>4.32</b> <span class="mut">from 41 reviews</span></div>
+      <div id="mix"></div>
+    </div>
+    <div class="list" id="revs" style="display:grid;gap:10px"></div>
+  </div>
 </div></section>
 
 <section id="plans"><div class="wrap">
@@ -101,15 +115,22 @@
 </main>
 <footer><div class="wrap">
   <span>© 2026 ReviewIndex · Pune</span>
-  <span><a href="analytics.html">Review Analytics</a> · <a href="market-index.html">Market Index</a> · <a href="reports.html">Business Reports</a> · <a href="find.html">Verified Guide</a></span>
+  <span><a href="automation.html">Data &amp; AI</a> · <a href="analytics.html">Review Analytics</a> · <a href="market-index.html">Market Index</a> · <a href="reports.html">Business Reports</a> · <a href="find.html">Verified Guide</a></span>
 </div></footer>
 <script>
 {
 const IDX=[["Saffron Lane","SAFL",4.51,.09,58],["The Daily Grind","DGRN",4.44,.02,47],["Butter & Bloom","BTBL",4.38,-.04,33],["Mango Tree Kitchen","MNGT",4.35,.05,39],["Chai Point Corner","CHPC",4.33,-.01,72],["Copper Kettle Café","CPKT",4.32,.07,41],["Noodle Yard","NDLY",4.05,-.11,29],["Brick Oven Co.","BRKO",3.98,-.06,24]];
+const star=r=>`<span class="stars" style="--r:${r}" role="img" aria-label="${r.toFixed(1)} out of 5 stars">★★★★★</span>`;
 const fmt=c=>(c>=0?'▲ +':'▼ ')+c.toFixed(2);
 const tp=document.getElementById('tape');if(tp){const t=IDX.map(p=>`<span><b>${p[1]}</b>${p[2].toFixed(2)} <span class="${p[3]>=0?'up':'dn'}">${fmt(p[3])}</span></span>`).join('');tp.innerHTML=t+t;}
 const nc=document.querySelector('.nav [aria-current]');if(nc&&innerWidth<900)nc.parentNode.scrollLeft=nc.offsetLeft-20;
-
+const MIX=[[5,24],[4,9],[3,4],[2,2],[1,2]],tot=MIX.reduce((a,b)=>a+b[1],0);
+document.getElementById('mix').innerHTML=MIX.map(([k,n])=>`<div class="mixr"><span>${k} ★</span><div class="mixb"><i style="width:${n/tot*100}%;background:${k>=4?'var(--up)':k===3?'#f5a524':'var(--dn)'}"></i></div><span>${n}</span></div>`).join('');
+const REV=[[5,"Google","Ananya R.","Best pancakes in Wanowrie, and the staff remembered our order.","Food","Thank you, Ananya! See you and the pancakes again soon."],
+[2,"Zomato","Rohit K.","Waited 35 minutes for two coffees on Saturday.","Wait time","Sorry, Rohit. Saturdays were short-staffed and we've added a barista. Next coffee is on us."],
+[4,"Swiggy","Meera S.","Sandwich was great, packaging could be better.","Delivery","Thanks, Meera. New packaging arrives next week."],
+[1,"Google","Vikram P.","Overpriced for the portion size.","Price","We're sorry, Vikram. We'd love your view on our new lunch combo."]];
+document.getElementById('revs').innerHTML=REV.map(([r,pl,n,t,th,rp])=>`<div class="card" style="padding:14px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>${star(r)} <b style="margin-left:4px">${n}</b></span><span class="mut" style="font-size:13px">${pl} · <span class="chip ${r>=4?'up':'dn'}">${th}</span></span></div><p style="margin:6px 0 0;color:var(--ink)">${t}</p><p class="note" style="margin:6px 0 0 !important">🤖 Reply draft (Premium): ${rp}</p></div>`).join('');
 }
 </script>
 </body>

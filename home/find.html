@@ -35,7 +35,7 @@
 
 <header class="bar"><div class="wrap">
   <a class="logo" href="index.html"><i>RI</i>ReviewIndex</a>
-  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="analytics.html">Review Analytics</a><a href="market-index.html">Market Index</a><a href="reports.html">Business Reports</a><a href="find.html" aria-current="page">Verified Guide</a><a class="btn sm" href="#plans" id="navTrial">Start free trial</a></nav>
+  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="automation.html">Data & AI</a><a href="analytics.html">Review Analytics</a><a href="market-index.html">Market Index</a><a href="reports.html">Business Reports</a><a href="find.html" aria-current="page">Verified Guide</a><a class="btn sm" href="#plans" id="navTrial">Start free trial</a></nav>
 </div></header>
 
 <main><div class="wrap">
@@ -145,7 +145,7 @@ document.querySelectorAll('[data-trial]').forEach(b=>b.onclick=startTrial);
 function spark(h,up){const mn=Math.min(...h),mx=Math.max(...h),rg=mx-mn||1;const pts=h.map((v,i)=>`${i*18},${26-((v-mn)/rg)*22}`).join(' ');return `<svg class="spark" viewBox="0 0 90 28" aria-hidden="true"><polyline fill="none" stroke="var(--${up?'up':'dn'})" stroke-width="2" points="${pts}"/></svg>`;}
 function card(p,full){const up=p.t>=0;return `<article class="place">
  <div><h3>${p.n} <span class="ver">✓ Verified</span></h3><div class="meta">${p.c} · ${p.a} · ₹${p.two} for two · ${p.v.toLocaleString('en-IN')} reviews</div></div>
- <div class="score"><strong>${p.r.toFixed(2)}</strong>${full?`<span class="${up?'up':'dn'}">${up?'▲ +':'▼ '}${p.t.toFixed(2)} 3M</span>${spark(p.h,up)}`:''}</div>
+ <div class="score"><strong>${p.r.toFixed(2)}</strong><span class="stars" style="--r:${p.r}" role="img" aria-label="${p.r.toFixed(1)} out of 5 stars">★★★★★</span><br>${full?`<span class="${up?'up':'dn'}">${up?'▲ +':'▼ '}${p.t.toFixed(2)} 3M</span>${spark(p.h,up)}`:''}</div>
  <div class="plats"><span>Google ${p.g.toFixed(1)}</span><span>Zomato ${p.z.toFixed(1)}</span><span>Swiggy ${p.s.toFixed(1)}</span></div>
  ${full?`<div class="says"><div><b class="up">Praised:</b> ${p.good}</div><div><b class="dn">Complaints:</b> ${p.bad}</div></div>`:''}
 </article>`;}

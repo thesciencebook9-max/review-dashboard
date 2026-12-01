@@ -120,3 +120,18 @@ details p{color:var(--mut);margin:8px 0 0}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13px;color:var(--mut)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 .draftbar{background:var(--warnbg);color:var(--warn);font-size:13px;font-weight:600;text-align:center;padding:6px 12px}
+
+/* star ratings: gold fill to the exact rating */
+.stars{--p:calc(var(--r) / 5 * 100%);display:inline-block;font-size:15px;letter-spacing:1px;line-height:1;background:linear-gradient(90deg,#f5a524 var(--p),light-dark(#d9dde3,#39414c) var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;vertical-align:-1px;white-space:nowrap}
+.srow{display:flex;align-items:center;gap:8px;font-size:13px;margin:2px 0 6px;flex-wrap:wrap}
+.score .stars{font-size:13px;margin-top:4px}
+.mixr{display:grid;grid-template-columns:34px 1fr 28px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.mixr span:last-child{text-align:right;color:var(--mut)}
+.mixb{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}.mixb i{display:block;height:100%;border-radius:99px}
+.chip{font-weight:700}
+.flow{display:grid;gap:8px}
+.fcol{display:grid;gap:6px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.fcol span{font-size:12px}.fcol b{font-size:14px;font-weight:600}
+.fcol.ai{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,var(--bg))}
+.farrow{text-align:center;font-size:13px;color:var(--mut);font-weight:600}
+@media(max-width:560px){.hs{display:none}}

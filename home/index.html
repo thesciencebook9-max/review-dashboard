@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ReviewIndex · Data solutions and AI automation for food businesses</title>
-<meta name="description" content="Data solutions and AI automation for cafés and restaurants: verified review analytics, a market index, custom reports and a verified food guide.">
+<title>ReviewIndex · Data solutions and AI automation for local businesses</title>
+<meta name="description" content="Data solutions and AI automation for local businesses: verified review analytics, a market index, custom reports and a verified guide.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,36 +18,40 @@
 <div class="wrap"><div class="hero">
   <div>
     <p class="eyebrow">Data solutions and AI automation for local businesses</p>
-    <h1>Make decisions on data, not gut feel.</h1>
+    <h1>Data-driven decisions for <span class="rot" id="rot">cafés</span></h1>
     <p class="lead">We collect the data your business already produces, from reviews to sales sheets, clean it, and use AI automation to turn it into weekly answers: what's working, what's slipping, and what to do next.</p>
     <div class="ctas"><a class="btn" href="automation.html">See data and AI services</a><a class="btn ghost" href="#products">All products</a></div>
   </div>
-  <div class="quote" aria-label="Sample quote card">
-      <div class="tick"><b>CPKT</b> Wanowrie · Café · sample</div>
-      <h3>Copper Kettle Café</h3>
-      <div class="px"><strong>4.32</strong><span class="up">▲ 0.07 (1.6%) 3M</span></div>
-      <div class="srow"><span class="stars" style="--r:4.32" role="img" aria-label="4.32 out of 5 stars">★★★★★</span> <span class="mut">from 1,840 verified reviews</span></div>
-      <svg viewBox="0 0 300 110" preserveAspectRatio="none" role="img" aria-label="Rating rose over 12 months">
-        <polyline fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linejoin="round" points="0,78 25,74 50,80 75,70 100,72 125,64 150,66 175,55 200,58 225,46 250,40 275,42 300,34"/>
-        <line x1="0" x2="300" y1="62" y2="62" stroke="var(--mut)" stroke-dasharray="3 4" stroke-width="1"/>
-        <text x="296" y="58" text-anchor="end" font-size="10" fill="var(--mut)">Area avg 4.24</text>
-      </svg>
-      <div class="kv">
-        <div><span>Rank</span><b>#6 of 20</b></div>
-        <div><span>Reviews / month</span><b>41</b></div>
-        <div><span>Reply rate</span><b>58%</b></div>
-        <div><span>Top complaint</span><b>Wait time</b></div>
-      </div>
-    </div>
+  <div class="hv" aria-label="Animated view of reviews flowing into the market index">
+  <svg id="hvs" viewBox="0 0 520 440" role="img" aria-hidden="true"></svg>
+  <div class="hcard"><div class="tick" style="display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mut)"><b class="tk">RIX-390</b>Live index · sample</div>
+    <div class="px" style="margin:6px 0 2px"><strong id="hvR" style="font-size:40px">4.21</strong><span id="hvC" class="up">▲ 0.02</span></div>
+    <svg id="hvL" viewBox="0 0 200 44" preserveAspectRatio="none" style="width:100%;height:44px;display:block"></svg>
+    <div class="mut" style="font-size:12px" id="hvN">Reading 1,00,000+ verified reviews</div></div>
+  <div class="hchip c1">★ 4.8 Google</div><div class="hchip c2">Zomato 4.4</div><div class="hchip c3">“Wait time” ↑</div>
+</div>
 </div></div>
 
-<section id="problem"><div class="wrap">
+<div class="pills" aria-label="Data we work with"><div id="pills"></div></div>
+
+<section class="statband"><div class="wrap">
+  <p class="eyebrow" style="color:#8fb8ff">Verified data, at a glance</p>
+  <div class="sgrid">
+    <div><strong class="cnt" data-to="390">0</strong><span>local businesses tracked</span></div>
+    <div><strong class="cnt" data-to="6">0</strong><span>business types, each with its own KPIs</span></div>
+    <div><strong class="cnt" id="revCnt" data-to="100000" data-plus="1">0</strong><span>reviews verified and tagged</span></div>
+    <div><strong class="cnt" data-to="12">0</strong><span>months of history per place</span></div>
+  </div>
+  <p class="note" style="color:#9fb0c6;margin-top:14px !important">Draft figures from sample data.</p>
+</div></section>
+
+<section class="reveal" id="problem"><div class="wrap">
   <h2>Most decisions are made on a hunch</h2>
   <p class="sub">The data is there, it's just scattered, messy and nobody has time to read it.</p>
   <div class="grid g3"><div class="card"><h3>Scattered</h3><p>Reviews on three apps, sales in the POS, costs in Excel. Nothing lines up, so nothing gets compared.</p></div><div class="card"><h3>Messy</h3><p>Fake reviews, duplicates and typos distort the picture. We clean and verify data before anything is analysed.</p></div><div class="card"><h3>Slow</h3><p>By the time someone reads the numbers, the slow month is over. Automation delivers the answer every week, on time.</p></div></div>
 </div></section>
 
-<section id="ai"><div class="wrap">
+<section class="reveal" id="ai"><div class="wrap">
   <p class="eyebrow">Data solutions and AI automation</p>
   <h2>What we automate</h2>
   <p class="sub">Each of these runs on its own once it's set up, and lands on your phone.</p>
@@ -55,7 +59,7 @@
   <p style="margin-top:18px"><a class="btn ghost" href="automation.html">See Data and AI services →</a></p>
 </div></section>
 
-<section id="products"><div class="wrap">
+<section class="reveal" id="products"><div class="wrap">
   <h2>Five products, one set of verified data</h2>
   <p class="sub">Everything runs on the same cleaned data, so the number on your report is the number diners see in the guide.</p>
   <div class="card" style="margin-bottom:14px;border:2px solid var(--acc)"><div class="ico">🤖</div><h3>Data &amp; AI Automation</h3><p>Custom data pipelines, dashboards and AI workflows for your business: reviews, sales, costs and more, turned into weekly decisions.</p><p class="note">Free 20-minute data call · setup from ₹4,999 <span class="ph">placeholder</span></p><a class="more" href="automation.html">See Data &amp; AI services →</a></div>
@@ -67,7 +71,7 @@
   </div>
 </div></section>
 
-<section id="how"><div class="wrap">
+<section class="reveal" id="how"><div class="wrap">
   <h2>How it works</h2>
   <p class="sub">No login or software to install. Reports arrive on WhatsApp as a link that works on any phone.</p>
   <ol class="steps">
@@ -78,7 +82,7 @@
   </ol>
 </div></section>
 
-<section id="method"><div class="wrap">
+<section class="reveal" id="method"><div class="wrap">
   <h2>What "verified" means</h2>
   <p class="sub">The same checks run on every place, whether it pays us or not.</p>
   <div class="tblwrap"><table class="tbl">
@@ -93,7 +97,7 @@
   </table></div>
 </div></section>
 
-<section id="who"><div class="wrap">
+<section class="reveal" id="who"><div class="wrap">
   <h2>Who it's for</h2>
   <div class="grid g3"><div class="card"><h3>Cafés and restaurants</h3><p>See your weekly numbers and what to fix first. Start with a free month of Basic.</p></div><div class="card"><h3>Multi-outlet owners and cloud kitchens</h3><p>Compare outlets side by side and catch a slipping branch early with Premium alerts.</p></div><div class="card"><h3>Diners</h3><p>Pick a place to eat with ratings you can trust, in the Verified Guide.</p></div></div>
 </div></section>
@@ -114,7 +118,7 @@
     <a class="btn" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%27d%20like%20the%20free%20month%20of%20Basic%20for%20my%20place">WhatsApp us</a>
     <a class="btn ghost" href="tel:+91XXXXXXXXXX">Call +91 XXXXX XXXXX</a>
   </div>
-</div></section>
+</div></section><script src="market-data.js"></script><script src="market-lib.js"></script>
 </main>
 <footer><div class="wrap">
   <span>© 2026 ReviewIndex · Pune</span>
@@ -127,6 +131,35 @@ const star=r=>`<span class="stars" style="--r:${r}" role="img" aria-label="${r.t
 const fmt=c=>(c>=0?'▲ +':'▼ ')+c.toFixed(2);
 const tp=document.getElementById('tape');if(tp){const t=IDX.map(p=>`<span><b>${p[1]}</b>${p[2].toFixed(2)} <span class="${p[3]>=0?'up':'dn'}">${fmt(p[3])}</span></span>`).join('');tp.innerHTML=t+t;}
 document.addEventListener('click',e=>{document.querySelectorAll('.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false;});});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dd[open]').forEach(d=>d.open=false);});
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// rotating business type
+{const W=['cafés','dentists','food stands','carpenters','pharmacies','grocery stores','restaurants'],el=$('rot');let i=0;
+ if(!RM)setInterval(()=>{el.classList.add('out');setTimeout(()=>{i=(i+1)%W.length;el.textContent=W[i];el.classList.remove('out');},350);},2400);}
+// data pills marquee
+{const P=['Google reviews','Zomato ratings','Swiggy ratings','POS sales','Excel sheets','Delivery reports','Menu prices','Wait times','Stock levels','Reply rates','Footfall','Complaint themes','Area benchmarks','Staff rosters'];const h=P.map(x=>`<span>${x}</span>`).join('');$('pills').innerHTML=h+h;}
+// hero constellation: places pulse, reviews flow into the index hub
+{const S=$('hvs'),R=G0(),cx=300,cy=210,N=[];
+ function G0(){let a=7;return()=>{a=(a*16807)%2147483647;return a/2147483647}}
+ const cols=['#1f6feb','#0a8f4a','#f5a524','#d1242f','#0f766e','#7c3aed'];
+ for(let i=0;i<26;i++){const ang=R()*Math.PI*2,rad=110+R()*110;N.push([cx+Math.cos(ang)*rad*1.05,cy+Math.sin(ang)*rad*.85,cols[i%6],2.5+R()*4,R()*3]);}
+ let o='<defs><radialGradient id="hg"><stop offset="0" stop-color="#1f6feb" stop-opacity=".35"/><stop offset="1" stop-color="#1f6feb" stop-opacity="0"/></radialGradient></defs>';
+ o+=`<circle cx="${cx}" cy="${cy}" r="190" fill="url(#hg)"/>`+[70,130,190].map(r=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--line)" stroke-dasharray="2 6"/>`).join('');
+ o+=N.map(([x,y,c,r,d],i)=>`<line x1="${x}" y1="${y}" x2="${cx}" y2="${cy}" stroke="${c}" stroke-opacity=".28" stroke-width="1"/><line class="flow" x1="${x}" y1="${y}" x2="${cx}" y2="${cy}" stroke="${c}" stroke-width="2" style="animation-delay:${d}s"/>`).join('');
+ o+=N.map(([x,y,c,r,d])=>`<circle class="node" cx="${x}" cy="${y}" r="${r}" fill="${c}" style="animation-delay:${d}s;transform-origin:${x}px ${y}px"/>`).join('');
+ o+=`<circle cx="${cx}" cy="${cy}" r="30" fill="var(--ink)"/><circle class="hub" cx="${cx}" cy="${cy}" r="30" fill="none" stroke="#1f6feb" stroke-width="2" style="transform-origin:${cx}px ${cy}px"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">RIX</text>`;
+ S.innerHTML=o;}
+// live index ticker + self-drawing sparkline
+{let v=4.21,H=[4.12,4.14,4.13,4.16,4.15,4.17,4.18,4.17,4.19,4.2,4.19,4.21];
+ const draw=()=>{const mn=Math.min(...H)-.01,mx=Math.max(...H)+.01;$('hvL').innerHTML=`<polyline class="spk" fill="none" stroke="#1f6feb" stroke-width="2" stroke-linejoin="round" points="${H.map((x,i)=>`${i*200/(H.length-1)},${42-(x-mn)/(mx-mn)*38}`).join(' ')}"/>`;};draw();
+ if(!RM)setInterval(()=>{const d=(Math.random()-.45)*.02;v=Math.max(4.05,Math.min(4.35,v+d));H.push(+v.toFixed(2));H.shift();$('hvR').textContent=v.toFixed(2);const c=v-H[0];$('hvC').className=c>=0?'up':'dn';$('hvC').textContent=(c>=0?'▲ ':'▼ ')+Math.abs(c).toFixed(2);draw();},2200);}
+// real totals from the sample data
+{if(typeof MKT!=='undefined'){const t=MKT.reduce((a,p)=>a+p.v,0);$('revCnt').dataset.to=t;$('hvN').textContent=`Reading ${t.toLocaleString('en-IN')} verified reviews`;}}
+// count-up + scroll reveal
+{const fmtN=n=>Math.round(n).toLocaleString('en-IN');
+ const count=el=>{const to=+el.dataset.to;if(RM){el.textContent=fmtN(to);return;}const t0=performance.now(),D=1400;const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=fmtN(to*e);if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);};
+ const els=[...document.querySelectorAll('.reveal,.cnt')];
+ if(!('IntersectionObserver' in window)||RM){els.forEach(e=>{e.classList.add('in');if(e.classList.contains('cnt'))count(e);});}
+ else{const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');if(en.target.classList.contains('cnt'))count(en.target);io.unobserve(en.target);}}),{threshold:.15});els.forEach(e=>io.observe(e));}}
 
 }
 </script>

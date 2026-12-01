@@ -403,3 +403,12 @@ textarea.inp{resize:vertical;min-height:120px;line-height:1.5}
 .ap{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:#f1f3f5;color:#3d4450;border:1px solid #e3e6ea}
 .ap.google{background:#eef4ff;border-color:#d6e3ff;color:#1d4ed8}.ap.zomato{background:#fff0f1;border-color:#ffd6da;color:#be123c}.ap.swiggy{background:#fff4ea;border-color:#ffe0c2;color:#c2410c}
 .vrk{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0f766e}
+/* Asli: floating ask bar over the directory and place pages */
+body.has-ask{padding-bottom:96px}
+.askbar{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(720px,calc(100% - 24px));display:flex;align-items:center;gap:6px;background:#fffffff2;backdrop-filter:blur(10px);border:1px solid #e1e5e4;border-radius:30px;padding:7px;box-shadow:0 12px 40px #0f172a2e;z-index:40}
+.askbar:focus-within{border-color:#0f766e;background:#fff}
+.askbar input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:16px;padding:8px 6px;color:#0d1117}
+.askb,.asks{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;border:0;cursor:pointer}
+.askb{background:#e9ecea;color:#3d4450}.askb:hover{background:#dfe5e3}
+.asks{background:#0f766e;color:#fff}
+@media(max-width:480px){.askbar input::placeholder{font-size:15px}}

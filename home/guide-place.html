@@ -15,7 +15,7 @@
 </div></header>
 
 <main>
-<div id="gmiss" class="wrap" hidden><h1 style="margin-top:30px">Place not found</h1><p class="lead">This link doesn't match a place on Asli. <a href="browse.html">Browse Asli</a>.</p></div>
+<div id="gmiss" class="wrap" hidden><h1 style="margin-top:30px">Place not found</h1><p class="lead">This link doesn't match a place on Asli. <a href="find.html">Browse Asli</a>.</p></div>
 <div id="gpg">
 <div class="gband" id="gBand"><div class="wrap">
   <a class="back" href="find.html" style="color:#cfe9e3">← Asli</a>
@@ -48,6 +48,12 @@
 <div class="wrap"><section class="gsec2"><h2>People also viewed</h2><div class="hs-row" id="also"></div>
  <div class="ctas" style="margin-top:10px"><button class="btn ghost sm" id="aP" type="button" aria-label="Previous">←</button><button class="btn ghost sm" id="aN" type="button" aria-label="Next">→</button></div></section></div>
 </div>
+<form class="askbar" id="askbar" action="chat.html" autocomplete="off" role="search" aria-label="Ask Asli">
+  <a class="askb" href="chat.html" aria-label="Open Asli chat"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+  <input name="q" id="askq" placeholder="Ask Asli: best dentist in NIBM, cheap vada pav…" aria-label="Ask Asli a question" enterkeyhint="send">
+  <button class="asks" type="submit" aria-label="Ask"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</form>
+<script>document.body.classList.add('has-ask');document.getElementById('askbar').addEventListener('submit',e=>{const v=document.getElementById('askq').value.trim();if(!v){e.preventDefault();location.href='chat.html';}});</script>
 <div class="modal" id="wm" hidden role="dialog" aria-modal="true" aria-labelledby="wmT">
   <form class="mbox" id="wf" novalidate>
     <div class="mhead"><h2 id="wmT" style="font-size:22px;margin:0">Write a review</h2><button type="button" class="x" id="wx" aria-label="Close">×</button></div>

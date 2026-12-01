@@ -111,3 +111,14 @@ body:not(.ax-has) .ax-note{order:3}
 }
 @media(max-width:480px){.ax-sugs .ax-sug:nth-child(n+5){display:none}.ax-sug span{display:none}.ax-bt{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.ax-msg{animation:none}.ax-side{transition:none}.ax-streaming::after{animation:none}}
+/* Claude answers */
+.ax-eng{font-size:12px;font-weight:600;color:#6b7280;background:#f1f3f2;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.ax-eng.on{color:#0f766e;background:#e6f4f1}
+.ax-tool{display:inline-flex;align-items:center;gap:8px;color:#5b6370;font-size:14px}
+.ax-bt p{margin:0 0 10px}.ax-bt p:last-child{margin-bottom:0}
+.ax-bt ol,.ax-bt ul{margin:4px 0 12px;padding-left:22px;display:grid;gap:6px}
+.ax-bt h4{font-size:16px;margin:12px 0 6px}
+.ax-bt .bt{margin:8px 0 12px;border:1px solid #e6e9ee;border-radius:12px;border-collapse:separate;border-spacing:0;overflow:hidden}
+.ax-bt code{background:#f1f3f2;border-radius:6px;padding:1px 5px;font-size:.9em}
+.ax-bt a{color:#0f766e}
+@media(max-width:860px){.ax-eng{display:none}}

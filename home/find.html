@@ -33,7 +33,7 @@
   <header class="ax-top">
     <button class="ax-ib ax-menu" id="menu" type="button" aria-label="Open sidebar">☰</button>
     <span class="ax-tt" id="title">Asli</span>
-    <span class="ax-draft">Draft · sample data</span>
+    <span class="ax-eng" id="eng"></span><span class="ax-draft">Draft · sample data</span>
     <button class="ax-ib ax-mnew" id="newC2" type="button" aria-label="New chat">＋</button>
   </header>
   <div class="ax-scroll" id="scroll">
@@ -50,11 +50,11 @@
       <textarea id="inp" rows="1" placeholder="Ask Asli anything" aria-label="Message Asli"></textarea>
       <button class="ax-send" id="send" type="submit" aria-label="Send" disabled><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </form>
-    <p class="ax-note">Asli answers only from its verified listings. In this draft every place is sample data.</p>
+    <p class="ax-note">Asli answers from its verified listings and can make mistakes. In this draft every place is sample data.</p>
   </div>
 </main>
 </div>
-<script src="market-data.js"></script><script src="market-lib.js"></script><script src="guide-lib.js"></script><script src="asli-bot.js"></script>
+<script src="market-data.js"></script><script src="market-lib.js"></script><script src="guide-lib.js"></script><script src="asli-bot.js"></script><script src="asli-ai.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -62,7 +62,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const KEY='asli_chats';
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(_){return []}};
 const save=L=>{try{localStorage.setItem(KEY,JSON.stringify(L.slice(0,30)))}catch(_){}};
-let chats=load(),cur=null,busy=false;
+let chats=load().map(c=>c.h?c:{...c,h:(c.m||[]).flatMap(t=>{let a;try{a=BOT.answer(t)}catch(_){a={t:''}}return [{role:'user',content:t},{role:'assistant',content:'',html:a.t+(a.h?`<div class="ax-x">${a.h}</div>`:'')}]})}),cur=null,busy=false;
 const SUGS=[['Best dentist in NIBM','top rated, near you'],['Cheap vada pav in Wanowrie','budget street food'],['Which pharmacy delivers fastest?','ranked by delivery time'],['Carpenter who keeps to the quote','honest estimates'],['Cafés under ₹500 for two','for a date or friends'],['Which places are rising?','getting better lately']];
 $('cnt').textContent=ALL.length;
 $('sugs').innerHTML=SUGS.map(([a,b])=>`<button type="button" class="ax-sug"><b>${esc(a)}</b><span>${esc(b)}</span></button>`).join('');
@@ -75,7 +75,7 @@ $('form').onsubmit=e=>{e.preventDefault();const v=inp.value;if(!v.trim()||busy)r
 const scroll=$('scroll'),thread=$('thread');
 const nearBottom=()=>scroll.scrollHeight-scroll.scrollTop-scroll.clientHeight<120;
 const toBottom=()=>{scroll.scrollTop=scroll.scrollHeight;};
-function setMode(){const has=cur&&cur.m.length;document.body.classList.toggle('ax-has',!!has);$('title').textContent=has?cur.title:'Asli';}
+function setMode(){const has=cur&&cur.h.length;document.body.classList.toggle('ax-has',!!has);$('title').textContent=has?cur.title:'Asli';}
 function userEl(t){const d=document.createElement('div');d.className='ax-msg ax-u';d.innerHTML=`<div class="ax-ub">${esc(t)}</div>`;thread.appendChild(d);return d;}
 function botEl(){const d=document.createElement('div');d.className='ax-msg ax-b';d.innerHTML='<span class="ax-av" aria-hidden="true">a</span><div class="ax-bc"><div class="ax-bt"><span class="dots" aria-label="Asli is typing"><i></i><i></i><i></i></span></div></div>';thread.appendChild(d);return d;}
 function fill(d,a,anim){
@@ -93,14 +93,43 @@ function fill(d,a,anim){
  return new Promise(res=>{let i=0,j=0;const tick=()=>{stick=nearBottom();for(let k=0;k<step&&i<words.length;k++){const [n,ws]=words[i];n.textContent+=ws[j++];if(j>=ws.length){i++;j=0;}}if(stick)toBottom();if(i<words.length)setTimeout(tick,22);else{bt.classList.remove('ax-streaming');done();res();}};tick();});
 }
 function answer(t){try{return BOT.answer(t)}catch(e){return {t:'Sorry, I couldn’t work that out. Try asking another way, like “best café in Wanowrie”.'}}}
+let MODE='rules';const RAW=new Map();
+const badge=()=>{const e=$('eng');e.textContent=MODE==='rules'?'Quick answers':'Powered by Claude';e.classList.toggle('on',MODE!=='rules');};
+AI.mode().then(m=>{MODE=m;badge();});badge();
+const acts='<div class="ax-acts"><button type="button" class="ax-act" data-a="copy" aria-label="Copy answer">⧉ Copy</button><button type="button" class="ax-act" data-a="up" aria-label="Good answer">👍</button><button type="button" class="ax-act" data-a="down" aria-label="Bad answer">👎</button></div>';
+const wire=bc=>{const bt=bc.querySelector('.ax-bt');bc.querySelectorAll('.ax-act').forEach(b=>b.onclick=()=>{if(b.dataset.a==='copy'){navigator.clipboard?.writeText(bt.innerText).then(()=>{b.textContent='✓ Copied';setTimeout(()=>b.textContent='⧉ Copy',1400)}).catch(()=>{});}else{bc.querySelectorAll('[data-a=up],[data-a=down]').forEach(x=>x.classList.toggle('on',x===b));}});};
+const cardsHtml=L=>L.length?`<div class="ax-x"><div class="bcs">${L.map(BOT.card).join('')}</div></div>`:'';
+function aiFill(d,text,tks){const bc=d.querySelector('.ax-bc');bc.querySelector('.ax-bt').innerHTML=AI.md(text);const L=(tks||[]).map(t=>ALL.find(p=>p.tk===t)).filter(Boolean);bc.insertAdjacentHTML('beforeend',cardsHtml(L)+acts);wire(bc);}
+const plain=h=>{const x=document.createElement('div');x.innerHTML=h;return x.innerText.trim();};
+const typeOut=(bt,text)=>new Promise(res=>{if(RM){bt.innerHTML=AI.md(text);return res();}let n=0;const step=Math.max(4,Math.ceil(text.length/60));bt.classList.add('ax-streaming');const tick=()=>{const st=nearBottom();n=Math.min(text.length,n+step);bt.innerHTML=AI.md(text.slice(0,n));if(st)toBottom();if(n<text.length)setTimeout(tick,18);else{bt.classList.remove('ax-streaming');res();}};tick();});
+async function ruleReply(d,t,note){await new Promise(r=>setTimeout(r,RM?0:450));const a=answer(t),html=(note?`<p class="mut sm">${note}</p>`:'')+a.t;await fill(d,{t:html,h:a.h},true);return {role:'assistant',content:plain(a.t),html:html+(a.h?`<div class="ax-x">${a.h}</div>`:'')};}
 async function ask(t){t=t.trim();if(!t||busy)return;busy=true;grow();
- if(!cur){cur={id:Date.now().toString(36),title:t.length>40?t.slice(0,38)+'…':t,m:[]};chats.unshift(cur);}
+ if(!cur){cur={id:Date.now().toString(36),title:t.length>40?t.slice(0,38)+'…':t,h:[]};chats.unshift(cur);}
  else{chats=[cur,...chats.filter(c=>c!==cur)];}
- cur.m.push(t);save(chats);renderHist();setMode();
- userEl(t);const d=botEl();toBottom();
- await new Promise(r=>setTimeout(r,RM?0:500));
- await fill(d,answer(t),true);busy=false;grow();if(matchMedia('(pointer:fine)').matches)inp.focus();}
-function openChat(c){cur=c;thread.innerHTML='';(c?c.m:[]).forEach(t=>{userEl(t);fill(botEl(),answer(t),false);});setMode();renderHist();closeSide();requestAnimationFrame(toBottom);if(matchMedia('(pointer:fine)').matches)inp.focus();}
+ cur.h.push({role:'user',content:t});save(chats);renderHist();setMode();
+ userEl(t);const d=botEl();toBottom();let rec;
+ if(MODE==='rules')rec=await ruleReply(d,t);
+ else{
+  const bt=d.querySelector('.ax-bt');let got=false;
+  const raw=RAW.get(cur.id)||cur.h.slice(0,-1).map(m=>m.role==='user'?{role:'user',content:m.content}:{role:'assistant',content:[{type:'text',text:m.content||' '}]});raw.push({role:'user',content:t});
+  try{
+   const r=await AI.ask(cur.h.map(m=>({role:m.role,content:m.content||' '})),raw,{
+    onTool:n=>{if(!got){bt.innerHTML=`<span class="ax-tool"><span class="dots"><i></i><i></i><i></i></span> ${AI.STATUS[n]||'Working'}…</span>`;}},
+    onText:x=>{if(!x||x==='Thinking...')return;got=true;const st=nearBottom();bt.innerHTML=AI.md(x);bt.classList.add('ax-streaming');if(st)toBottom();}});
+   bt.classList.remove('ax-streaming');
+   const text=(r.text||'').trim()||'Sorry, I could not find an answer. Try asking another way.';
+   if(MODE==='api')await typeOut(bt,text);else bt.innerHTML=AI.md(text);
+   if(MODE==='api')RAW.set(cur.id,r.raw);
+   const tks=AI.cards(text).map(p=>p.tk);const bc=d.querySelector('.ax-bc');bc.insertAdjacentHTML('beforeend',cardsHtml(tks.map(k=>ALL.find(p=>p.tk===k)))+acts);wire(bc);
+   rec={role:'assistant',content:text,cards:tks};
+  }catch(e){
+   bt.classList.remove('ax-streaming');
+   if(e&&e.code==='not_granted'){MODE=ASLI_API?'api':'rules';badge();}
+   rec=await ruleReply(d,t,e&&e.code==='rate_limited'?'Claude is busy right now, so here is a quick answer from the listings:':'I couldn’t reach Claude just now, so here is a quick answer from the listings:');
+  }
+ }
+ cur.h.push(rec);save(chats);if(nearBottom())toBottom();busy=false;grow();if(matchMedia('(pointer:fine)').matches)inp.focus();}
+function openChat(c){cur=c;thread.innerHTML='';(c?c.h:[]).forEach(m=>{if(m.role==='user')userEl(m.content);else{const d=botEl();if(m.html){const bc=d.querySelector('.ax-bc');bc.querySelector('.ax-bt').innerHTML=m.html;bc.insertAdjacentHTML('beforeend',acts);wire(bc);}else aiFill(d,m.content,m.cards);}});setMode();renderHist();closeSide();requestAnimationFrame(toBottom);if(matchMedia('(pointer:fine)').matches)inp.focus();}
 function renderHist(){
  $('hist').innerHTML=chats.length?chats.map((c,i)=>`<li><button type="button" class="ax-h${c===cur?' on':''}" data-i="${i}">${esc(c.title)}</button><button type="button" class="ax-del" data-d="${i}" aria-label="Delete chat ${esc(c.title)}">✕</button></li>`).join(''):'<li class="ax-hnone">Your chats will appear here.</li>';
  $('hist').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openChat(chats[+b.dataset.i]));

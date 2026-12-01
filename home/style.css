@@ -163,3 +163,8 @@ details.dd{border:0;padding:0}
 .mvr>span:last-child{white-space:nowrap;font-weight:700}
 .mkt td{vertical-align:top}.nw{white-space:nowrap}.mkt .stars{font-size:12px}
 @media(max-width:900px){.hs2{display:none}}
+.segs{display:flex;flex-wrap:wrap;gap:6px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:5px;width:fit-content;max-width:100%}
+.segs button{all:unset;cursor:pointer;font-weight:700;font-size:15px;padding:10px 14px;border-radius:9px;min-height:24px}
+.segs button[aria-selected=true]{background:var(--bg);box-shadow:0 1px 4px #0000001f}
+.segs button:focus-visible{outline:2px solid var(--acc)}
+.kl{margin:0;padding-left:18px;color:var(--mut);display:grid;gap:4px;font-size:15px}

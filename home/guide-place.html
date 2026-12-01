@@ -28,7 +28,7 @@
   <div class="actions"><button class="btn" type="button" id="gW">✎ Write a review</button><button class="btn ghost" type="button" id="gS">☆ Save</button><button class="btn ghost" type="button" id="gSh">↗ Share</button><span class="mut sm" id="gMsg" aria-live="polite"></span></div>
 
   <section class="gsec2"><h2>Verified rating</h2>
-   <div class="card vr"><div class="vrl"><strong id="vR"></strong><div id="vS"></div><span class="mut sm" id="vC"></span><span class="vb" style="margin-top:6px">✓ Checked for fakes and duplicates</span></div>
+   <div class="card vr"><div class="vrl"><span class="vrk">Asli score</span><strong id="vR"></strong><div id="vS"></div><span class="mut sm" id="vC"></span><span class="vb" style="margin-top:6px">✓ Checked for fakes and duplicates</span></div>
     <div class="vrm"><div class="mut sm" style="margin-bottom:6px">By platform</div><div id="vP"></div><div class="mut sm" style="margin:12px 0 6px">Star breakdown</div><div id="vD"></div></div></div>
   </section>
 
@@ -84,9 +84,9 @@ function render(){
  document.title=`${P.n} · Asli · ReviewIndex`;const S=SEC[P.sec],mine=G.forPlace(P.tk),PL=G.platforms(P);
  $('gBand').style.setProperty('--h',G.hue(P.tk));
  $('gN').textContent=P.n;
- $('gR').innerHTML=`${star(P.r)}<b>${P.r.toFixed(1)}</b><span>(${(P.v+mine.length).toLocaleString('en-IN')} reviews)</span><span class="vb">✓ Verified</span>`;
+ $('gR').innerHTML=`${G.ascore(P,1)}${star(P.r)}<span>(${(P.v+mine.length).toLocaleString('en-IN')} reviews)</span><span class="vb">✓ Verified</span>${G.plats(P)}`;
  $('gT').innerHTML=[S.l,P.c,P.a,P.sec==='food'?`₹${P.two} for two`:''].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('');
- $('vR').textContent=P.r.toFixed(2);$('vS').innerHTML=star(P.r);$('vC').textContent=`Blended from ${P.v.toLocaleString('en-IN')} reviews`;
+ $('vR').textContent=P.r.toFixed(2);$('vS').innerHTML=star(P.r);$('vC').textContent=`${G.platforms(P).map(x=>x[1]).join(', ').replace(/, ([^,]*)$/,' and $1')} combined, from ${P.v.toLocaleString('en-IN')} reviews`;
  $('vP').innerHTML=PL.map(([k,l,r])=>`<div class="pbar"><span class="src ${k}">${l}</span><div class="kbar"><i style="width:${r/5*100}%;background:#f5a524"></i></div><b>${(+r).toFixed(1)}</b><span class="mut sm">${G.platCount(P,k).toLocaleString('en-IN')}</span></div>`).join('')+(mine.length?`<div class="pbar"><span class="src guide">Guide</span><div class="kbar"><i style="width:${mine.reduce((a,x)=>a+x.stars,0)/mine.length/5*100}%;background:#f5a524"></i></div><b>${(mine.reduce((a,x)=>a+x.stars,0)/mine.length).toFixed(1)}</b><span class="mut sm">${mine.length}</span></div>`:'');
  const D=G.dist(P),mx=Math.max(...D);$('vD').innerHTML=[5,4,3,2,1].map(s=>`<div class="mixr"><span>${s} ★</span><div class="mixb"><i style="width:${D[s-1]/mx*100}%;background:${s>=4?'var(--up)':s===3?'#f5a524':'var(--dn)'}"></i></div><span>${D[s-1].toLocaleString('en-IN')}</span></div>`).join('');
  const k=S.k.slice(0,1);
@@ -99,7 +99,7 @@ function render(){
  $('mLink').href='place.html#'+P.tk;
  const sv=JSON.parse(localStorage.getItem('ri_saved')||'[]');$('gS').textContent=sv.includes(P.tk)?'★ Saved':'☆ Save';
  const also=ALL.filter(p=>p.sec===P.sec&&p.tk!==P.tk&&(p.a===P.a||p.c===P.c)).sort((a,b)=>b.r-a.r).slice(0,10);
- $('also').innerHTML=also.map(p=>`<a class="alsoc" href="guide-place.html#${p.tk}">${G.cover(p,'wide')}<div style="padding:10px 12px"><b>${esc(p.n)}</b><div class="rs">${star(p.r)}<span class="mut sm">${p.v.toLocaleString('en-IN')}</span></div><span class="mut sm">${esc(p.c)} · ${esc(p.a)}</span></div></a>`).join('');
+ $('also').innerHTML=also.map(p=>`<a class="alsoc" href="guide-place.html#${p.tk}">${G.cover(p,'wide')}<div style="padding:10px 12px"><b>${esc(p.n)}</b><div class="rs">${G.ascore(p)}${star(p.r)}<span class="mut sm">${p.v.toLocaleString('en-IN')}</span></div><span class="mut sm">${esc(p.c)} · ${esc(p.a)}</span></div></a>`).join('');
  scrollTo(0,0);
 }
 function revs(){

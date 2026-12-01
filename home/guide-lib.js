@@ -46,3 +46,8 @@ G.fmtDate=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'num
 G.SRC={google:'Google',zomato:'Zomato',swiggy:'Swiggy',guide:'Asli review'};
 G.card=(x,area)=>`<article class="rv"><div class="rvh"><span class="av" style="--h:${G.hash(x.name)%360}">${esc(x.name[0])}</span><div><b>${esc(x.name)}</b><div class="mut sm">${esc(area||'Pune')}${x.count?` · ${x.count} reviews`:''}</div></div><span class="src ${x.src}">${G.SRC[x.src]}</span></div><div class="rvs">${star(x.stars)}<span class="mut sm">${G.fmtDate(x.date)}</span></div><p>${esc(x.text)}</p><div class="rvf"><button type="button" class="hb" data-h="${esc(x.name+x.date)}">👍 Helpful <span>${x.helpful||0}</span></button></div></article>`;
 G.LABEL=['','Not good','Could have been better','OK','Good','Great'];
+// Asli score: the headline rating, Google + Zomato + Swiggy combined (weighted by review counts). Platform ratings shown beside it.
+G.PAB={google:'G',zomato:'Z',swiggy:'S'};
+G.ascore=(p,big)=>`<span class="asc${big?' big':''}" title="Asli score: ${G.platforms(p).map(x=>x[1]).join(', ').replace(/, ([^,]*)$/,' and $1')} ratings combined"><b>${p.r.toFixed(1)}</b><small>Asli score</small></span>`;
+G.plats=p=>`<span class="aplats">${G.platforms(p).map(([k,l,r])=>`<span class="ap ${k}" title="${l} rating">${l} ${(+r).toFixed(1)}</span>`).join('')}</span>`;
+G.platText=p=>G.platforms(p).map(([k,l,r])=>`${l} ${(+r).toFixed(1)}`).join(' · ');

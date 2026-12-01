@@ -132,7 +132,7 @@ $('q').addEventListener('input',()=>{const q=$('q').value.trim().toLowerCase();i
  const cats=Object.values(CATS).flat().filter(c=>c.toLowerCase().includes(q)).slice(0,3).map(c=>({t:'cat',l:c}));
  const pl=ALL.filter(p=>p.n.toLowerCase().includes(q)).sort((a,b)=>score(b)-score(a)).slice(0,4).map(p=>({t:'place',l:p.n,p}));
  const L=[...types,...cats,...pl].slice(0,7);
- $('sug').innerHTML=L.map((x,i)=>`<button type="button" role="option" data-i="${i}">${x.t==='place'?`<b>${esc(x.l)}</b><span>${esc(x.p.c)} · ${esc(x.p.a)} · ${x.p.r.toFixed(1)} ★</span>`:`<b>${x.t==='type'?'Top 5 '+esc(x.l.toLowerCase()):esc(x.l)}</b><span>${x.t==='type'?'Business type':'Category'}</span>`}</button>`).join('');
+ $('sug').innerHTML=L.map((x,i)=>`<button type="button" role="option" data-i="${i}">${x.t==='place'?`<b>${esc(x.l)}</b><span>${esc(x.p.c)} · ${esc(x.p.a)} · Asli score ${x.p.r.toFixed(1)}</span>`:`<b>${x.t==='type'?'Top 5 '+esc(x.l.toLowerCase()):esc(x.l)}</b><span>${x.t==='type'?'Business type':'Category'}</span>`}</button>`).join('');
  $('sug').hidden=!L.length;
  $('sug').querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.i];hideSug();if(x.t==='place'){location.href='guide-place.html#'+x.p.tk;return;}if(x.t==='type'){sec=x.s;cat='';}else{cat=x.l;sec=ALL.find(p=>p.c===x.l)?.sec||'';}$('q').value=x.l;go();});});
 $('q').addEventListener('keydown',e=>{const B=[...$('sug').querySelectorAll('button')];if($('sug').hidden||!B.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();si=(si+(e.key==='ArrowDown'?1:-1)+B.length)%B.length;B[si].focus();}if(e.key==='Escape')hideSug();});
@@ -147,14 +147,14 @@ function render(){
  L.sort((a,b)=>so==='r'?b.r-a.r:so==='v'?b.v-a.v:so==='t'?b.t-a.t:score(b)-score(a));
  const P5=[...L].sort((a,b)=>score(b)-score(a)).slice(0,5),lab=cat||(sec?SEC[sec].l:q?`“${$('q').value.trim()}”`:'places');
  $('pT').textContent=!L.length?`No matches for ${lab}`:`Top ${Math.min(5,L.length)} ${lab===lab.toLowerCase()||lab.startsWith('“')?lab:lab.toLowerCase()} in ${ar||'Pune'}`;$('pS').textContent=L.length?`picked from ${L.length} verified place${L.length===1?'':'s'}`:'';
- $('pL').innerHTML=P5.map((p,i)=>`<li><a class="pick" href="guide-place.html#${p.tk}"><span class="pn">${i+1}</span>${G.cover(p)}<div class="pb"><h3>${esc(p.n)}</h3><div class="rs">${star(p.r)}<b>${p.r.toFixed(1)}</b><span class="mut">(${p.v.toLocaleString('en-IN')})</span><span class="vb">✓ Verified</span></div><div class="tags"><span>${esc(p.c)}</span><span>${esc(p.a)}</span>${p.sec==='food'?`<span>₹${p.two} for two</span>`:''}</div><p class="why"><b>Why we picked it:</b> ${reason(p)}</p></div></a></li>`).join('')||'<li class="card"><h3>No matches yet</h3><p>Try another word, like dentist, vada pav or carpenter, or pick a category below.</p></li>';
+ $('pL').innerHTML=P5.map((p,i)=>`<li><a class="pick" href="guide-place.html#${p.tk}"><span class="pn">${i+1}</span>${G.cover(p)}<div class="pb"><h3>${esc(p.n)}</h3><div class="rs">${G.ascore(p)}${star(p.r)}<span class="mut">(${p.v.toLocaleString('en-IN')})</span><span class="vb">✓ Verified</span></div>${G.plats(p)}<div class="tags"><span>${esc(p.c)}</span><span>${esc(p.a)}</span>${p.sec==='food'?`<span>₹${p.two} for two</span>`:''}</div><p class="why"><b>Why we picked it:</b> ${reason(p)}</p></div></a></li>`).join('')||'<li class="card"><h3>No matches yet</h3><p>Try another word, like dentist, vada pav or carpenter, or pick a category below.</p></li>';
  const what=cat||(sec?SEC[sec].l:q?`“${$('q').value.trim()}”`:'');
  $('rT').textContent=`All results${what?': '+what:''}`;
  $('rC').textContent=`${L.length} verified result${L.length===1?'':'s'}`;
  const show=L.slice(0,page*PER);
  $('rL').innerHTML=show.map((p,i)=>{const top=G.reviews(p,G.platforms(p)[0][0]).top[0],mine=G.forPlace(p.tk).length,cnt=p.v+mine;
-  return `<a class="res" href="guide-place.html#${p.tk}">${G.cover(p)}<div class="rb"><h3>${i+1}. ${esc(p.n)}</h3><div class="rs">${star(p.r)}<b>${p.r.toFixed(1)}</b><span class="mut">(${cnt.toLocaleString('en-IN')} reviews)</span><span class="vb">✓ Verified</span>${p.t>=.05?'<span class="hot">▲ Rising</span>':''}</div>
-  <div class="tags"><span>${esc(p.c)}</span><span>${esc(p.a)}</span>${p.sec==='food'?`<span>₹${p.two} for two</span>`:''}${G.platforms(p).map(x=>`<span class="pt">${x[1]} ${(+x[2]).toFixed(1)}</span>`).join('')}</div>
+  return `<a class="res" href="guide-place.html#${p.tk}">${G.cover(p)}<div class="rb"><h3>${i+1}. ${esc(p.n)}</h3><div class="rs">${G.ascore(p)}${star(p.r)}<span class="mut">(${cnt.toLocaleString('en-IN')} reviews)</span><span class="vb">✓ Verified</span>${p.t>=.05?'<span class="hot">▲ Rising</span>':''}</div>${G.plats(p)}
+  <div class="tags"><span>${esc(p.c)}</span><span>${esc(p.a)}</span>${p.sec==='food'?`<span>₹${p.two} for two</span>`:''}</div>
   <p class="snip">“${esc(top.text)}” <span class="mut">— ${esc(top.name)}, ${G.SRC[top.src]}</span></p></div></a>`}).join('')||'<div class="card"><h3>No places found</h3><p>Try another word, area or category.</p></div>';
  $('rM').style.display=show.length<L.length?'':'none';
 }

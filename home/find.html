@@ -3,173 +3,156 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verified Guide · Find cafés and restaurants by checked ratings · ReviewIndex</title>
-<meta name="description" content="One honest rating per place, combined from Google, Zomato and Swiggy and checked for fake reviews.">
+<title>Verified Guide · Find places you can trust · ReviewIndex</title>
+<meta name="description" content="Verified ratings and reviews for cafés, restaurants, medical stores and grocery shops in Pune.">
 <link rel="stylesheet" href="style.css">
-<style>
-.search{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;margin:22px 0 10px}
-.search input,.search select{min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;padding:0 12px}
-@media(max-width:700px){.search{grid-template-columns:1fr 1fr}.search input{grid-column:1/-1}}
-.count{font-size:14px;color:var(--mut);margin:6px 0 14px}
-.list{display:grid;gap:12px}
-.place{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:6px 16px}
-.place h3{margin:0;font-size:18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.ver{font-size:11px;font-weight:700;color:var(--up);border:1px solid currentColor;border-radius:99px;padding:1px 8px}
-.meta{font-size:14px;color:var(--mut)}
-.score{text-align:right}.score strong{font-size:30px;letter-spacing:-.02em;line-height:1;display:block}.score span{font-size:13px;font-weight:700}
-.plats{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1;font-size:12px}
-.plats span{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
-.says{grid-column:1/-1;font-size:14px;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:4px}
-@media(max-width:560px){.says{grid-template-columns:1fr}}
-.spark{width:90px;height:28px;display:block;margin:6px 0 0 auto}
-.locked{position:relative}
-.locked>.place{filter:blur(5px);pointer-events:none;user-select:none}
-.gate{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px}
-.gate div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;max-width:380px;box-shadow:0 10px 30px #0000001a}
-.gate p{margin:6px 0 14px;color:var(--mut)}
-.trialbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
-</style>
 </head>
 <body>
-<div class="draftbar">Draft · fictional places and numbers, prices marked <span class="ph">placeholder</span></div>
-
+<div class="draftbar">Draft site · prices marked <span class="ph">placeholder</span> and all sample numbers are not final</div>
 <header class="bar"><div class="wrap">
   <a class="logo" href="index.html"><i>RI</i>ReviewIndex</a>
-  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><details class="dd"><summary class="on">Our products</summary><div class="ddm"><a href="automation.html"><b>Data & AI Automation</b><span>Pipelines, dashboards and AI workflows</span></a><a href="analytics.html"><b>Review Analytics</b><span>Weekly ratings, themes and fix plan</span></a><a href="market-index.html"><b>Market Index</b><span>Free: cafés, medicals and grocery ranked</span></a><a href="reports.html"><b>Business Reports</b><span>Custom answers to your questions</span></a><a href="find.html" aria-current="page"><b>Verified Guide</b><span>For diners: checked ratings</span></a></div></details><a href="index.html#contact">Contact</a><a class="btn sm" href="#plans" id="navTrial">Start free trial</a></nav>
+  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><details class="dd"><summary class="on">Our products</summary><div class="ddm"><a href="automation.html"><b>Data & AI Automation</b><span>Pipelines, dashboards and AI workflows</span></a><a href="analytics.html"><b>Review Analytics</b><span>Weekly ratings, themes and fix plan</span></a><a href="market-index.html"><b>Market Index</b><span>Free: cafés, medicals and grocery ranked</span></a><a href="reports.html"><b>Business Reports</b><span>Custom answers to your questions</span></a><a href="find.html" aria-current="page"><b>Verified Guide</b><span>For everyone: find places and read reviews</span></a></div></details><a href="index.html#contact">Contact</a><a class="btn sm" href="analytics.html#plans">Free month</a></nav>
 </div></header>
 
-<main><div class="wrap">
-  <div style="padding:40px 0 8px">
-    <p class="eyebrow">Verified Guide · Pune</p>
-    <h1 style="font-size:clamp(30px,5.5vw,44px)">Find a good place to eat, with ratings you can trust.</h1>
-    <p class="lead">One rating per place, combined from Google, Zomato and Swiggy, with fake and duplicate reviews removed. See who is getting better, not just who is popular.</p>
+<main>
+<div class="ghero"><div class="wrap">
+  <p class="eyebrow" style="color:#7dd3c0">Verified Guide · Pune</p>
+  <h1>Find places your neighbours trust.</h1>
+  <p class="lead">One honest rating for every café, restaurant, medical store and grocery shop, built from Google, Zomato and Swiggy reviews and checked for fakes.</p>
+  <form class="gsearch" id="gs" role="search">
+    <label class="gs1"><span>Find</span><input id="q" type="search" placeholder="Cafés, dosa, 24-hour pharmacy, organic…" autocomplete="off"></label>
+    <label class="gs2"><span>Near</span><select id="ar"><option value="">All of Pune</option></select></label>
+    <button class="gsb" type="submit" aria-label="Search">Search</button>
+  </form>
+  <div class="qchips" id="qc"></div>
+</div></div>
+
+<div class="wrap">
+<section class="gsec" id="cats">
+  <h2>Browse by category</h2>
+  <div class="grid g3" id="catG"></div>
+</section>
+
+<section class="gsec" id="results">
+  <div class="rhead"><h2 id="rT">Top rated in Pune</h2>
+    <div class="rtools"><div class="segs sm" id="secB"></div>
+    <select id="so" class="inp sm" aria-label="Sort"><option value="rec">Recommended</option><option value="r">Highest rated</option><option value="v">Most reviewed</option><option value="t">Rising fastest</option></select></div></div>
+  <p class="mut sm" id="rC"></p>
+  <div id="rL" class="rlist"></div>
+  <div style="text-align:center;margin-top:16px"><button class="btn ghost" id="rM" type="button">Show more</button></div>
+</section>
+
+<section class="gsec" id="recent">
+  <div class="rhead"><h2>Recent activity</h2><button class="btn" type="button" id="wrBtn">✎ Write a review</button></div>
+  <div class="grid g3" id="act"></div>
+</section>
+
+<section class="gsec" id="plans">
+  <h2>Guide Plus</h2>
+  <p class="sub">Browsing and writing reviews are free. Plus adds alerts and deeper data.</p>
+  <div class="grid g2" style="max-width:820px">
+    <div class="card tier"><h3>Free</h3><div class="price">₹0</div><ul><li>Every verified place and rating</li><li>Top and lowest reviews from each platform</li><li>Write your own reviews</li></ul></div>
+    <div class="card tier best"><span class="tag">14 days free</span><h3>Guide Plus</h3><div class="price">₹49 <small>/month</small> <span class="ph">placeholder</span></div><ul><li>12-month trend for every place</li><li>Alerts when a favourite slips</li><li>Sector KPIs like wait time and stock</li><li>Saved lists across devices</li></ul><a class="btn" href="#plans">Start 14-day free trial</a></div>
   </div>
+</section>
 
-  <div class="trialbar" id="trialbar"></div>
-
-  <div class="search" role="search">
-    <input id="q" type="search" placeholder="Search a place, dish or cuisine" aria-label="Search">
-    <select id="area" aria-label="Area"><option value="">All areas</option></select>
-    <select id="cui" aria-label="Cuisine"><option value="">All cuisines</option></select>
-    <select id="sort" aria-label="Sort"><option value="r">Top rated</option><option value="t">Rising fastest</option><option value="p">Lowest price</option></select>
-  </div>
-  <p class="count" id="count"></p>
-  <div class="list" id="list"></div>
-
-  <section id="plans" style="margin-top:40px">
-    <h2>Plans for diners</h2>
-    <p class="sub">Try everything free for 14 days. No card needed to start.</p>
-    <div class="grid g3">
-      <div class="card tier">
-        <h3>Free</h3>
-        <div class="price">₹0</div>
-        <p class="note">Always free</p>
-        <ul>
-          <li>Top <span class="fpa">2</span> places in each area</li>
-          <li>Verified rating for every place</li>
-          <li class="no">Trends and what guests say</li>
-          <li class="no">Full list and filters</li>
-        </ul>
-        <a class="btn ghost" href="#list">Browse free</a>
-      </div>
-      <div class="card tier best">
-        <span class="tag">14 days free</span>
-        <h3>Guide Plus</h3>
-        <div class="price">₹49 <small>/month</small> <span class="ph">placeholder</span></div>
-        <p class="note">After your free trial. Cancel anytime.</p>
-        <ul>
-          <li>Every verified place in Pune</li>
-          <li>3-month trend for each place</li>
-          <li>What guests praise and complain about</li>
-          <li>Search by dish, area and price</li>
-          <li>Alerts when a favourite slips</li>
-        </ul>
-        <button class="btn" type="button" data-trial>Start 14-day free trial</button>
-      </div>
-      <div class="card tier">
-        <h3>Guide Plus yearly</h3>
-        <div class="price">₹399 <small>/year</small> <span class="ph">placeholder</span></div>
-        <p class="note">Same as Plus, about 4 months free</p>
-        <ul>
-          <li>Everything in Guide Plus</li>
-          <li>Early access to new areas</li>
-        </ul>
-        <button class="btn ghost" type="button" data-trial>Start free trial</button>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>How we verify</h2>
-    <ol class="steps">
-      <li><b>All platforms</b><span>Reviews from Google, Zomato and Swiggy are combined, weighted by volume.</span></li>
-      <li><b>No fakes</b><span>Duplicates, copy-paste reviews and sudden bursts are removed.</span></li>
-      <li><b>Recent first</b><span>The last 3 months count most, so the rating reflects the place today.</span></li>
-      <li><b>No paid spots</b><span>Businesses cannot pay to rank higher or hide reviews.</span></li>
-    </ol>
-  </section>
-</div></main>
-
+<section class="gsec">
+  <h2>How we verify</h2>
+  <ol class="steps">
+    <li><b>All platforms</b><span>Google, Zomato and Swiggy reviews combined, weighted by volume.</span></li>
+    <li><b>No fakes</b><span>Duplicates, copy-paste reviews and sudden bursts are removed.</span></li>
+    <li><b>Recent first</b><span>The last 3 months count most, so the rating reflects the place today.</span></li>
+    <li><b>No paid spots</b><span>Businesses cannot pay to rank higher or hide reviews.</span></li>
+  </ol>
+  <p class="note" style="margin-top:16px !important">Draft: every place, rating and review shown is fictional sample data.</p>
+</section>
+</div>
+<div class="modal" id="wm" hidden role="dialog" aria-modal="true" aria-labelledby="wmT">
+  <form class="mbox" id="wf" novalidate>
+    <div class="mhead"><h2 id="wmT" style="font-size:22px;margin:0">Write a review</h2><button type="button" class="x" id="wx" aria-label="Close">×</button></div>
+    <p class="mut" id="wmP" style="margin:4px 0 14px"></p>
+    <label class="lbl" for="wpl" id="wplL">Place</label><select id="wpl" class="inp"></select>
+    <div class="lbl">Your rating</div>
+    <div class="picker" id="pick" role="radiogroup" aria-label="Your rating"><button type="button" role="radio" aria-checked="false" data-v="1" aria-label="1 stars">★</button><button type="button" role="radio" aria-checked="false" data-v="2" aria-label="2 stars">★</button><button type="button" role="radio" aria-checked="false" data-v="3" aria-label="3 stars">★</button><button type="button" role="radio" aria-checked="false" data-v="4" aria-label="4 stars">★</button><button type="button" role="radio" aria-checked="false" data-v="5" aria-label="5 stars">★</button><span id="pickL" class="mut">Select your rating</span></div>
+    <label class="lbl" for="wt">Your review</label>
+    <textarea id="wt" class="inp" rows="5" placeholder="What did you order or buy? How was the service, price and wait? Be specific, it helps others."></textarea>
+    <div class="mut sm" id="wtc" style="text-align:right">0 / 30 characters minimum</div>
+    <label class="lbl" for="wn">Your name</label><input id="wn" class="inp" maxlength="40" placeholder="e.g. Priya S.">
+    <p class="err" id="we" hidden></p>
+    <div class="ctas" style="margin-top:14px"><button class="btn" type="submit">Post review</button><button class="btn ghost" type="button" id="wc">Cancel</button></div>
+    <p class="note" style="margin:12px 0 0 !important">Draft: reviews are saved in this browser only. Going live needs a database and review checks.</p>
+  </form>
+</div><script src="market-data.js"></script><script src="market-lib.js"></script><script src="guide-lib.js"></script>
+</main>
 <footer><div class="wrap">
   <span>© 2026 ReviewIndex · Pune</span>
-  <span>Own a café or restaurant? <a href="analytics.html">See your own numbers</a></span>
+  <span><b>Our products:</b> <a href="automation.html">Data &amp; AI</a> · <a href="analytics.html">Review Analytics</a> · <a href="market-index.html">Market Index</a> · <a href="reports.html">Business Reports</a> · <a href="find.html">Verified Guide</a></span>
 </div></footer>
-
 <script>
-// Fictional sample data. Replace with researched places.
-const P=[
- {n:"Saffron Lane",a:"Wanowrie",c:"North Indian",two:900,r:4.51,t:.09,g:4.5,z:4.6,s:4.4,v:612,good:"Dal makhani, quick service",bad:"Parking is tight",h:[4.38,4.4,4.42,4.45,4.47,4.51]},
- {n:"The Daily Grind",a:"Koregaon Park",c:"Café",two:700,r:4.44,t:.02,g:4.5,z:4.4,s:4.3,v:830,good:"Cold brew, work-friendly",bad:"Busy weekends",h:[4.41,4.42,4.42,4.43,4.43,4.44]},
- {n:"Butter & Bloom",a:"Wanowrie",c:"Bakery",two:500,r:4.38,t:-.04,g:4.4,z:4.3,s:4.4,v:402,good:"Croissants, friendly staff",bad:"Runs out by evening",h:[4.43,4.42,4.41,4.4,4.39,4.38]},
- {n:"Mango Tree Kitchen",a:"Kharadi",c:"South Indian",two:450,r:4.35,t:.05,g:4.3,z:4.4,s:4.3,v:521,good:"Filter coffee, dosa",bad:"Slow at lunch",h:[4.29,4.3,4.31,4.33,4.34,4.35]},
- {n:"Chai Point Corner",a:"Hadapsar",c:"Café",two:250,r:4.33,t:-.01,g:4.3,z:4.4,s:4.2,v:1140,good:"Cheap, fast snacks",bad:"Small seating",h:[4.34,4.34,4.33,4.34,4.33,4.33]},
- {n:"Copper Kettle Café",a:"Wanowrie",c:"Café",two:650,r:4.32,t:.07,g:4.3,z:4.4,s:4.2,v:488,good:"Pancakes, cosy space",bad:"Wait time",h:[4.25,4.26,4.28,4.29,4.31,4.32]},
- {n:"Spice Route Thali",a:"Hadapsar",c:"Maharashtrian",two:400,r:4.29,t:.11,g:4.3,z:4.3,s:4.2,v:356,good:"Unlimited thali, value",bad:"Noisy",h:[4.18,4.2,4.22,4.25,4.27,4.29]},
- {n:"Olive & Ember",a:"Koregaon Park",c:"Italian",two:1600,r:4.24,t:-.08,g:4.3,z:4.2,s:4.1,v:298,good:"Wood-fired pizza",bad:"Pricey for the portion",h:[4.32,4.31,4.29,4.27,4.25,4.24]},
- {n:"Momo Mandi",a:"Kharadi",c:"Tibetan",two:350,r:4.21,t:.03,g:4.2,z:4.3,s:4.1,v:610,good:"Jhol momos",bad:"Delivery runs late",h:[4.18,4.18,4.19,4.2,4.2,4.21]},
- {n:"Noodle Yard",a:"Wanowrie",c:"Chinese",two:600,r:4.05,t:-.11,g:4.1,z:4.0,s:4.0,v:377,good:"Big portions",bad:"Oily, inconsistent",h:[4.16,4.14,4.12,4.1,4.07,4.05]},
- {n:"Brick Oven Co.",a:"Kharadi",c:"Italian",two:1100,r:3.98,t:-.06,g:4.0,z:4.0,s:3.9,v:244,good:"Garlic bread",bad:"Cold on delivery",h:[4.04,4.03,4.02,4.0,3.99,3.98]},
- {n:"Green Leaf Bowls",a:"Koregaon Park",c:"Healthy",two:800,r:4.16,t:.06,g:4.2,z:4.1,s:4.2,v:214,good:"Fresh salads",bad:"Small portions",h:[4.1,4.11,4.12,4.14,4.15,4.16]}
-];
-const FREE_PER_AREA=2, TRIAL_DAYS=14, KEY='ri_trial_start';
-const $=id=>document.getElementById(id);
-const uniq=k=>[...new Set(P.map(p=>p[k]))].sort();
-uniq('a').forEach(v=>$('area').add(new Option(v,v)));
-uniq('c').forEach(v=>$('cui').add(new Option(v,v)));
-
-function trialLeft(){const s=+localStorage.getItem(KEY);if(!s)return null;return Math.max(0,TRIAL_DAYS-Math.floor((Date.now()-s)/864e5));}
-function hasAccess(){const l=trialLeft();return l!==null&&l>0;}
-function startTrial(){if(!localStorage.getItem(KEY))localStorage.setItem(KEY,Date.now());render();window.scrollTo({top:$('trialbar').offsetTop-80,behavior:'smooth'});}
-document.querySelectorAll('[data-trial]').forEach(b=>b.onclick=startTrial);
-
-function spark(h,up){const mn=Math.min(...h),mx=Math.max(...h),rg=mx-mn||1;const pts=h.map((v,i)=>`${i*18},${26-((v-mn)/rg)*22}`).join(' ');return `<svg class="spark" viewBox="0 0 90 28" aria-hidden="true"><polyline fill="none" stroke="var(--${up?'up':'dn'})" stroke-width="2" points="${pts}"/></svg>`;}
-function card(p,full){const up=p.t>=0;return `<article class="place">
- <div><h3>${p.n} <span class="ver">✓ Verified</span></h3><div class="meta">${p.c} · ${p.a} · ₹${p.two} for two · ${p.v.toLocaleString('en-IN')} reviews</div></div>
- <div class="score"><strong>${p.r.toFixed(2)}</strong><span class="stars" style="--r:${p.r}" role="img" aria-label="${p.r.toFixed(1)} out of 5 stars">★★★★★</span><br>${full?`<span class="${up?'up':'dn'}">${up?'▲ +':'▼ '}${p.t.toFixed(2)} 3M</span>${spark(p.h,up)}`:''}</div>
- <div class="plats"><span>Google ${p.g.toFixed(1)}</span><span>Zomato ${p.z.toFixed(1)}</span><span>Swiggy ${p.s.toFixed(1)}</span></div>
- ${full?`<div class="says"><div><b class="up">Praised:</b> ${p.good}</div><div><b class="dn">Complaints:</b> ${p.bad}</div></div>`:''}
-</article>`;}
-
-function render(){
- const acc=hasAccess(),left=trialLeft();
- $('trialbar').innerHTML=acc?`<span>✓ <b>Free trial active</b>, ${left} day${left===1?'':'s'} left. Full list, trends and what guests say are unlocked.</span><a class="btn sm ghost" href="#plans">Keep it for ₹49/month</a>`
-  :left===0?`<span><b>Your free trial has ended.</b> You can still see the top ${FREE_PER_AREA} in each area.</span><a class="btn sm" href="#plans">Continue for ₹49/month</a>`
-  :`<span>You're seeing the free view: top ${FREE_PER_AREA} per area, ratings only.</span><button class="btn sm" type="button" id="tb">Unlock everything free for 14 days</button>`;
- if($('tb'))$('tb').onclick=startTrial;
- $('navTrial').textContent=acc?`Trial: ${left}d left`:'Start free trial';
- const q=$('q').value.trim().toLowerCase(),a=$('area').value,c=$('cui').value,s=$('sort').value;
- let r=P.filter(p=>(!a||p.a===a)&&(!c||p.c===c)&&(!q||(p.n+' '+p.c+' '+p.a+' '+p.good).toLowerCase().includes(q)));
- r.sort((x,y)=>s==='t'?y.t-x.t:s==='p'?x.two-y.two:y.r-x.r);
- let shown=r,hidden=[];
- if(!acc){const top=new Set();uniq('a').forEach(ar=>P.filter(p=>p.a===ar).sort((x,y)=>y.r-x.r).slice(0,FREE_PER_AREA).forEach(p=>top.add(p.n)));shown=r.filter(p=>top.has(p.n));hidden=r.filter(p=>!top.has(p.n));}
- $('count').textContent=`${r.length} verified place${r.length===1?'':'s'}`+(hidden.length?` · ${hidden.length} more with Guide Plus`:'');
- $('list').innerHTML=(shown.map(p=>card(p,acc)).join('')||'<p class="mut">No places match. Try another area or cuisine.</p>')
-  +(hidden.length?`<div class="locked">${hidden.slice(0,2).map(p=>card(p,false)).join('')}<div class="gate"><div><b>${hidden.length} more place${hidden.length===1?'':'s'} match your search</b><p>See every verified place, trends and what guests say.</p><button class="btn" type="button" data-trial2>Start 14-day free trial</button></div></div></div>`:'');
- document.querySelectorAll('[data-trial2]').forEach(b=>b.onclick=startTrial);
-}
-['q','area','cui','sort'].forEach(id=>$(id).addEventListener('input',render));
-render();
+{
+const IDX=[["Saffron Lane","SAFL",4.51,.09,58],["The Daily Grind","DGRN",4.44,.02,47],["Butter & Bloom","BTBL",4.38,-.04,33],["Mango Tree Kitchen","MNGT",4.35,.05,39],["Chai Point Corner","CHPC",4.33,-.01,72],["Copper Kettle Café","CPKT",4.32,.07,41],["Noodle Yard","NDLY",4.05,-.11,29],["Brick Oven Co.","BRKO",3.98,-.06,24]];
+const star=r=>`<span class="stars" style="--r:${r}" role="img" aria-label="${r.toFixed(1)} out of 5 stars">★★★★★</span>`;
+const fmt=c=>(c>=0?'▲ +':'▼ ')+c.toFixed(2);
+const tp=document.getElementById('tape');if(tp){const t=IDX.map(p=>`<span><b>${p[1]}</b>${p[2].toFixed(2)} <span class="${p[3]>=0?'up':'dn'}">${fmt(p[3])}</span></span>`).join('');tp.innerHTML=t+t;}
 document.addEventListener('click',e=>{document.querySelectorAll('.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false;});});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dd[open]').forEach(d=>d.open=false);});
+const CATS={food:['Café','North Indian','South Indian','Bakery','Chinese','Biryani','Maharashtrian','Desserts'],med:['Pharmacy','24-hour pharmacy','Pharmacy + clinic','Surgical and pharmacy'],gro:['Kirana store','Supermarket','Fruits and vegetables','Organic store']};
+const ICON={food:'☕',med:'✚',gro:'🧺'};
+let sec='',cat='',page=1;const PER=10;
+[...new Set(ALL.map(p=>p.a))].sort().forEach(a=>$('ar').add(new Option(a,a)));
+$('qc').innerHTML=['Café','Biryani','24-hour pharmacy','Organic store','Bakery','Kirana store'].map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+$('catG').innerHTML=Object.entries(SEC).map(([k,S])=>{const L=ALL.filter(p=>p.sec===k),cs=CATS[k].filter(c=>L.some(p=>p.c===c));return `<div class="card catc"><div class="cath"><span class="cico">${ICON[k]}</span><div><h3 style="margin:0">${S.l}</h3><span class="mut sm">${L.length} verified places</span></div></div><div class="cchips">${cs.map(c=>`<button type="button" data-s="${k}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}<button type="button" data-s="${k}" data-c="" class="all">All ${S.l.toLowerCase()} →</button></div></div>`}).join('');
+$('secB').innerHTML=[['','All'],...Object.entries(SEC).map(([k,S])=>[k,S.l])].map(([k,l])=>`<button type="button" data-s="${k}">${l}</button>`).join('');
+const go=()=>{page=1;render();$('results').scrollIntoView({behavior:'smooth'});};
+document.querySelectorAll('#catG button').forEach(b=>b.onclick=()=>{sec=b.dataset.s;cat=b.dataset.c;$('q').value='';go();});
+document.querySelectorAll('#qc button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;sec=ALL.find(p=>p.c===cat)?.sec||'';$('q').value='';go();});
+document.querySelectorAll('#secB button').forEach(b=>b.onclick=()=>{sec=b.dataset.s;cat='';page=1;render();});
+$('gs').onsubmit=e=>{e.preventDefault();cat='';sec='';go();};
+$('ar').onchange=()=>{page=1;render();};$('so').onchange=()=>{page=1;render();};
+$('rM').onclick=()=>{page++;render();};
+const score=p=>p.r*Math.log10(p.v+10);
+function render(){
+ const q=$('q').value.trim().toLowerCase(),ar=$('ar').value,so=$('so').value;
+ document.querySelectorAll('#secB button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===sec));
+ let L=ALL.filter(p=>(!sec||p.sec===sec)&&(!cat||p.c===cat)&&(!ar||p.a===ar)&&(!q||(p.n+' '+p.c+' '+p.a+' '+p.good+' '+SEC[p.sec].l).toLowerCase().includes(q)));
+ L.sort((a,b)=>so==='r'?b.r-a.r:so==='v'?b.v-a.v:so==='t'?b.t-a.t:score(b)-score(a));
+ const what=cat||(sec?SEC[sec].l:q?`“${$('q').value.trim()}”`:'');
+ $('rT').textContent=(what?what+': ':'')+(so==='t'?'rising fastest':so==='v'?'most reviewed':'top rated')+' in '+(ar||'Pune');$('rT').textContent=$('rT').textContent.replace(/^./,c=>c.toUpperCase());
+ $('rC').textContent=`${L.length} verified result${L.length===1?'':'s'}`;
+ const show=L.slice(0,page*PER);
+ $('rL').innerHTML=show.map((p,i)=>{const top=G.reviews(p,G.platforms(p)[0][0]).top[0],mine=G.forPlace(p.tk).length,cnt=p.v+mine;
+  return `<a class="res" href="guide-place.html#${p.tk}">${G.cover(p)}<div class="rb"><h3>${i+1}. ${esc(p.n)}</h3><div class="rs">${star(p.r)}<b>${p.r.toFixed(1)}</b><span class="mut">(${cnt.toLocaleString('en-IN')} reviews)</span><span class="vb">✓ Verified</span>${p.t>=.05?'<span class="hot">▲ Rising</span>':''}</div>
+  <div class="tags"><span>${esc(p.c)}</span><span>${esc(p.a)}</span>${p.sec==='food'?`<span>₹${p.two} for two</span>`:''}${G.platforms(p).map(x=>`<span class="pt">${x[1]} ${(+x[2]).toFixed(1)}</span>`).join('')}</div>
+  <p class="snip">“${esc(top.text)}” <span class="mut">— ${esc(top.name)}, ${G.SRC[top.src]}</span></p></div></a>`}).join('')||'<div class="card"><h3>No places found</h3><p>Try another word, area or category.</p></div>';
+ $('rM').style.display=show.length<L.length?'':'none';
+}
+function activity(){
+ const mine=G.mine().slice(0,3).map(x=>({...x,date:new Date(x.date),src:'guide'}));
+ const r=G.rng('act'),gen=[];for(let i=0;gen.length<6-mine.length&&i<40;i++){const p=ALL[Math.floor(r()*ALL.length)],pl=G.platforms(p)[0][0],x=G.reviews(p,pl).top[i%3];gen.push({...x,tk:p.tk});}
+ $('act').innerHTML=[...mine,...gen].map(x=>{const p=ALL.find(q=>q.tk===x.tk);if(!p)return'';return `<a class="actc" href="guide-place.html#${p.tk}"><div class="rvh"><span class="av" style="--h:${G.hash(x.name)%360}">${esc(x.name[0])}</span><div><b>${esc(x.name)}</b> <span class="mut">wrote a review</span><div class="mut sm">${x.src==='guide'?'just now on the Guide':G.SRC[x.src]+' · '+G.fmtDate(x.date)}</div></div></div>${G.cover(p,'wide')}<div style="padding:12px 14px"><b>${esc(p.n)}</b><div class="rs">${star(x.stars)}</div><p class="snip" style="margin:6px 0 0">${esc(x.text)}</p></div></a>`}).join('');
+}
+$('wrBtn').onclick=()=>openW();
+const onReview=tk=>{activity();render();$('recent').scrollIntoView({behavior:'smooth'});};
+let wv=0,wTk=null;
+const openW=tk=>{wTk=tk||null;const sel=$('wpl');if(!sel.options.length)ALL.slice().sort((a,b)=>a.n.localeCompare(b.n)).forEach(p=>sel.add(new Option(`${p.n} · ${p.a}`,p.tk)));
+ sel.hidden=!!tk;$('wplL').hidden=!!tk;if(tk)sel.value=tk;const P=ALL.find(p=>p.tk===(tk||sel.value));$('wmP').textContent=tk&&P?`${P.n} · ${P.a}`:'Pick the place you visited.';
+ wv=0;setPick(0);$('wt').value='';$('wn').value=localStorage.getItem('ri_name')||'';$('we').hidden=true;$('wtc').textContent='0 / 30 characters minimum';$('wm').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('pick').querySelector('button').focus(),30);};
+const closeW=()=>{$('wm').hidden=true;document.body.style.overflow='';};
+const setPick=v=>{document.querySelectorAll('#pick button').forEach(b=>{const on=+b.dataset.v<=v;b.classList.toggle('on',on);b.setAttribute('aria-checked',+b.dataset.v===wv)});$('pickL').textContent=v?G.LABEL[v]:'Select your rating';};
+document.querySelectorAll('#pick button').forEach(b=>{b.onmouseenter=()=>setPick(+b.dataset.v);b.onclick=()=>{wv=+b.dataset.v;setPick(wv);};});
+$('pick').onmouseleave=()=>setPick(wv);
+$('pick').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){wv=Math.max(1,Math.min(5,wv+(e.key==='ArrowRight'?1:-1)));setPick(wv);$('pick').children[wv-1].focus();e.preventDefault();}};
+$('wt').oninput=()=>{const n=$('wt').value.trim().length;$('wtc').textContent=n>=30?`${n} characters`:`${n} / 30 characters minimum`;};
+$('wx').onclick=closeW;$('wc').onclick=closeW;$('wm').onclick=e=>{if(e.target===$('wm'))closeW();};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('wm').hidden)closeW();});
+$('wf').onsubmit=e=>{e.preventDefault();const t=$('wt').value.trim(),n=$('wn').value.trim(),tk=wTk||$('wpl').value;
+ const err=!wv?'Please choose a star rating.':t.length<30?'Please write at least 30 characters.':!n?'Please add your name.':'';
+ if(err){$('we').textContent=err;$('we').hidden=false;return;}
+ const L=G.mine();L.unshift({tk,stars:wv,text:t,name:n,date:new Date().toISOString(),helpful:0});
+ if(!G.saveMine(L)){$('we').textContent='Could not save on this device.';$('we').hidden=false;return;}
+ try{localStorage.setItem('ri_name',n)}catch(_){}
+ closeW();if(typeof onReview==='function')onReview(tk);};
+render();activity();
+}
 </script>
 </body>
 </html>

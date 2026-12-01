@@ -19,3 +19,4 @@ const fk=(f,v)=>f[2](Math.round(v));
 const MONTHS=(()=>{const o=[],d=new Date(2026,10,1);for(let i=11;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);o.push(x.toLocaleDateString('en-GB',{month:'short',year:'2-digit'}));}return o;})();
 const spark=(h,w=80,ht=24)=>{const mn=Math.min(...h),mx=Math.max(...h),rg=mx-mn||1,up=h[h.length-1]>=h[0];return `<svg width="${w}" height="${ht}" viewBox="0 0 ${w} ${ht}" aria-hidden="true" style="display:block;margin-left:auto"><polyline fill="none" stroke="var(--${up?'up':'dn'})" stroke-width="1.6" stroke-linejoin="round" points="${h.map((v,i)=>`${(i*(w-2)/(h.length-1)+1).toFixed(1)},${(ht-2-((v-mn)/rg)*(ht-4)).toFixed(1)}`).join(' ')}"/></svg>`};
 const rankIn=(p,L)=>[...L].sort((a,b)=>b.r-a.r||b.v-a.v).findIndex(x=>x.tk===p.tk)+1;
+const star=r=>`<span class="stars" style="--r:${r}" role="img" aria-label="${(+r).toFixed(1)} out of 5 stars">★★★★★</span>`;

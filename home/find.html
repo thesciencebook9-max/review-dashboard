@@ -2,208 +2,118 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Asli · Find places you can trust · ReviewIndex</title>
-<meta name="description" content="Verified ratings and reviews for cafés, food stands, medical stores, grocery shops, dentists and carpenters in Pune.">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Asli · Ask about verified places in Pune</title>
+<meta name="description" content="Ask Asli about cafés, food stands, medical stores, grocery shops, dentists and carpenters in Pune. Answers come from verified reviews.">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="asli.css">
 </head>
-<body>
-<div class="draftbar">Draft site · prices marked <span class="ph">placeholder</span> and all sample numbers are not final</div>
-<header class="bar"><div class="wrap">
-  <a class="logo" href="index.html"><i>RI</i>ReviewIndex</a>
-  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><details class="dd"><summary class="on">Our products</summary><div class="ddm"><a href="automation.html"><b>Data & AI Automation</b><span>Pipelines, dashboards and AI workflows</span></a><a href="analytics.html"><b>Review Analytics</b><span>Weekly ratings, themes and fix plan</span></a><a href="market-index.html"><b>Market Index</b><span>Free: 6 business types ranked</span></a><a href="reports.html"><b>Business Reports</b><span>Custom answers to your questions</span></a><a href="find.html" aria-current="page"><b>Asli</b><span>For everyone: find places and read reviews</span></a></div></details><a href="index.html#contact">Contact</a><a class="btn sm" href="analytics.html#plans">Free month</a></nav>
-</div></header>
-
-<main>
-<div class="ghero chathero"><div class="wrap">
-  <div class="abrand"><span class="alogo">asli</span><span>Your guide to verified places in Pune</span></div>
-  <div class="chat" id="chat">
-    <div class="clog" id="clog" aria-live="polite"></div>
-    <div class="cchipz" id="cchips"></div>
-    <form class="cform" id="cf" autocomplete="off"><input id="ci" class="cin" placeholder="Ask Asli: best dentist in NIBM, cheap vada pav, fastest pharmacy…" aria-label="Ask Asli a question" autofocus><button class="csend" type="submit" aria-label="Send">↑</button></form>
-    <p class="cnote">Asli answers from its verified listings. Draft: listings are sample data.</p>
+<body class="ax">
+<div class="ax-shell" id="shell">
+<aside class="ax-side" id="side" aria-label="Chats">
+  <div class="ax-sh">
+    <a class="ax-logo" href="find.html" aria-label="Asli home"><span class="ax-mark">a</span>asli</a>
+    <button class="ax-ib ax-close" id="sideX" type="button" aria-label="Close sidebar">✕</button>
   </div>
-</div></div>
-
-<div class="wrap">
-<section class="gsec" id="browse">
-  <h2>Or search the directory</h2>
-  <form class="gsearch light" id="gs" role="search" autocomplete="off">
-    <label class="gs1"><span>Find</span><input id="q" type="search" placeholder="Dentist, vada pav, carpenter, café, pharmacy…" aria-autocomplete="list" aria-controls="sug"></label>
-    <label class="gs2"><span>Near</span><select id="ar"><option value="">All of Pune</option></select></label>
-    <button class="gsb" type="submit">Search</button>
-    <div class="sug" id="sug" role="listbox" hidden></div>
-  </form>
-  <div class="qchips dark" id="qc"></div>
-</section>
-
-<section class="gsec picks" id="picks" style="padding-top:10px">
-  <div class="rhead"><div><p class="eyebrow" style="margin:0 0 4px">Asli recommends</p><h2 id="pT">Top 5 in Pune</h2></div><span class="mut sm" id="pS"></span></div>
-  <ol class="plist" id="pL"></ol>
-  <p class="mut sm" style="margin-top:10px">How we pick: verified rating (places with few reviews are pulled toward the average), plus the 3-month trend, plus each type's KPIs. Businesses cannot pay to appear here.</p>
-</section>
-
-<section class="gsec" id="cats">
-  <h2>Browse by category</h2>
-  <div class="grid g3" id="catG"></div>
-</section>
-
-<section class="gsec" id="results">
-  <div class="rhead"><h2 id="rT">All results</h2>
-    <div class="rtools"><div class="segs sm" id="secB"></div>
-    <select id="so" class="inp sm" aria-label="Sort"><option value="rec">Recommended</option><option value="r">Highest rated</option><option value="v">Most reviewed</option><option value="t">Rising fastest</option></select></div></div>
-  <p class="mut sm" id="rC"></p>
-  <div id="rL" class="rlist"></div>
-  <div style="text-align:center;margin-top:16px"><button class="btn ghost" id="rM" type="button">Show more</button></div>
-</section>
-
-<section class="gsec" id="recent">
-  <div class="rhead"><h2>Recent activity</h2><button class="btn" type="button" id="wrBtn">✎ Write a review</button></div>
-  <div class="grid g3" id="act"></div>
-</section>
-
-<section class="gsec" id="plans">
-  <h2>Asli Plus</h2>
-  <p class="sub">Browsing and writing reviews are free. Plus adds alerts and deeper data.</p>
-  <div class="grid g2" style="max-width:820px">
-    <div class="card tier"><h3>Free</h3><div class="price">₹0</div><ul><li>Every verified place and rating</li><li>Top and lowest reviews from Google and Zomato</li><li>Write your own reviews</li></ul></div>
-    <div class="card tier best"><span class="tag">14 days free</span><h3>Asli Plus</h3><div class="price">₹49 <small>/month</small> <span class="ph">placeholder</span></div><ul><li>12-month trend for every place</li><li>Alerts when a favourite slips</li><li>Sector KPIs like wait time and stock</li><li>Saved lists across devices</li></ul><a class="btn" href="#plans">Start 14-day free trial</a></div>
+  <button class="ax-new" id="newC" type="button"><span aria-hidden="true">＋</span> New chat</button>
+  <nav class="ax-links">
+    <a href="browse.html"><span aria-hidden="true">▦</span> Browse the directory</a>
+    <a href="browse.html#recent"><span aria-hidden="true">✎</span> Write a review</a>
+    <a href="market-index.html"><span aria-hidden="true">↗</span> Market Index</a>
+  </nav>
+  <div class="ax-hl">Recent chats</div>
+  <ol class="ax-hist" id="hist"></ol>
+  <div class="ax-foot">
+    <div class="ax-plus"><b>Asli Plus</b><span>Unlimited saved chats and alerts when a place you like slips. 14 days free, then ₹49/month <span class="ph">placeholder</span></span></div>
+    <a class="ax-back" href="index.html">← ReviewIndex website</a>
   </div>
-</section>
-
-<section class="gsec">
-  <h2>How we verify</h2>
-  <ol class="steps">
-    <li><b>All platforms</b><span>Google, Zomato and Swiggy reviews combined, weighted by volume.</span></li>
-    <li><b>No fakes</b><span>Duplicates, copy-paste reviews and sudden bursts are removed.</span></li>
-    <li><b>Recent first</b><span>The last 3 months count most, so the rating reflects the place today.</span></li>
-    <li><b>No paid spots</b><span>Businesses cannot pay to rank higher or hide reviews.</span></li>
-  </ol>
-  <p class="note" style="margin-top:16px !important">Draft: every place, rating and review shown is fictional sample data.</p>
-</section>
-</div>
-<div class="modal" id="wm" hidden role="dialog" aria-modal="true" aria-labelledby="wmT">
-  <form class="mbox" id="wf" novalidate>
-    <div class="mhead"><h2 id="wmT" style="font-size:22px;margin:0">Write a review</h2><button type="button" class="x" id="wx" aria-label="Close">×</button></div>
-    <p class="mut" id="wmP" style="margin:4px 0 14px"></p>
-    <label class="lbl" for="wpl" id="wplL">Place</label><select id="wpl" class="inp"></select>
-    <div class="lbl">Your rating</div>
-    <div class="picker" id="pick" role="radiogroup" aria-label="Your rating"><button type="button" role="radio" aria-checked="false" data-v="1" aria-label="1 stars">★</button><button type="button" role="radio" aria-checked="false" data-v="2" aria-label="2 stars">★</button><button type="button" role="radio" aria-checked="false" data-v="3" aria-label="3 stars">★</button><button type="button" role="radio" aria-checked="false" data-v="4" aria-label="4 stars">★</button><button type="button" role="radio" aria-checked="false" data-v="5" aria-label="5 stars">★</button><span id="pickL" class="mut">Select your rating</span></div>
-    <label class="lbl" for="wt">Your review</label>
-    <textarea id="wt" class="inp" rows="5" placeholder="What did you order or buy? How was the service, price and wait? Be specific, it helps others."></textarea>
-    <div class="mut sm" id="wtc" style="text-align:right">0 / 30 characters minimum</div>
-    <label class="lbl" for="wn">Your name</label><input id="wn" class="inp" maxlength="40" placeholder="e.g. Priya S.">
-    <p class="err" id="we" hidden></p>
-    <div class="ctas" style="margin-top:14px"><button class="btn" type="submit">Post review</button><button class="btn ghost" type="button" id="wc">Cancel</button></div>
-    <p class="note" style="margin:12px 0 0 !important">Draft: reviews are saved in this browser only. Going live needs a database and review checks.</p>
-  </form>
-</div><script src="market-data.js"></script><script src="market-lib.js"></script><script src="guide-lib.js"></script><script src="asli-bot.js"></script>
+</aside>
+<div class="ax-scrim" id="scrim" hidden></div>
+<main class="ax-main">
+  <header class="ax-top">
+    <button class="ax-ib ax-menu" id="menu" type="button" aria-label="Open sidebar">☰</button>
+    <span class="ax-tt" id="title">Asli</span>
+    <span class="ax-draft">Draft · sample data</span>
+    <button class="ax-ib ax-mnew" id="newC2" type="button" aria-label="New chat">＋</button>
+  </header>
+  <div class="ax-scroll" id="scroll">
+    <div class="ax-empty" id="empty">
+      <div class="ax-hero-mark" aria-hidden="true">a</div>
+      <h1>What are you looking for in Pune?</h1>
+      <p>I answer from <b id="cnt"></b> verified places: cafés, food stands, medical stores, grocery shops, dentists and carpenters.</p>
+    </div>
+    <div class="ax-thread" id="thread" aria-live="polite"></div>
+  </div>
+  <div class="ax-dock" id="dock">
+    <div class="ax-sugs" id="sugs"></div>
+    <form class="ax-comp" id="form" autocomplete="off">
+      <textarea id="inp" rows="1" placeholder="Ask Asli anything" aria-label="Message Asli"></textarea>
+      <button class="ax-send" id="send" type="submit" aria-label="Send" disabled><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </form>
+    <p class="ax-note">Asli answers only from its verified listings. In this draft every place is sample data.</p>
+  </div>
 </main>
-<footer><div class="wrap">
-  <span>© 2026 ReviewIndex · Pune</span>
-  <span><b>Our products:</b> <a href="automation.html">Data &amp; AI</a> · <a href="analytics.html">Review Analytics</a> · <a href="market-index.html">Market Index</a> · <a href="reports.html">Business Reports</a> · <a href="find.html">Asli</a></span>
-</div></footer>
+</div>
+<script src="market-data.js"></script><script src="market-lib.js"></script><script src="guide-lib.js"></script><script src="asli-bot.js"></script>
 <script>
 {
-const IDX=[["Saffron Lane","SAFL",4.51,.09,58],["The Daily Grind","DGRN",4.44,.02,47],["Butter & Bloom","BTBL",4.38,-.04,33],["Mango Tree Kitchen","MNGT",4.35,.05,39],["Chai Point Corner","CHPC",4.33,-.01,72],["Copper Kettle Café","CPKT",4.32,.07,41],["Noodle Yard","NDLY",4.05,-.11,29],["Brick Oven Co.","BRKO",3.98,-.06,24]];
-const star=r=>`<span class="stars" style="--r:${r}" role="img" aria-label="${r.toFixed(1)} out of 5 stars">★★★★★</span>`;
-const fmt=c=>(c>=0?'▲ +':'▼ ')+c.toFixed(2);
-const tp=document.getElementById('tape');if(tp){const t=IDX.map(p=>`<span><b>${p[1]}</b>${p[2].toFixed(2)} <span class="${p[3]>=0?'up':'dn'}">${fmt(p[3])}</span></span>`).join('');tp.innerHTML=t+t;}
-document.addEventListener('click',e=>{document.querySelectorAll('.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false;});});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dd[open]').forEach(d=>d.open=false);});
-const CATS={food:['Café','North Indian','South Indian','Bakery','Chinese','Biryani','Maharashtrian','Desserts'],med:['Pharmacy','24-hour pharmacy','Pharmacy + clinic','Surgical and pharmacy'],gro:['Kirana store','Supermarket','Fruits and vegetables','Organic store'],dent:['General dentistry','Orthodontics (braces)','Root canal specialist','Kids dentistry','Implants and cosmetic'],stall:['Vada pav and snacks','Chaat and pani puri','Dosa and South Indian','Momos and Chinese','Chai and tea stall','Sandwich and juice'],carp:['Furniture repair','Modular kitchen','Custom furniture','Doors and windows','Wardrobes and beds']};
-const ICON={food:'☕',med:'✚',gro:'🧺',dent:'🦷',stall:'🥟',carp:'🪚'};
-let sec='',cat='',page=1;const PER=10;
-const SYN=[[/dent|teeth|tooth|braces|root canal|implant|smile/,'dent'],[/carpent|furnit|wood|wardrobe|modular|kitchen|door|window|bed/,'carp'],[/pharm|chemist|medic|medicine|drug|tablet/,'med'],[/grocer|kirana|vegetable|fruit|supermarket|organic|ration|provision|mart/,'gro'],[/stall|stand|street|vada|pav|misal|pani ?puri|chaat|momo|chai|bhurji|kulfi|sandwich|juice/,'stall'],[/caf|coffee|restaurant|food|biryani|dosa|thali|bakery|cake|dessert|chinese|north indian|south indian|pizza|lunch|dinner|breakfast/,'food']];
-const SING={food:'café or restaurant',med:'medical store',gro:'grocery store',dent:'dentist',stall:'food stand',carp:'carpenter'};
-function interpret(raw){const q=raw.trim().toLowerCase();if(!q)return {};
- const c=Object.values(CATS).flat().find(x=>x.toLowerCase()===q||q.includes(x.toLowerCase())||(q.length>=4&&x.toLowerCase().startsWith(q)));if(c)return {cat:c,sec:ALL.find(p=>p.c===c)?.sec||''};
- const lab=Object.entries(SEC).find(([k,S])=>S.l.toLowerCase().includes(q)||q.includes(S.l.toLowerCase()));if(lab)return {sec:lab[0]};
- const m=SYN.find(([re])=>re.test(q));return m?{sec:m[1],text:q}:{text:q};}
-const score=p=>(p.r*p.v+4*60)/(p.v+60)+p.t*1.5;
-function reason(p,L){const S=SEC[p.sec],peers=ALL.filter(x=>x.sec===p.sec&&x.a===p.a),rk=rankIn(p,peers);
- let best=null;S.k.forEach(f=>{if(f[3]===null)return;const a=kavg(ALL.filter(x=>x.sec===p.sec),f[0]),v=p.k[f[0]],d=(f[3]?v-a:a-v)/(a||1);if(!best||d>best[0])best=[d,f,v,a];});
- const out=[`#${rk} ${SING[p.sec]} in ${p.a}`,`${p.v.toLocaleString('en-IN')} verified reviews`];
- if(p.t>=.03)out.push(`rising ${chg(p.t)}`);if(best&&best[0]>0)out.push(`${best[1][1]} ${best[1][2](best[2])} vs ${fk(best[1],best[3])} average`);
- return out.join(' · ')+`. Customers praise the ${esc(p.good.toLowerCase())}.`;}
-[...new Set(ALL.map(p=>p.a))].sort().forEach(a=>$('ar').add(new Option(a,a)));
-$('qc').innerHTML=['Café','Vada pav and snacks','24-hour pharmacy','Kids dentistry','Modular kitchen','Organic store'].map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('');
-$('catG').innerHTML=Object.entries(SEC).map(([k,S])=>{const L=ALL.filter(p=>p.sec===k),cs=CATS[k].filter(c=>L.some(p=>p.c===c));return `<div class="card catc"><div class="cath"><span class="cico">${ICON[k]}</span><div><h3 style="margin:0">${S.l}</h3><span class="mut sm">${L.length} verified places</span></div></div><div class="cchips">${cs.map(c=>`<button type="button" data-s="${k}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}<button type="button" data-s="${k}" data-c="" class="all">All ${S.l.toLowerCase()} →</button></div></div>`}).join('');
-$('secB').innerHTML=[['','All'],...Object.entries(SEC).map(([k,S])=>[k,S.l])].map(([k,l])=>`<button type="button" data-s="${k}">${l}</button>`).join('');
-const go=()=>{page=1;render();$('picks').scrollIntoView({behavior:'smooth'});};
-document.querySelectorAll('#catG button').forEach(b=>b.onclick=()=>{sec=b.dataset.s;cat=b.dataset.c;$('q').value=cat||SEC[sec].l;go();});
-document.querySelectorAll('#qc button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;sec=ALL.find(p=>p.c===cat)?.sec||'';$('q').value=cat;go();});
-document.querySelectorAll('#secB button').forEach(b=>b.onclick=()=>{sec=b.dataset.s;cat='';$('q').value=sec?SEC[sec].l:'';page=1;render();});
-$('gs').onsubmit=e=>{e.preventDefault();hideSug();const I=interpret($('q').value);sec=I.sec||'';cat=I.cat||'';go();};
-// suggestions as you type
-let si=-1;const hideSug=()=>{$('sug').hidden=true;si=-1;};
-$('q').addEventListener('input',()=>{const q=$('q').value.trim().toLowerCase();if(!q){hideSug();return;}
- const I=interpret(q),types=Object.entries(SEC).filter(([k,S])=>k===I.sec||S.l.toLowerCase().includes(q)).map(([k,S])=>({t:'type',l:S.l,s:k}));
- const cats=Object.values(CATS).flat().filter(c=>c.toLowerCase().includes(q)).slice(0,3).map(c=>({t:'cat',l:c}));
- const pl=ALL.filter(p=>p.n.toLowerCase().includes(q)).sort((a,b)=>score(b)-score(a)).slice(0,4).map(p=>({t:'place',l:p.n,p}));
- const L=[...types,...cats,...pl].slice(0,7);
- $('sug').innerHTML=L.map((x,i)=>`<button type="button" role="option" data-i="${i}">${x.t==='place'?`<b>${esc(x.l)}</b><span>${esc(x.p.c)} · ${esc(x.p.a)} · ${x.p.r.toFixed(1)} ★</span>`:`<b>${x.t==='type'?'Top 5 '+esc(x.l.toLowerCase()):esc(x.l)}</b><span>${x.t==='type'?'Business type':'Category'}</span>`}</button>`).join('');
- $('sug').hidden=!L.length;
- $('sug').querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.i];hideSug();if(x.t==='place'){location.href='guide-place.html#'+x.p.tk;return;}if(x.t==='type'){sec=x.s;cat='';}else{cat=x.l;sec=ALL.find(p=>p.c===x.l)?.sec||'';}$('q').value=x.l;go();});});
-$('q').addEventListener('keydown',e=>{const B=[...$('sug').querySelectorAll('button')];if($('sug').hidden||!B.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();si=(si+(e.key==='ArrowDown'?1:-1)+B.length)%B.length;B[si].focus();}if(e.key==='Escape')hideSug();});
-$('sug').addEventListener('keydown',e=>{const B=[...$('sug').querySelectorAll('button')];if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();si=(si+(e.key==='ArrowDown'?1:-1)+B.length)%B.length;B[si].focus();}if(e.key==='Escape'){hideSug();$('q').focus();}});
-document.addEventListener('click',e=>{if(!$('gs').contains(e.target))hideSug();});
-$('ar').onchange=()=>{page=1;render();};$('so').onchange=()=>{page=1;render();};
-$('rM').onclick=()=>{page++;render();};
-function render(){
- const I=interpret($('q').value),q=(I.sec||I.cat)?'':(I.text||''),ar=$('ar').value,so=$('so').value;
- document.querySelectorAll('#secB button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===sec));
- let L=ALL.filter(p=>(!sec||p.sec===sec)&&(!cat||p.c===cat)&&(!ar||p.a===ar)&&(!q||(p.n+' '+p.c+' '+p.a+' '+p.good+' '+SEC[p.sec].l).toLowerCase().includes(q)));
- L.sort((a,b)=>so==='r'?b.r-a.r:so==='v'?b.v-a.v:so==='t'?b.t-a.t:score(b)-score(a));
- const P5=[...L].sort((a,b)=>score(b)-score(a)).slice(0,5),lab=cat||(sec?SEC[sec].l:q?`“${$('q').value.trim()}”`:'places');
- $('pT').textContent=!L.length?`No matches for ${lab}`:`Top ${Math.min(5,L.length)} ${lab===lab.toLowerCase()||lab.startsWith('“')?lab:lab.toLowerCase()} in ${ar||'Pune'}`;$('pS').textContent=L.length?`picked from ${L.length} verified place${L.length===1?'':'s'}`:'';
- $('pL').innerHTML=P5.map((p,i)=>`<li><a class="pick" href="guide-place.html#${p.tk}"><span class="pn">${i+1}</span>${G.cover(p)}<div class="pb"><h3>${esc(p.n)}</h3><div class="rs">${star(p.r)}<b>${p.r.toFixed(1)}</b><span class="mut">(${p.v.toLocaleString('en-IN')})</span><span class="vb">✓ Verified</span></div><div class="tags"><span>${esc(p.c)}</span><span>${esc(p.a)}</span>${p.sec==='food'?`<span>₹${p.two} for two</span>`:''}</div><p class="why"><b>Why we picked it:</b> ${reason(p)}</p></div></a></li>`).join('')||'<li class="card"><h3>No matches yet</h3><p>Try another word, like dentist, vada pav or carpenter, or pick a category below.</p></li>';
- const what=cat||(sec?SEC[sec].l:q?`“${$('q').value.trim()}”`:'');
- $('rT').textContent=`All results${what?': '+what:''}`;
- $('rC').textContent=`${L.length} verified result${L.length===1?'':'s'}`;
- const show=L.slice(0,page*PER);
- $('rL').innerHTML=show.map((p,i)=>{const top=G.reviews(p,G.platforms(p)[0][0]).top[0],mine=G.forPlace(p.tk).length,cnt=p.v+mine;
-  return `<a class="res" href="guide-place.html#${p.tk}">${G.cover(p)}<div class="rb"><h3>${i+1}. ${esc(p.n)}</h3><div class="rs">${star(p.r)}<b>${p.r.toFixed(1)}</b><span class="mut">(${cnt.toLocaleString('en-IN')} reviews)</span><span class="vb">✓ Verified</span>${p.t>=.05?'<span class="hot">▲ Rising</span>':''}</div>
-  <div class="tags"><span>${esc(p.c)}</span><span>${esc(p.a)}</span>${p.sec==='food'?`<span>₹${p.two} for two</span>`:''}${G.platforms(p).map(x=>`<span class="pt">${x[1]} ${(+x[2]).toFixed(1)}</span>`).join('')}</div>
-  <p class="snip">“${esc(top.text)}” <span class="mut">— ${esc(top.name)}, ${G.SRC[top.src]}</span></p></div></a>`}).join('')||'<div class="card"><h3>No places found</h3><p>Try another word, area or category.</p></div>';
- $('rM').style.display=show.length<L.length?'':'none';
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const KEY='asli_chats';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(_){return []}};
+const save=L=>{try{localStorage.setItem(KEY,JSON.stringify(L.slice(0,30)))}catch(_){}};
+let chats=load(),cur=null,busy=false;
+const SUGS=[['Best dentist in NIBM','top rated, near you'],['Cheap vada pav in Wanowrie','budget street food'],['Which pharmacy delivers fastest?','ranked by delivery time'],['Carpenter who keeps to the quote','honest estimates'],['Cafés under ₹500 for two','for a date or friends'],['Which places are rising?','getting better lately']];
+$('cnt').textContent=ALL.length;
+$('sugs').innerHTML=SUGS.map(([a,b])=>`<button type="button" class="ax-sug"><b>${esc(a)}</b><span>${esc(b)}</span></button>`).join('');
+$('sugs').querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.querySelector('b').textContent));
+const inp=$('inp'),send=$('send');
+const grow=()=>{inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,200)+'px';send.disabled=!inp.value.trim()||busy;};
+inp.addEventListener('input',grow);
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('form').requestSubmit();}});
+$('form').onsubmit=e=>{e.preventDefault();const v=inp.value;if(!v.trim()||busy)return;inp.value='';grow();ask(v);};
+const scroll=$('scroll'),thread=$('thread');
+const nearBottom=()=>scroll.scrollHeight-scroll.scrollTop-scroll.clientHeight<120;
+const toBottom=()=>{scroll.scrollTop=scroll.scrollHeight;};
+function setMode(){const has=cur&&cur.m.length;document.body.classList.toggle('ax-has',!!has);$('title').textContent=has?cur.title:'Asli';}
+function userEl(t){const d=document.createElement('div');d.className='ax-msg ax-u';d.innerHTML=`<div class="ax-ub">${esc(t)}</div>`;thread.appendChild(d);return d;}
+function botEl(){const d=document.createElement('div');d.className='ax-msg ax-b';d.innerHTML='<span class="ax-av" aria-hidden="true">a</span><div class="ax-bc"><div class="ax-bt"><span class="dots" aria-label="Asli is typing"><i></i><i></i><i></i></span></div></div>';thread.appendChild(d);return d;}
+function fill(d,a,anim){
+ const bc=d.querySelector('.ax-bc'),bt=bc.querySelector('.ax-bt');bt.innerHTML=a.t;
+ const extra=a.h?`<div class="ax-x">${a.h}</div>`:'';
+ const acts=`<div class="ax-acts"><button type="button" class="ax-act" data-a="copy" aria-label="Copy answer">⧉ Copy</button><button type="button" class="ax-act" data-a="up" aria-label="Good answer">👍</button><button type="button" class="ax-act" data-a="down" aria-label="Bad answer">👎</button></div>`;
+ const done=()=>{bc.insertAdjacentHTML('beforeend',extra+acts);bc.querySelectorAll('.ax-act').forEach(b=>b.onclick=()=>{if(b.dataset.a==='copy'){navigator.clipboard?.writeText(bt.innerText).then(()=>{b.textContent='✓ Copied';setTimeout(()=>b.textContent='⧉ Copy',1400)}).catch(()=>{});}else{bc.querySelectorAll('[data-a=up],[data-a=down]').forEach(x=>x.classList.toggle('on',x===b));}});if(stick)toBottom();};
+ let stick=true;
+ if(!anim||RM){done();return Promise.resolve();}
+ // stream the text word by word
+ const nodes=[],w=document.createTreeWalker(bt,NodeFilter.SHOW_TEXT);while(w.nextNode())nodes.push([w.currentNode,w.currentNode.textContent]);
+ nodes.forEach(([n])=>n.textContent='');
+ const words=nodes.map(([n,t])=>[n,t.split(/(?<=\s)/)]);const total=words.reduce((s,x)=>s+x[1].length,0),step=Math.max(1,Math.ceil(total/70));
+ bt.classList.add('ax-streaming');
+ return new Promise(res=>{let i=0,j=0;const tick=()=>{stick=nearBottom();for(let k=0;k<step&&i<words.length;k++){const [n,ws]=words[i];n.textContent+=ws[j++];if(j>=ws.length){i++;j=0;}}if(stick)toBottom();if(i<words.length)setTimeout(tick,22);else{bt.classList.remove('ax-streaming');done();res();}};tick();});
 }
-function activity(){
- const mine=G.mine().slice(0,3).map(x=>({...x,date:new Date(x.date),src:'guide'}));
- const r=G.rng('act'),gen=[];for(let i=0;gen.length<6-mine.length&&i<40;i++){const p=ALL[Math.floor(r()*ALL.length)],pl=G.platforms(p)[0][0],x=G.reviews(p,pl).top[i%3];gen.push({...x,tk:p.tk});}
- $('act').innerHTML=[...mine,...gen].map(x=>{const p=ALL.find(q=>q.tk===x.tk);if(!p)return'';return `<a class="actc" href="guide-place.html#${p.tk}"><div class="rvh"><span class="av" style="--h:${G.hash(x.name)%360}">${esc(x.name[0])}</span><div><b>${esc(x.name)}</b> <span class="mut">wrote a review</span><div class="mut sm">${x.src==='guide'?'just now on Asli':G.SRC[x.src]+' · '+G.fmtDate(x.date)}</div></div></div>${G.cover(p,'wide')}<div style="padding:12px 14px"><b>${esc(p.n)}</b><div class="rs">${star(x.stars)}</div><p class="snip" style="margin:6px 0 0">${esc(x.text)}</p></div></a>`}).join('');
+function answer(t){try{return BOT.answer(t)}catch(e){return {t:'Sorry, I couldn’t work that out. Try asking another way, like “best café in Wanowrie”.'}}}
+async function ask(t){t=t.trim();if(!t||busy)return;busy=true;grow();
+ if(!cur){cur={id:Date.now().toString(36),title:t.length>40?t.slice(0,38)+'…':t,m:[]};chats.unshift(cur);}
+ else{chats=[cur,...chats.filter(c=>c!==cur)];}
+ cur.m.push(t);save(chats);renderHist();setMode();
+ userEl(t);const d=botEl();toBottom();
+ await new Promise(r=>setTimeout(r,RM?0:500));
+ await fill(d,answer(t),true);busy=false;grow();if(matchMedia('(pointer:fine)').matches)inp.focus();}
+function openChat(c){cur=c;thread.innerHTML='';(c?c.m:[]).forEach(t=>{userEl(t);fill(botEl(),answer(t),false);});setMode();renderHist();closeSide();requestAnimationFrame(toBottom);if(matchMedia('(pointer:fine)').matches)inp.focus();}
+function renderHist(){
+ $('hist').innerHTML=chats.length?chats.map((c,i)=>`<li><button type="button" class="ax-h${c===cur?' on':''}" data-i="${i}">${esc(c.title)}</button><button type="button" class="ax-del" data-d="${i}" aria-label="Delete chat ${esc(c.title)}">✕</button></li>`).join(''):'<li class="ax-hnone">Your chats will appear here.</li>';
+ $('hist').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openChat(chats[+b.dataset.i]));
+ $('hist').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const c=chats[+b.dataset.d];chats=chats.filter(x=>x!==c);save(chats);if(c===cur)openChat(null);else renderHist();});
 }
-$('wrBtn').onclick=()=>openW();
-const onReview=tk=>{activity();render();$('recent').scrollIntoView({behavior:'smooth'});};
-let wv=0,wTk=null;
-const openW=tk=>{wTk=tk||null;const sel=$('wpl');if(!sel.options.length)ALL.slice().sort((a,b)=>a.n.localeCompare(b.n)).forEach(p=>sel.add(new Option(`${p.n} · ${p.a}`,p.tk)));
- sel.hidden=!!tk;$('wplL').hidden=!!tk;if(tk)sel.value=tk;const P=ALL.find(p=>p.tk===(tk||sel.value));$('wmP').textContent=tk&&P?`${P.n} · ${P.a}`:'Pick the place you visited.';
- wv=0;setPick(0);$('wt').value='';$('wn').value=localStorage.getItem('ri_name')||'';$('we').hidden=true;$('wtc').textContent='0 / 30 characters minimum';$('wm').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('pick').querySelector('button').focus(),30);};
-const closeW=()=>{$('wm').hidden=true;document.body.style.overflow='';};
-const setPick=v=>{document.querySelectorAll('#pick button').forEach(b=>{const on=+b.dataset.v<=v;b.classList.toggle('on',on);b.setAttribute('aria-checked',+b.dataset.v===wv)});$('pickL').textContent=v?G.LABEL[v]:'Select your rating';};
-document.querySelectorAll('#pick button').forEach(b=>{b.onmouseenter=()=>setPick(+b.dataset.v);b.onclick=()=>{wv=+b.dataset.v;setPick(wv);};});
-$('pick').onmouseleave=()=>setPick(wv);
-$('pick').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){wv=Math.max(1,Math.min(5,wv+(e.key==='ArrowRight'?1:-1)));setPick(wv);$('pick').children[wv-1].focus();e.preventDefault();}};
-$('wt').oninput=()=>{const n=$('wt').value.trim().length;$('wtc').textContent=n>=30?`${n} characters`:`${n} / 30 characters minimum`;};
-$('wx').onclick=closeW;$('wc').onclick=closeW;$('wm').onclick=e=>{if(e.target===$('wm'))closeW();};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('wm').hidden)closeW();});
-$('wf').onsubmit=e=>{e.preventDefault();const t=$('wt').value.trim(),n=$('wn').value.trim(),tk=wTk||$('wpl').value;
- const err=!wv?'Please choose a star rating.':t.length<30?'Please write at least 30 characters.':!n?'Please add your name.':'';
- if(err){$('we').textContent=err;$('we').hidden=false;return;}
- const L=G.mine();L.unshift({tk,stars:wv,text:t,name:n,date:new Date().toISOString(),helpful:0});
- if(!G.saveMine(L)){$('we').textContent='Could not save on this device.';$('we').hidden=false;return;}
- try{localStorage.setItem('ri_name',n)}catch(_){}
- closeW();if(typeof onReview==='function')onReview(tk);};
-render();activity();
-// ---- Asli chat ----
-{const log=$('clog');
- const add=(who,html,extra='')=>{const d=document.createElement('div');d.className='msg '+who;d.innerHTML=(who==='bot'?'<span class="bav">a</span>':'')+`<div class="bub">${html}${extra}</div>`;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;};
- const ask=t=>{t=t.trim();if(!t)return;add('me',esc(t));const w=add('bot','<span class="dots"><i></i><i></i><i></i></span>');
-  setTimeout(()=>{let a;try{a=BOT.answer(t)}catch(e){a={t:'Sorry, I could not work that out. Try asking another way.'}}w.querySelector('.bub').innerHTML=a.t+(a.h?`<div class="bx">${a.h}</div>`:'');log.scrollTop=log.scrollHeight;},matchMedia('(prefers-reduced-motion: reduce)').matches?0:450);};
- add('bot',`Namaste! I'm <b>Asli</b>. I know ${ALL.length} verified places in Pune: cafés, food stands, medical stores, grocery shops, dentists and carpenters. What are you looking for?`);
- const EX=['Best dentist in NIBM','Cheap vada pav in Wanowrie','Which pharmacy delivers fastest?','Carpenter who keeps to the quote','Cafés under ₹500 for two','Which places are rising?'];
- $('cchips').innerHTML=EX.map(x=>`<button type="button">${esc(x)}</button>`).join('');
- $('cchips').querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.textContent));
- $('cf').onsubmit=e=>{e.preventDefault();const v=$('ci').value;$('ci').value='';ask(v);};}
+const newChat=()=>{if(!busy)openChat(null);};
+$('newC').onclick=newChat;$('newC2').onclick=newChat;
+const openSide=()=>{document.body.classList.add('ax-open');$('scrim').hidden=false;};
+function closeSide(){document.body.classList.remove('ax-open');$('scrim').hidden=true;}
+$('menu').onclick=openSide;$('sideX').onclick=closeSide;$('scrim').onclick=closeSide;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSide();});
+renderHist();setMode();
+const q=new URLSearchParams(location.search).get('q');if(q)ask(q);
 }
 </script>
 </body>

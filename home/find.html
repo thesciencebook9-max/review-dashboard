@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verified Guide · Find cafés and restaurants by checked ratings · ReviewIndex</title>
+<meta name="description" content="One honest rating per place, combined from Google, Zomato and Swiggy and checked for fake reviews.">
+<link rel="stylesheet" href="style.css">
+<style>
+.search{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;margin:22px 0 10px}
+.search input,.search select{min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;padding:0 12px}
+@media(max-width:700px){.search{grid-template-columns:1fr 1fr}.search input{grid-column:1/-1}}
+.count{font-size:14px;color:var(--mut);margin:6px 0 14px}
+.list{display:grid;gap:12px}
+.place{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:6px 16px}
+.place h3{margin:0;font-size:18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ver{font-size:11px;font-weight:700;color:var(--up);border:1px solid currentColor;border-radius:99px;padding:1px 8px}
+.meta{font-size:14px;color:var(--mut)}
+.score{text-align:right}.score strong{font-size:30px;letter-spacing:-.02em;line-height:1;display:block}.score span{font-size:13px;font-weight:700}
+.plats{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1;font-size:12px}
+.plats span{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.says{grid-column:1/-1;font-size:14px;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:4px}
+@media(max-width:560px){.says{grid-template-columns:1fr}}
+.spark{width:90px;height:28px;display:block;margin:6px 0 0 auto}
+.locked{position:relative}
+.locked>.place{filter:blur(5px);pointer-events:none;user-select:none}
+.gate{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px}
+.gate div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;max-width:380px;box-shadow:0 10px 30px #0000001a}
+.gate p{margin:6px 0 14px;color:var(--mut)}
+.trialbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="draftbar">Draft · fictional places and numbers, prices marked <span class="ph">placeholder</span></div>
+
+<header class="bar"><div class="wrap">
+  <a class="logo" href="index.html"><i>RI</i>ReviewIndex</a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">For businesses</a>
+    <a href="find.html" aria-current="page">Find a place</a>
+    <a href="#plans">Plans</a>
+    <a class="btn sm" href="#plans" id="navTrial">Start free trial</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <div style="padding:40px 0 8px">
+    <p class="eyebrow">Verified Guide · Pune</p>
+    <h1 style="font-size:clamp(30px,5.5vw,44px)">Find a good place to eat, with ratings you can trust.</h1>
+    <p class="lead">One rating per place, combined from Google, Zomato and Swiggy, with fake and duplicate reviews removed. See who is getting better, not just who is popular.</p>
+  </div>
+
+  <div class="trialbar" id="trialbar"></div>
+
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search a place, dish or cuisine" aria-label="Search">
+    <select id="area" aria-label="Area"><option value="">All areas</option></select>
+    <select id="cui" aria-label="Cuisine"><option value="">All cuisines</option></select>
+    <select id="sort" aria-label="Sort"><option value="r">Top rated</option><option value="t">Rising fastest</option><option value="p">Lowest price</option></select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="list" id="list"></div>
+
+  <section id="plans" style="margin-top:40px">
+    <h2>Plans for diners</h2>
+    <p class="sub">Try everything free for 14 days. No card needed to start.</p>
+    <div class="grid g3">
+      <div class="card tier">
+        <h3>Free</h3>
+        <div class="price">₹0</div>
+        <p class="note">Always free</p>
+        <ul>
+          <li>Top <span class="fpa">2</span> places in each area</li>
+          <li>Verified rating for every place</li>
+          <li class="no">Trends and what guests say</li>
+          <li class="no">Full list and filters</li>
+        </ul>
+        <a class="btn ghost" href="#list">Browse free</a>
+      </div>
+      <div class="card tier best">
+        <span class="tag">14 days free</span>
+        <h3>Guide Plus</h3>
+        <div class="price">₹49 <small>/month</small> <span class="ph">placeholder</span></div>
+        <p class="note">After your free trial. Cancel anytime.</p>
+        <ul>
+          <li>Every verified place in Pune</li>
+          <li>3-month trend for each place</li>
+          <li>What guests praise and complain about</li>
+          <li>Search by dish, area and price</li>
+          <li>Alerts when a favourite slips</li>
+        </ul>
+        <button class="btn" type="button" data-trial>Start 14-day free trial</button>
+      </div>
+      <div class="card tier">
+        <h3>Guide Plus yearly</h3>
+        <div class="price">₹399 <small>/year</small> <span class="ph">placeholder</span></div>
+        <p class="note">Same as Plus, about 4 months free</p>
+        <ul>
+          <li>Everything in Guide Plus</li>
+          <li>Early access to new areas</li>
+        </ul>
+        <button class="btn ghost" type="button" data-trial>Start free trial</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How we verify</h2>
+    <ol class="steps">
+      <li><b>All platforms</b><span>Reviews from Google, Zomato and Swiggy are combined, weighted by volume.</span></li>
+      <li><b>No fakes</b><span>Duplicates, copy-paste reviews and sudden bursts are removed.</span></li>
+      <li><b>Recent first</b><span>The last 3 months count most, so the rating reflects the place today.</span></li>
+      <li><b>No paid spots</b><span>Businesses cannot pay to rank higher or hide reviews.</span></li>
+    </ol>
+  </section>
+</div></main>
+
+<footer><div class="wrap">
+  <span>© 2026 ReviewIndex · Pune</span>
+  <span>Own a café or restaurant? <a href="index.html">See your own numbers</a></span>
+</div></footer>
+
+<script>
+// Fictional sample data. Replace with researched places.
+const P=[
+ {n:"Saffron Lane",a:"Wanowrie",c:"North Indian",two:900,r:4.51,t:.09,g:4.5,z:4.6,s:4.4,v:612,good:"Dal makhani, quick service",bad:"Parking is tight",h:[4.38,4.4,4.42,4.45,4.47,4.51]},
+ {n:"The Daily Grind",a:"Koregaon Park",c:"Café",two:700,r:4.44,t:.02,g:4.5,z:4.4,s:4.3,v:830,good:"Cold brew, work-friendly",bad:"Busy weekends",h:[4.41,4.42,4.42,4.43,4.43,4.44]},
+ {n:"Butter & Bloom",a:"Wanowrie",c:"Bakery",two:500,r:4.38,t:-.04,g:4.4,z:4.3,s:4.4,v:402,good:"Croissants, friendly staff",bad:"Runs out by evening",h:[4.43,4.42,4.41,4.4,4.39,4.38]},
+ {n:"Mango Tree Kitchen",a:"Kharadi",c:"South Indian",two:450,r:4.35,t:.05,g:4.3,z:4.4,s:4.3,v:521,good:"Filter coffee, dosa",bad:"Slow at lunch",h:[4.29,4.3,4.31,4.33,4.34,4.35]},
+ {n:"Chai Point Corner",a:"Hadapsar",c:"Café",two:250,r:4.33,t:-.01,g:4.3,z:4.4,s:4.2,v:1140,good:"Cheap, fast snacks",bad:"Small seating",h:[4.34,4.34,4.33,4.34,4.33,4.33]},
+ {n:"Copper Kettle Café",a:"Wanowrie",c:"Café",two:650,r:4.32,t:.07,g:4.3,z:4.4,s:4.2,v:488,good:"Pancakes, cosy space",bad:"Wait time",h:[4.25,4.26,4.28,4.29,4.31,4.32]},
+ {n:"Spice Route Thali",a:"Hadapsar",c:"Maharashtrian",two:400,r:4.29,t:.11,g:4.3,z:4.3,s:4.2,v:356,good:"Unlimited thali, value",bad:"Noisy",h:[4.18,4.2,4.22,4.25,4.27,4.29]},
+ {n:"Olive & Ember",a:"Koregaon Park",c:"Italian",two:1600,r:4.24,t:-.08,g:4.3,z:4.2,s:4.1,v:298,good:"Wood-fired pizza",bad:"Pricey for the portion",h:[4.32,4.31,4.29,4.27,4.25,4.24]},
+ {n:"Momo Mandi",a:"Kharadi",c:"Tibetan",two:350,r:4.21,t:.03,g:4.2,z:4.3,s:4.1,v:610,good:"Jhol momos",bad:"Delivery runs late",h:[4.18,4.18,4.19,4.2,4.2,4.21]},
+ {n:"Noodle Yard",a:"Wanowrie",c:"Chinese",two:600,r:4.05,t:-.11,g:4.1,z:4.0,s:4.0,v:377,good:"Big portions",bad:"Oily, inconsistent",h:[4.16,4.14,4.12,4.1,4.07,4.05]},
+ {n:"Brick Oven Co.",a:"Kharadi",c:"Italian",two:1100,r:3.98,t:-.06,g:4.0,z:4.0,s:3.9,v:244,good:"Garlic bread",bad:"Cold on delivery",h:[4.04,4.03,4.02,4.0,3.99,3.98]},
+ {n:"Green Leaf Bowls",a:"Koregaon Park",c:"Healthy",two:800,r:4.16,t:.06,g:4.2,z:4.1,s:4.2,v:214,good:"Fresh salads",bad:"Small portions",h:[4.1,4.11,4.12,4.14,4.15,4.16]}
+];
+const FREE_PER_AREA=2, TRIAL_DAYS=14, KEY='ri_trial_start';
+const $=id=>document.getElementById(id);
+const uniq=k=>[...new Set(P.map(p=>p[k]))].sort();
+uniq('a').forEach(v=>$('area').add(new Option(v,v)));
+uniq('c').forEach(v=>$('cui').add(new Option(v,v)));
+
+function trialLeft(){const s=+localStorage.getItem(KEY);if(!s)return null;return Math.max(0,TRIAL_DAYS-Math.floor((Date.now()-s)/864e5));}
+function hasAccess(){const l=trialLeft();return l!==null&&l>0;}
+function startTrial(){if(!localStorage.getItem(KEY))localStorage.setItem(KEY,Date.now());render();window.scrollTo({top:$('trialbar').offsetTop-80,behavior:'smooth'});}
+document.querySelectorAll('[data-trial]').forEach(b=>b.onclick=startTrial);
+
+function spark(h,up){const mn=Math.min(...h),mx=Math.max(...h),rg=mx-mn||1;const pts=h.map((v,i)=>`${i*18},${26-((v-mn)/rg)*22}`).join(' ');return `<svg class="spark" viewBox="0 0 90 28" aria-hidden="true"><polyline fill="none" stroke="var(--${up?'up':'dn'})" stroke-width="2" points="${pts}"/></svg>`;}
+function card(p,full){const up=p.t>=0;return `<article class="place">
+ <div><h3>${p.n} <span class="ver">✓ Verified</span></h3><div class="meta">${p.c} · ${p.a} · ₹${p.two} for two · ${p.v.toLocaleString('en-IN')} reviews</div></div>
+ <div class="score"><strong>${p.r.toFixed(2)}</strong>${full?`<span class="${up?'up':'dn'}">${up?'▲ +':'▼ '}${p.t.toFixed(2)} 3M</span>${spark(p.h,up)}`:''}</div>
+ <div class="plats"><span>Google ${p.g.toFixed(1)}</span><span>Zomato ${p.z.toFixed(1)}</span><span>Swiggy ${p.s.toFixed(1)}</span></div>
+ ${full?`<div class="says"><div><b class="up">Praised:</b> ${p.good}</div><div><b class="dn">Complaints:</b> ${p.bad}</div></div>`:''}
+</article>`;}
+
+function render(){
+ const acc=hasAccess(),left=trialLeft();
+ $('trialbar').innerHTML=acc?`<span>✓ <b>Free trial active</b>, ${left} day${left===1?'':'s'} left. Full list, trends and what guests say are unlocked.</span><a class="btn sm ghost" href="#plans">Keep it for ₹49/month</a>`
+  :left===0?`<span><b>Your free trial has ended.</b> You can still see the top ${FREE_PER_AREA} in each area.</span><a class="btn sm" href="#plans">Continue for ₹49/month</a>`
+  :`<span>You're seeing the free view: top ${FREE_PER_AREA} per area, ratings only.</span><button class="btn sm" type="button" id="tb">Unlock everything free for 14 days</button>`;
+ if($('tb'))$('tb').onclick=startTrial;
+ $('navTrial').textContent=acc?`Trial: ${left}d left`:'Start free trial';
+ const q=$('q').value.trim().toLowerCase(),a=$('area').value,c=$('cui').value,s=$('sort').value;
+ let r=P.filter(p=>(!a||p.a===a)&&(!c||p.c===c)&&(!q||(p.n+' '+p.c+' '+p.a+' '+p.good).toLowerCase().includes(q)));
+ r.sort((x,y)=>s==='t'?y.t-x.t:s==='p'?x.two-y.two:y.r-x.r);
+ let shown=r,hidden=[];
+ if(!acc){const top=new Set();uniq('a').forEach(ar=>P.filter(p=>p.a===ar).sort((x,y)=>y.r-x.r).slice(0,FREE_PER_AREA).forEach(p=>top.add(p.n)));shown=r.filter(p=>top.has(p.n));hidden=r.filter(p=>!top.has(p.n));}
+ $('count').textContent=`${r.length} verified place${r.length===1?'':'s'}`+(hidden.length?` · ${hidden.length} more with Guide Plus`:'');
+ $('list').innerHTML=(shown.map(p=>card(p,acc)).join('')||'<p class="mut">No places match. Try another area or cuisine.</p>')
+  +(hidden.length?`<div class="locked">${hidden.slice(0,2).map(p=>card(p,false)).join('')}<div class="gate"><div><b>${hidden.length} more place${hidden.length===1?'':'s'} match your search</b><p>See every verified place, trends and what guests say.</p><button class="btn" type="button" data-trial2>Start 14-day free trial</button></div></div></div>`:'');
+ document.querySelectorAll('[data-trial2]').forEach(b=>b.onclick=startTrial);
+}
+['q','area','cui','sort'].forEach(id=>$(id).addEventListener('input',render));
+render();
+</script>
+</body>
+</html>

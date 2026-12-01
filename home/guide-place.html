@@ -77,6 +77,7 @@ const fmt=c=>(c>=0?'▲ +':'▼ ')+c.toFixed(2);
 const tp=document.getElementById('tape');if(tp){const t=IDX.map(p=>`<span><b>${p[1]}</b>${p[2].toFixed(2)} <span class="${p[3]>=0?'up':'dn'}">${fmt(p[3])}</span></span>`).join('');tp.innerHTML=t+t;}
 document.addEventListener('click',e=>{document.querySelectorAll('.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false;});});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dd[open]').forEach(d=>d.open=false);});
 let P=null,src='all';
+const SHOW={google:5,zomato:2};const RPL=()=>G.platforms(P).filter(x=>SHOW[x[0]]);
 function render(){
  const tk=decodeURIComponent(location.hash.slice(1));P=ALL.find(p=>p.tk===tk);
  $('gmiss').hidden=!!P;$('gpg').hidden=!P;if(!P)return;
@@ -90,7 +91,7 @@ function render(){
  const D=G.dist(P),mx=Math.max(...D);$('vD').innerHTML=[5,4,3,2,1].map(s=>`<div class="mixr"><span>${s} ★</span><div class="mixb"><i style="width:${D[s-1]/mx*100}%;background:${s>=4?'var(--up)':s===3?'#f5a524':'var(--dn)'}"></i></div><span>${D[s-1].toLocaleString('en-IN')}</span></div>`).join('');
  const k=S.k.slice(0,1);
  $('hl').innerHTML=`<div class="card"><span class="mut sm">Most praised</span><h3 class="up" style="margin:4px 0 0">${esc(P.good)}</h3></div><div class="card"><span class="mut sm">Top complaint</span><h3 class="dn" style="margin:4px 0 0">${esc(P.bad)}</h3></div>`+k.map(f=>`<div class="card"><span class="mut sm">${f[1]}</span><h3 style="margin:4px 0 0">${f[2](P.k[f[0]])} <span class="mut sm" style="font-weight:500">area avg ${fk(f,kavg(ALL.filter(p=>p.sec===P.sec&&p.a===P.a),f[0]))}</span></h3></div>`).join('');
- const tabs=[['all','All sources'],...PL.map(x=>[x[0],x[1]]),['guide','Guide reviews']];
+ const tabs=[['all','All sources'],...RPL().map(x=>[x[0],x[1]]),['guide','Guide reviews']];
  $('srcT').innerHTML=tabs.map(([k,l])=>`<button type="button" role="tab" data-k="${k}">${l}${k==='guide'?` <span class="mut">${mine.length}</span>`:''}</button>`).join('');
  document.querySelectorAll('#srcT button').forEach(b=>b.onclick=()=>{src=b.dataset.k;revs();});
  if(!tabs.some(t=>t[0]===src))src='all';revs();
@@ -104,9 +105,9 @@ function render(){
 function revs(){
  document.querySelectorAll('#srcT button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===src));
  const PL=G.platforms(P),mine=G.forPlace(P.tk);
- const block=(k,l)=>{const R=G.reviews(P,k);return `<div class="pblock"><div class="ph3"><span class="src ${k}">${l}</span><span class="mut sm">${(+PL.find(x=>x[0]===k)[2]).toFixed(1)} ★ · ${G.platCount(P,k).toLocaleString('en-IN')} reviews</span></div><div class="two"><div><h3 class="up">Top 5 reviews</h3>${R.top.map(x=>G.card(x,P.a)).join('')}</div><div><h3 class="dn">Lowest 5 reviews</h3>${R.low.map(x=>G.card(x,P.a)).join('')}</div></div></div>`};
+ const block=(k,l)=>{const R=G.reviews(P,k),n=SHOW[k];return `<div class="pblock"><div class="ph3"><span class="src ${k}">${l}</span><span class="mut sm">${(+PL.find(x=>x[0]===k)[2]).toFixed(1)} ★ · ${G.platCount(P,k).toLocaleString('en-IN')} reviews</span></div><div class="two"><div><h3 class="up">Top ${n} reviews</h3>${R.top.slice(0,n).map(x=>G.card(x,P.a)).join('')}</div><div><h3 class="dn">Lowest ${n} reviews</h3>${R.low.slice(0,n).map(x=>G.card(x,P.a)).join('')}</div></div></div>`};
  const guide=()=>`<div class="pblock"><div class="ph3"><span class="src guide">Guide reviews</span><span class="mut sm">${mine.length} written here</span></div>${mine.length?`<div class="two one">${mine.map(x=>G.card(x,P.a)).join('')}</div>`:`<div class="card empty"><h3>No Guide reviews yet</h3><p>Be the first to review ${esc(P.n)}.</p><button class="btn" type="button" data-w>Write the first review</button></div>`}</div>`;
- $('revBody').innerHTML=src==='all'?(mine.length?guide():'')+PL.map(x=>block(x[0],x[1])).join(''):src==='guide'?guide():block(src,G.SRC[src]);
+ $('revBody').innerHTML=src==='all'?(mine.length?guide():'')+RPL().map(x=>block(x[0],x[1])).join(''):src==='guide'?guide():block(src,G.SRC[src]);
  document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>openW(P.tk));
  const H=JSON.parse(localStorage.getItem('ri_help')||'[]');
  document.querySelectorAll('.hb').forEach(b=>{if(H.includes(b.dataset.h)){b.classList.add('on');b.querySelector('span').textContent=+b.querySelector('span').textContent+1;}

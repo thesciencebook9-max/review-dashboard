@@ -43,6 +43,6 @@ G.mine=()=>{try{return JSON.parse(localStorage.getItem(G.KEY)||'[]')}catch(e){re
 G.saveMine=L=>{try{localStorage.setItem(G.KEY,JSON.stringify(L));return true}catch(e){return false}};
 G.forPlace=tk=>G.mine().filter(x=>x.tk===tk).map(x=>({...x,date:new Date(x.date),src:'guide'}));
 G.fmtDate=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-G.SRC={google:'Google',zomato:'Zomato',swiggy:'Swiggy',guide:'Guide review'};
+G.SRC={google:'Google',zomato:'Zomato',swiggy:'Swiggy',guide:'Asli review'};
 G.card=(x,area)=>`<article class="rv"><div class="rvh"><span class="av" style="--h:${G.hash(x.name)%360}">${esc(x.name[0])}</span><div><b>${esc(x.name)}</b><div class="mut sm">${esc(area||'Pune')}${x.count?` · ${x.count} reviews`:''}</div></div><span class="src ${x.src}">${G.SRC[x.src]}</span></div><div class="rvs">${star(x.stars)}<span class="mut sm">${G.fmtDate(x.date)}</span></div><p>${esc(x.text)}</p><div class="rvf"><button type="button" class="hb" data-h="${esc(x.name+x.date)}">👍 Helpful <span>${x.helpful||0}</span></button></div></article>`;
 G.LABEL=['','Not good','Could have been better','OK','Good','Great'];

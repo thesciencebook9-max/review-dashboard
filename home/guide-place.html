@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Place · Verified Guide · ReviewIndex</title>
-<meta name="description" content="Verified rating, top and lowest reviews from Google, Zomato and Swiggy, and reviews from the Guide community.">
+<title>Place · Asli · ReviewIndex</title>
+<meta name="description" content="Verified rating, top and lowest reviews from Google, Zomato and Swiggy, and reviews from the Asli community.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="draftbar">Draft site · prices marked <span class="ph">placeholder</span> and all sample numbers are not final</div>
 <header class="bar"><div class="wrap">
   <a class="logo" href="index.html"><i>RI</i>ReviewIndex</a>
-  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><details class="dd"><summary class="on">Our products</summary><div class="ddm"><a href="automation.html"><b>Data & AI Automation</b><span>Pipelines, dashboards and AI workflows</span></a><a href="analytics.html"><b>Review Analytics</b><span>Weekly ratings, themes and fix plan</span></a><a href="market-index.html"><b>Market Index</b><span>Free: 6 business types ranked</span></a><a href="reports.html"><b>Business Reports</b><span>Custom answers to your questions</span></a><a href="find.html" aria-current="page"><b>Verified Guide</b><span>For everyone: find places and read reviews</span></a></div></details><a href="index.html#contact">Contact</a><a class="btn sm" href="analytics.html#plans">Free month</a></nav>
+  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><details class="dd"><summary class="on">Our products</summary><div class="ddm"><a href="automation.html"><b>Data & AI Automation</b><span>Pipelines, dashboards and AI workflows</span></a><a href="analytics.html"><b>Review Analytics</b><span>Weekly ratings, themes and fix plan</span></a><a href="market-index.html"><b>Market Index</b><span>Free: 6 business types ranked</span></a><a href="reports.html"><b>Business Reports</b><span>Custom answers to your questions</span></a><a href="find.html" aria-current="page"><b>Asli</b><span>For everyone: find places and read reviews</span></a></div></details><a href="index.html#contact">Contact</a><a class="btn sm" href="analytics.html#plans">Free month</a></nav>
 </div></header>
 
 <main>
-<div id="gmiss" class="wrap" hidden><h1 style="margin-top:30px">Place not found</h1><p class="lead">This link doesn't match a place in the Guide. <a href="find.html">Browse the Verified Guide</a>.</p></div>
+<div id="gmiss" class="wrap" hidden><h1 style="margin-top:30px">Place not found</h1><p class="lead">This link doesn't match a place on Asli. <a href="find.html">Browse Asli</a>.</p></div>
 <div id="gpg">
 <div class="gband" id="gBand"><div class="wrap">
-  <a class="back" href="find.html" style="color:#cfe9e3">← Verified Guide</a>
+  <a class="back" href="find.html" style="color:#cfe9e3">← Asli</a>
   <h1 id="gN"></h1>
   <div class="rs big" id="gR"></div>
   <div class="tags light" id="gT"></div>
@@ -67,7 +67,7 @@
 </main>
 <footer><div class="wrap">
   <span>© 2026 ReviewIndex · Pune</span>
-  <span><b>Our products:</b> <a href="automation.html">Data &amp; AI</a> · <a href="analytics.html">Review Analytics</a> · <a href="market-index.html">Market Index</a> · <a href="reports.html">Business Reports</a> · <a href="find.html">Verified Guide</a></span>
+  <span><b>Our products:</b> <a href="automation.html">Data &amp; AI</a> · <a href="analytics.html">Review Analytics</a> · <a href="market-index.html">Market Index</a> · <a href="reports.html">Business Reports</a> · <a href="find.html">Asli</a></span>
 </div></footer>
 <script>
 {
@@ -81,7 +81,7 @@ const SHOW={google:5,zomato:2};const RPL=()=>G.platforms(P).filter(x=>SHOW[x[0]]
 function render(){
  const tk=decodeURIComponent(location.hash.slice(1));P=ALL.find(p=>p.tk===tk);
  $('gmiss').hidden=!!P;$('gpg').hidden=!P;if(!P)return;
- document.title=`${P.n} · Verified Guide · ReviewIndex`;const S=SEC[P.sec],mine=G.forPlace(P.tk),PL=G.platforms(P);
+ document.title=`${P.n} · Asli · ReviewIndex`;const S=SEC[P.sec],mine=G.forPlace(P.tk),PL=G.platforms(P);
  $('gBand').style.setProperty('--h',G.hue(P.tk));
  $('gN').textContent=P.n;
  $('gR').innerHTML=`${star(P.r)}<b>${P.r.toFixed(1)}</b><span>(${(P.v+mine.length).toLocaleString('en-IN')} reviews)</span><span class="vb">✓ Verified</span>`;
@@ -91,7 +91,7 @@ function render(){
  const D=G.dist(P),mx=Math.max(...D);$('vD').innerHTML=[5,4,3,2,1].map(s=>`<div class="mixr"><span>${s} ★</span><div class="mixb"><i style="width:${D[s-1]/mx*100}%;background:${s>=4?'var(--up)':s===3?'#f5a524':'var(--dn)'}"></i></div><span>${D[s-1].toLocaleString('en-IN')}</span></div>`).join('');
  const k=S.k.slice(0,1);
  $('hl').innerHTML=`<div class="card"><span class="mut sm">Most praised</span><h3 class="up" style="margin:4px 0 0">${esc(P.good)}</h3></div><div class="card"><span class="mut sm">Top complaint</span><h3 class="dn" style="margin:4px 0 0">${esc(P.bad)}</h3></div>`+k.map(f=>`<div class="card"><span class="mut sm">${f[1]}</span><h3 style="margin:4px 0 0">${f[2](P.k[f[0]])} <span class="mut sm" style="font-weight:500">area avg ${fk(f,kavg(ALL.filter(p=>p.sec===P.sec&&p.a===P.a),f[0]))}</span></h3></div>`).join('');
- const tabs=[['all','All sources'],...RPL().map(x=>[x[0],x[1]]),['guide','Guide reviews']];
+ const tabs=[['all','All sources'],...RPL().map(x=>[x[0],x[1]]),['guide','Asli reviews']];
  $('srcT').innerHTML=tabs.map(([k,l])=>`<button type="button" role="tab" data-k="${k}">${l}${k==='guide'?` <span class="mut">${mine.length}</span>`:''}</button>`).join('');
  document.querySelectorAll('#srcT button').forEach(b=>b.onclick=()=>{src=b.dataset.k;revs();});
  if(!tabs.some(t=>t[0]===src))src='all';revs();
@@ -106,7 +106,7 @@ function revs(){
  document.querySelectorAll('#srcT button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===src));
  const PL=G.platforms(P),mine=G.forPlace(P.tk);
  const block=(k,l)=>{const R=G.reviews(P,k),n=SHOW[k];return `<div class="pblock"><div class="ph3"><span class="src ${k}">${l}</span><span class="mut sm">${(+PL.find(x=>x[0]===k)[2]).toFixed(1)} ★ · ${G.platCount(P,k).toLocaleString('en-IN')} reviews</span></div><div class="two"><div><h3 class="up">Top ${n} reviews</h3>${R.top.slice(0,n).map(x=>G.card(x,P.a)).join('')}</div><div><h3 class="dn">Lowest ${n} reviews</h3>${R.low.slice(0,n).map(x=>G.card(x,P.a)).join('')}</div></div></div>`};
- const guide=()=>`<div class="pblock"><div class="ph3"><span class="src guide">Guide reviews</span><span class="mut sm">${mine.length} written here</span></div>${mine.length?`<div class="two one">${mine.map(x=>G.card(x,P.a)).join('')}</div>`:`<div class="card empty"><h3>No Guide reviews yet</h3><p>Be the first to review ${esc(P.n)}.</p><button class="btn" type="button" data-w>Write the first review</button></div>`}</div>`;
+ const guide=()=>`<div class="pblock"><div class="ph3"><span class="src guide">Asli reviews</span><span class="mut sm">${mine.length} written here</span></div>${mine.length?`<div class="two one">${mine.map(x=>G.card(x,P.a)).join('')}</div>`:`<div class="card empty"><h3>No Asli reviews yet</h3><p>Be the first to review ${esc(P.n)}.</p><button class="btn" type="button" data-w>Write the first review</button></div>`}</div>`;
  $('revBody').innerHTML=src==='all'?(mine.length?guide():'')+RPL().map(x=>block(x[0],x[1])).join(''):src==='guide'?guide():block(src,G.SRC[src]);
  document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>openW(P.tk));
  const H=JSON.parse(localStorage.getItem('ri_help')||'[]');

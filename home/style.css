@@ -345,3 +345,24 @@ textarea.inp{resize:vertical;min-height:120px;line-height:1.5}
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #00000014}
 @media(prefers-reduced-motion:reduce){.flow,.node,.hub,.hcard,.hchip,.pills div,.spk{animation:none}.spk{stroke-dashoffset:0}.reveal{opacity:1;transform:none;transition:none}.reveal.in .grid>.card{animation:none}.card:hover{transform:none}.rot{transition:none}}
 .tk{white-space:nowrap}.hcard .tick{flex-wrap:wrap}
+/* Asli brand + search-first hero + picks */
+.ghero{padding:34px 0 30px}
+.ghero h1{font-size:clamp(30px,5vw,46px);margin:10px 0 18px}
+.abrand{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:#b8d8d2;font-size:14px}
+.alogo{font-weight:900;font-size:26px;letter-spacing:-.04em;color:#fff;background:linear-gradient(135deg,#14b8a6,#f5a524);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.gsearch{position:relative;overflow:visible}
+.gsearch .gs1{border-radius:16px 0 0 16px}.gsb{border-radius:0 16px 16px 0}
+@media(max-width:640px){.gsearch .gs1{border-radius:16px 16px 0 0}.gsb{border-radius:0 0 16px 16px}}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border-radius:14px;box-shadow:0 20px 50px #0005;padding:6px;z-index:30;display:grid}
+.sug[hidden]{display:none}
+.sug button{all:unset;cursor:pointer;display:grid;padding:10px 14px;border-radius:10px;color:#0d1117}
+.sug button span{font-size:13px;color:#667085}.sug button:hover,.sug button:focus{background:#eef6f4;outline:none}
+.picks{border-top:0;padding-top:30px}
+.plist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.pick{display:grid;grid-template-columns:40px 120px 1fr;gap:16px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:14px;text-decoration:none;color:var(--ink);background:linear-gradient(90deg,#f3faf8,var(--bg) 40%);transition:box-shadow .2s,transform .2s}
+.pick:hover{box-shadow:0 12px 32px #0000001a;transform:translateY(-2px)}
+.pn{font-size:30px;font-weight:900;color:var(--gacc);text-align:center;letter-spacing:-.03em}
+.pick h3{margin:0 0 4px;font-size:19px}
+.why{margin:4px 0 0;font-size:14px;color:#334155}.why b{color:var(--gacc)}
+@media(max-width:600px){.pick{grid-template-columns:28px 70px 1fr;gap:10px;padding:12px}.pn{font-size:22px}.pick h3{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.pick{transition:none}.pick:hover{transform:none}}

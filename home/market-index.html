@@ -49,6 +49,12 @@
   <div class="grid g4" id="areaCards"></div>
 </div></section>
 
+<section id="sizes"><div class="wrap">
+  <h2>Areas by size</h2>
+  <p class="sub">Places grouped by how many verified reviews they have, so a small shop is compared with other small shops. Each cell shows the number of places and their average rating. Tap a cell to see them.</p>
+  <div class="tblwrap"><table class="tbl bandt" id="bandT"></table></div>
+</div></section>
+
 <section id="movers"><div class="wrap">
   <h2>Top movers, last 3 months</h2>
   <div class="grid g2">
@@ -59,11 +65,12 @@
 
 <section id="list"><div class="wrap">
   <h2>All places</h2>
-  <p class="sub">Tap a column heading to sort. Ratings blend Google, Zomato and Swiggy, weighted by review count.</p>
+  <p class="sub">Tap a name for its 12-month chart and full profile. Tap a column heading to sort.</p>
   <div class="search" role="search">
     <input id="q" type="search" placeholder="Search a name, type or complaint" aria-label="Search">
     <select id="fa" aria-label="Area"><option value="">All areas</option></select>
     <select id="fc" aria-label="Type"><option value="">All types</option></select>
+    <select id="fb" aria-label="Size"><option value="">All sizes</option></select>
   </div>
   <p class="count" id="cnt"></p>
   <div class="tblwrap"><table class="tbl mkt" id="idx">
@@ -95,7 +102,7 @@
     <a class="btn ghost" href="tel:+91XXXXXXXXXX">Call +91 XXXXX XXXXX</a>
   </div>
 </div></section>
-<script src="market-data.js"></script>
+<script src="market-data.js"></script><script src="market-lib.js"></script>
 </main>
 <footer><div class="wrap">
   <span>© 2026 ReviewIndex · Pune</span>
@@ -108,24 +115,12 @@ const star=r=>`<span class="stars" style="--r:${r}" role="img" aria-label="${r.t
 const fmt=c=>(c>=0?'▲ +':'▼ ')+c.toFixed(2);
 const tp=document.getElementById('tape');if(tp){const t=IDX.map(p=>`<span><b>${p[1]}</b>${p[2].toFixed(2)} <span class="${p[3]>=0?'up':'dn'}">${fmt(p[3])}</span></span>`).join('');tp.innerHTML=t+t;}
 document.addEventListener('click',e=>{document.querySelectorAll('.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false;});});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dd[open]').forEach(d=>d.open=false);});
-const ALL=typeof MKT!=='undefined'?MKT:[];
-const $=id=>document.getElementById(id);
-const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pct=v=>v+'%',min=v=>v+' min';
-// KPI: key, label, format, higher is better?, what it means
-const SEC={
- food:{l:'Cafés & restaurants',type:'Cuisine',k:[['wait','Avg wait',min,0,'Wait time guests mention in reviews'],['reply','Reply rate',pct,1,'Share of reviews the owner answered'],['two','₹ for two',v=>'₹'+v,null,'Typical bill for two people']]},
- med:{l:'Medical stores',type:'Store type',k:[['stock','In stock',pct,1,'Reviews that found the medicine they needed'],['deliv','Delivery time',min,0,'Average home delivery time'],['help','Helpful staff',pct,1,'Reviews praising pharmacist advice'],['disc','Discount',pct,1,'Typical discount on MRP']]},
- gro:{l:'Grocery',type:'Store type',k:[['fresh','Freshness',pct,1,'Reviews calling produce fresh'],['ontime','On-time delivery',pct,1,'Orders delivered in the promised slot'],['stock','In stock',pct,1,'Orders with no missing items'],['bill','Billing wait',min,0,'Queue time at the counter']]}};
 let sec='food',D=[],srt=['r',-1],page=1;const PER=25;
-const wavg=(L,k)=>L.reduce((a,p)=>a+p[k]*p.v,0)/L.reduce((a,p)=>a+p.v,0);
-const avg=(L,k)=>L.reduce((a,p)=>a+p.k[k],0)/L.length;
-const mode=(L,k)=>{const m={};L.forEach(p=>m[p[k]]=(m[p[k]]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])[0]?.[0]||'–'};
-const chg=c=>{c=Math.round(c*100)/100;return c===0?'<span class="mut">• 0.00</span>':`<span class="${c>0?'up':'dn'}">${c>0?'▲ +':'▼ '}${Math.abs(c).toFixed(2)}</span>`};
-const fk=(f,v)=>f[2](Math.round(v));
+BANDS.forEach(b=>$('fb').add(new Option(b[1]+' reviews',b[0])));
 $('secTabs').innerHTML=Object.entries(SEC).map(([k,v])=>`<button type="button" role="tab" data-s="${k}">${v.l} <span class="mut">${ALL.filter(p=>p.sec===k).length}</span></button>`).join('');
-document.querySelectorAll('#secTabs button').forEach(b=>b.onclick=()=>setSec(b.dataset.s));
+document.querySelectorAll('#secTabs button').forEach(b=>b.onclick=()=>{setSec(b.dataset.s);history.replaceState(null,'','#'+SEC[b.dataset.s].hash);});
 let rank=new Map();
+const goList=()=>{page=1;draw();$('list').scrollIntoView({behavior:'smooth'});};
 function setSec(k){
  sec=k;D=ALL.filter(p=>p.sec===k);const S=SEC[k];page=1;srt=['r',-1];
  document.querySelectorAll('#secTabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===k));
@@ -133,31 +128,36 @@ function setSec(k){
  const R=wavg(D,'r'),C=wavg(D,'t');
  $('sumN').textContent=`${S.l}: ${D.length} places`;$('sumR').textContent=R.toFixed(2);$('sumC').innerHTML=chg(C)+' 3M';$('sumS').innerHTML=star(R)+' <span class="mut">review-weighted average</span>';
  $('sumP').textContent=D.length;$('sumU').textContent=`${D.filter(p=>p.t>0).length} of ${D.length}`;$('sumV').textContent=D.reduce((a,p)=>a+p.v,0).toLocaleString('en-IN');$('sumB').textContent=mode(D,'bad');
- $('kpiCards').innerHTML=S.k.map(f=>`<div class="card"><span class="mut" style="font-size:13px">${f[1]} · sector average</span><strong style="font-size:30px;letter-spacing:-.02em">${fk(f,avg(D,f[0]))}</strong><p style="margin:4px 0 0;font-size:14px">${f[4]}</p></div>`).join('')+(S.k.length<4?`<div class="card"><span class="mut" style="font-size:13px">Rating · sector average</span><strong style="font-size:30px;letter-spacing:-.02em">${R.toFixed(2)}</strong><p style="margin:4px 0 0;font-size:14px">Blended across Google, Zomato and Swiggy</p></div>`:'');
+ $('kpiCards').innerHTML=S.k.map(f=>`<div class="card"><span class="mut" style="font-size:13px">${f[1]} · sector average</span><strong style="font-size:30px;letter-spacing:-.02em">${fk(f,kavg(D,f[0]))}</strong><p style="margin:4px 0 0;font-size:14px">${f[4]}</p></div>`).join('')+(S.k.length<4?`<div class="card"><span class="mut" style="font-size:13px">Rating · sector average</span><strong style="font-size:30px;letter-spacing:-.02em">${R.toFixed(2)}</strong><p style="margin:4px 0 0;font-size:14px">Blended across Google, Zomato and Swiggy</p></div>`:'');
  const AR=[...new Set(D.map(p=>p.a))].sort();
- $('areaCards').innerHTML=AR.map(a=>{const L=D.filter(p=>p.a===a),r=wavg(L,'r'),c=wavg(L,'t'),f=S.k[0];return `<button class="card acard" type="button" data-a="${esc(a)}"><span class="mut" style="font-size:13px">${esc(a)} · ${L.length} places</span><strong>${r.toFixed(2)}</strong>${star(r)}<span style="font-size:14px;font-weight:700">${chg(c)} 3M</span><span class="mut" style="font-size:13px">${f[1]}: ${fk(f,avg(L,f[0]))} · Top complaint: ${esc(mode(L,'bad'))}</span></button>`}).join('');
- document.querySelectorAll('.acard').forEach(b=>b.onclick=()=>{$('fa').value=b.dataset.a;page=1;draw();$('list').scrollIntoView({behavior:'smooth'});});
- const mv=L=>L.map(p=>`<div class="mvr"><span><b>${esc(p.n)}</b> <span class="mut">${esc(p.a)}</span></span><span>${p.r.toFixed(2)} ${chg(p.t)}</span></div>`).join('');
+ $('areaCards').innerHTML=AR.map(a=>{const L=D.filter(p=>p.a===a),r=wavg(L,'r'),c=wavg(L,'t'),f=S.k[0];return `<button class="card acard" type="button" data-a="${esc(a)}"><span class="mut" style="font-size:13px">${esc(a)} · ${L.length} places</span><strong>${r.toFixed(2)}</strong>${star(r)}<span style="font-size:14px;font-weight:700">${chg(c)} 3M</span><span class="mut" style="font-size:13px">${f[1]}: ${fk(f,kavg(L,f[0]))} · Top complaint: ${esc(mode(L,'bad'))}</span></button>`}).join('');
+ document.querySelectorAll('.acard').forEach(b=>b.onclick=()=>{$('fa').value=b.dataset.a;$('fb').value='';goList();});
+ // area x size band
+ const cell=(L,a,bk)=>L.length?`<button class="bcell" type="button" data-a="${esc(a)}" data-b="${bk}"><b>${L.length}</b><span>${wavg(L,'r').toFixed(2)} ★</span></button>`:'<span class="mut">–</span>';
+ $('bandT').innerHTML=`<thead><tr><th>Area</th>${BANDS.map(b=>`<th class="r">${b[1]}</th>`).join('')}<th class="r">All</th></tr></thead><tbody>${[...AR,''].map(a=>{const A=D.filter(p=>!a||p.a===a);return `<tr${a?'':' class="tot"'}><td><b>${a?esc(a):'All areas'}</b></td>${BANDS.map(b=>`<td class="r">${cell(A.filter(p=>band(p.v)[0]===b[0]),a,b[0])}</td>`).join('')}<td class="r">${cell(A,a,'')}</td></tr>`}).join('')}</tbody>`;
+ document.querySelectorAll('.bcell').forEach(b=>b.onclick=()=>{$('fa').value=b.dataset.a;$('fb').value=b.dataset.b;goList();});
+ const mv=L=>L.map(p=>`<a class="mvr" href="place.html#${p.tk}"><span><b>${esc(p.n)}</b> <span class="mut">${esc(p.a)}</span></span><span>${p.r.toFixed(2)} ${chg(p.t)}</span></a>`).join('');
  const byT=[...D].sort((a,b)=>b.t-a.t);$('gain').innerHTML=mv(byT.slice(0,5));$('lose').innerHTML=mv(byT.slice(-5).reverse());
- $('fa').length=1;$('fc').length=1;$('fc').options[0].textContent=`All ${S.type.toLowerCase()}s`;$('fc').setAttribute('aria-label',S.type);
+ $('fa').length=1;$('fc').length=1;$('fb').value='';$('fc').options[0].textContent=`All ${S.type.toLowerCase()}s`;$('fc').setAttribute('aria-label',S.type);
  AR.forEach(v=>$('fa').add(new Option(v,v)));[...new Set(D.map(p=>p.c))].sort().forEach(v=>$('fc').add(new Option(v,v)));
- $('idx').tHead.innerHTML=`<tr><th class="r">#</th><th><button class="sortb" data-k="n">Name</button></th><th class="r"><button class="sortb" data-k="r">Rating</button></th><th class="r"><button class="sortb" data-k="t">3M</button></th>${S.k.map((f,i)=>`<th class="r ${i?'hs2':'hs'}"><button class="sortb" data-k="k.${f[0]}">${f[1]}</button></th>`).join('')}<th class="r hs2"><button class="sortb" data-k="v">Reviews</button></th><th class="hs2">Praised</th><th class="hs2">Complaint</th></tr>`;
+ $('idx').tHead.innerHTML=`<tr><th class="r">#</th><th><button class="sortb" data-k="n">Name</button></th><th class="r"><button class="sortb" data-k="r">Rating</button></th><th class="r"><button class="sortb" data-k="t">3M</button></th><th class="r hs">12M</th>${S.k.map((f,i)=>`<th class="r hs2"><button class="sortb" data-k="k.${f[0]}">${f[1]}</button></th>`).join('')}<th class="r hs"><button class="sortb" data-k="v">Reviews</button></th><th class="hs2">Complaint</th></tr>`;
  document.querySelectorAll('.sortb').forEach(b=>b.onclick=()=>{const k=b.dataset.k;srt=[k,srt[0]===k?-srt[1]:(k==='n'?1:-1)];draw();});
  draw();
 }
 const val=(p,k)=>k.startsWith('k.')?p.k[k.slice(2)]:p[k];
 function draw(){
- const S=SEC[sec],q=$('q').value.trim().toLowerCase(),fa=$('fa').value,fc=$('fc').value;
- let L=D.filter(p=>(!fa||p.a===fa)&&(!fc||p.c===fc)&&(!q||(p.n+' '+p.c+' '+p.a+' '+p.good+' '+p.bad+' '+p.tk).toLowerCase().includes(q)));
+ const S=SEC[sec],q=$('q').value.trim().toLowerCase(),fa=$('fa').value,fc=$('fc').value,fb=$('fb').value;
+ let L=D.filter(p=>(!fa||p.a===fa)&&(!fc||p.c===fc)&&(!fb||band(p.v)[0]===fb)&&(!q||(p.n+' '+p.c+' '+p.a+' '+p.good+' '+p.bad+' '+p.tk).toLowerCase().includes(q)));
  const [k,d]=srt;L.sort((a,b)=>{const x=val(a,k),y=val(b,k);return typeof x==='string'?d*x.localeCompare(y):d*(x-y)});
  const show=L.slice(0,page*PER);
- $('cnt').textContent=`Showing ${show.length} of ${L.length} ${S.l.toLowerCase()}`;
- $('idx').tBodies[0].innerHTML=show.map(p=>`<tr><td class="r mut">${rank.get(p.tk)}</td><td><b>${esc(p.n)}</b> <span class="mut" style="font-size:12px">${esc(p.tk)}</span><div class="mut" style="font-size:13px">${esc(p.c)} · ${esc(p.a)}</div></td><td class="r nw"><b>${p.r.toFixed(2)}</b><div>${star(p.r)}</div></td><td class="r nw">${chg(p.t)}</td>${S.k.map((f,i)=>`<td class="r nw ${i?'hs2':'hs'}">${f[2](p.k[f[0]])}</td>`).join('')}<td class="r hs2">${p.v.toLocaleString('en-IN')}</td><td class="hs2 up">${esc(p.good)}</td><td class="hs2 dn">${esc(p.bad)}</td></tr>`).join('')||'<tr><td colspan="10" class="mut">Nothing matches. Try another search.</td></tr>';
+ $('cnt').textContent=`Showing ${show.length} of ${L.length} ${S.l.toLowerCase()}`+(fb?` with ${band(BANDS.find(b=>b[0]===fb)[2])[1]} reviews`:'')+(fa?` in ${fa}`:'');
+ $('idx').tBodies[0].innerHTML=show.map(p=>`<tr><td class="r mut">${rank.get(p.tk)}</td><td><a class="pl" href="place.html#${p.tk}"><b>${esc(p.n)}</b></a> <span class="mut" style="font-size:12px">${esc(p.tk)}</span><div class="mut" style="font-size:13px">${esc(p.c)} · ${esc(p.a)}</div></td><td class="r nw"><b>${p.r.toFixed(2)}</b><div>${star(p.r)}</div></td><td class="r nw">${chg(p.t)}</td><td class="hs">${spark(p.h)}</td>${S.k.map(f=>`<td class="r nw hs2">${f[2](p.k[f[0]])}</td>`).join('')}<td class="r hs">${p.v.toLocaleString('en-IN')}</td><td class="hs2 dn">${esc(p.bad)}</td></tr>`).join('')||'<tr><td colspan="10" class="mut">Nothing matches. Try another search.</td></tr>';
  $('more').style.display=show.length<L.length?'':'none';$('more').textContent=`Show ${Math.min(PER,L.length-show.length)} more`;
 }
-['q','fa','fc'].forEach(id=>$(id).addEventListener('input',()=>{page=1;draw();}));
+['q','fa','fc','fb'].forEach(id=>$(id).addEventListener('input',()=>{page=1;draw();}));
 $('more').onclick=()=>{page++;draw();};
-if(ALL.length)setSec(location.hash==='#medical'?'med':location.hash==='#grocery'?'gro':'food');
+const fromHash=()=>{const h=location.hash.slice(1);return Object.keys(SEC).find(k=>SEC[k].hash===h)||'food'};
+if(ALL.length)setSec(fromHash());
 }
 </script>
 </body>

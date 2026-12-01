@@ -34,6 +34,15 @@
   <p class="mut sm" style="margin-top:10px">How we pick: verified rating (places with few reviews are pulled toward the average), plus the 3-month trend, plus each type's KPIs. Businesses cannot pay to appear here.</p>
 </section>
 
+<section class="gsec" id="earn">
+  <div class="earn">
+    <div class="earnL"><span class="earnT">Earn ₹50 credit</span><h2>Know a place we haven't listed?</h2>
+    <p>Review it with a quick checklist and get <b>₹50 Asli credit</b> once our team checks it. Cafés, food stands, medical stores, grocery shops, dentists and carpenters in Pune.</p>
+    <div class="ctas"><button class="btn" type="button" id="addBtn">＋ Add a place and earn ₹50</button></div>
+    <p class="mut sm" style="margin:10px 0 0">One credit per new place. Credit is pending until verified, usually within 3 days <span class="ph">placeholder</span>.</p></div>
+    <div class="earnR" id="wallet"></div>
+  </div>
+</section>
 <section class="gsec" id="cats">
   <h2>Browse by category</h2>
   <div class="grid g3" id="catG"></div>
@@ -93,6 +102,37 @@
     <p class="err" id="we" hidden></p>
     <div class="ctas" style="margin-top:14px"><button class="btn" type="submit">Post review</button><button class="btn ghost" type="button" id="wc">Cancel</button></div>
     <p class="note" style="margin:12px 0 0 !important">Draft: reviews are saved in this browser only. Going live needs a database and review checks.</p>
+  </form>
+</div><div class="modal" id="am" hidden role="dialog" aria-modal="true" aria-labelledby="amT">
+  <form class="mbox abox" id="af" novalidate>
+    <div class="mhead"><h2 id="amT" style="font-size:22px;margin:0">Add a new place</h2><button type="button" class="x" id="ax" aria-label="Close">×</button></div>
+    <p class="mut" style="margin:4px 0 6px">Earn <b>₹50 credit</b> once we verify it. Takes about 2 minutes.</p>
+    <div class="asteps" aria-hidden="true"><span class="on">1 Place</span><span>2 Checklist</span><span>3 Review</span></div>
+    <fieldset class="astep" data-s="1">
+      <label class="lbl" for="aty">Type of place</label><select id="aty" class="inp"></select>
+      <label class="lbl" for="anm">Name of the place</label><input id="anm" class="inp" maxlength="60" placeholder="e.g. Shree Ganesh Vada Pav">
+      <p class="err" id="adup" hidden></p>
+      <label class="lbl" for="aar">Area</label><input id="aar" class="inp" list="aarL" maxlength="40" placeholder="e.g. Wanowrie"><datalist id="aarL"></datalist>
+      <label class="lbl" for="aad">Landmark or address</label><input id="aad" class="inp" maxlength="120" placeholder="e.g. Opposite Jagtap Chowk bus stop">
+      <label class="lbl" for="aph">Photo of the place or your bill <span class="mut sm">(optional, helps us verify faster)</span></label><input id="aph" class="inp" type="file" accept="image/*">
+    </fieldset>
+    <fieldset class="astep" data-s="2" hidden>
+      <div class="lbl" style="margin-top:4px">Tick what was true on your visit</div>
+      <div class="achk" id="achk"></div>
+      <div class="lbl">Your overall rating</div>
+      <div class="picker" id="apick" role="radiogroup" aria-label="Your rating"><button type="button" role="radio" aria-checked="false" data-v="1" aria-label="1 stars">★</button><button type="button" role="radio" aria-checked="false" data-v="2" aria-label="2 stars">★</button><button type="button" role="radio" aria-checked="false" data-v="3" aria-label="3 stars">★</button><button type="button" role="radio" aria-checked="false" data-v="4" aria-label="4 stars">★</button><button type="button" role="radio" aria-checked="false" data-v="5" aria-label="5 stars">★</button><span id="apickL" class="mut">Select your rating</span></div>
+    </fieldset>
+    <fieldset class="astep" data-s="3" hidden>
+      <label class="lbl" for="atx">Your review</label>
+      <textarea id="atx" class="inp" rows="5" placeholder="What did you buy or get done? How was the service, price and wait? Specific details help us verify."></textarea>
+      <div class="mut sm" id="atc" style="text-align:right">0 / 50 characters minimum</div>
+      <label class="lbl" for="aun">Your name</label><input id="aun" class="inp" maxlength="40" placeholder="e.g. Priya S.">
+      <label class="lbl" for="amo">Mobile number for your credit</label><input id="amo" class="inp" inputmode="tel" maxlength="14" placeholder="10-digit mobile number">
+      <label class="ack"><input type="checkbox" id="aok"> I visited this place myself in the last 3 months, and I don't own or work for it.</label>
+    </fieldset>
+    <p class="err" id="ae" hidden></p>
+    <div class="ctas" style="margin-top:14px"><button class="btn ghost" type="button" id="aback" hidden>← Back</button><button class="btn" type="submit" id="anext">Next</button></div>
+    <p class="note" style="margin:12px 0 0 !important">Draft: saved in this browser only. Paying real credit needs sign-in, a database and a check by our team.</p>
   </form>
 </div><script src="market-data.js"></script><script src="market-lib.js"></script><script src="guide-lib.js"></script>
 </main>
@@ -191,6 +231,46 @@ $('wf').onsubmit=e=>{e.preventDefault();const t=$('wt').value.trim(),n=$('wn').v
  try{localStorage.setItem('ri_name',n)}catch(_){}
  closeW();if(typeof onReview==='function')onReview(tk);};
 render();activity();
+
+// ---- Add a new place, earn ₹50 credit ----
+{const CHK={food:['Tables and washroom were clean','Food came within 20 minutes','Staff were polite and helpful','Menu prices were clear, no surprise charges','Food was fresh and hot','Good for families','Parking or easy to reach'],
+ stall:['Stand and utensils looked clean','Ingredients looked fresh','Served within 10 minutes','Price felt fair for the plate','Drinking water or dustbin nearby','Would eat here again'],
+ med:['They had the medicine I needed','Pharmacist gave useful advice','Gave a proper printed bill','Offered a discount','Home delivery available','Open late or 24 hours'],
+ gro:['Fruits and vegetables were fresh','Everything I wanted was in stock','Billing was quick','Home delivery came on time','Prices were fair','Accepts UPI'],
+ dent:['Seen within 15 minutes of my appointment','Treatment was painless or gentle','Fees were explained before treatment','Clinic and tools looked clean','Same-day appointment was possible','Doctor explained every step'],
+ carp:['Replied within a day','Gave a written quote','Final bill matched the quote','Finished on the promised date','Neat finish and good material','Cleaned up after the work']};
+ const KEY='asli_new_places',mine=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(_){return []}};
+ let st=1,av=0;
+ Object.entries(SEC).forEach(([k,S])=>$('aty').add(new Option(S.l,k)));
+ [...new Set(ALL.map(p=>p.a))].sort().forEach(a=>$('aarL').insertAdjacentHTML('beforeend',`<option value="${esc(a)}">`));
+ const drawChk=()=>{$('achk').innerHTML=CHK[$('aty').value].map((t,i)=>`<label class="ci"><input type="checkbox" value="${i}"><span>${esc(t)}</span></label>`).join('');};
+ $('aty').onchange=drawChk;
+ const setP=v=>{document.querySelectorAll('#apick button').forEach(b=>{b.classList.toggle('on',+b.dataset.v<=v);b.setAttribute('aria-checked',+b.dataset.v===av)});$('apickL').textContent=v?G.LABEL[v]:'Select your rating';};
+ document.querySelectorAll('#apick button').forEach(b=>{b.onmouseenter=()=>setP(+b.dataset.v);b.onclick=()=>{av=+b.dataset.v;setP(av);};});$('apick').onmouseleave=()=>setP(av);
+ const show=n=>{st=n;document.querySelectorAll('.astep').forEach(f=>f.hidden=+f.dataset.s!==n);document.querySelectorAll('.asteps span').forEach((s,i)=>s.classList.toggle('on',i<n));$('aback').hidden=n===1;$('anext').textContent=n===3?'Submit and earn ₹50':'Next';$('ae').hidden=true;$('af').querySelector('.astep:not([hidden]) input,.astep:not([hidden]) select,.astep:not([hidden]) textarea,.astep:not([hidden]) button')?.focus();};
+ const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+ const dup=()=>{const n=norm($('anm').value);if(n.length<4)return null;return ALL.find(p=>norm(p.n)===n)||mine().find(x=>norm(x.name)===n&&norm(x.area)===norm($('aar').value))||null;};
+ $('anm').oninput=()=>{const d=dup();$('adup').hidden=!d;if(d)$('adup').innerHTML=d.tk?`<b>${esc(d.n)}</b> is already on Asli (${esc(d.a)}). <a href="guide-place.html#${d.tk}">Review it there</a> instead.`:'You have already added this place.';};
+ const open=()=>{show(1);av=0;setP(0);drawChk();['anm','aar','aad','atx'].forEach(i=>$(i).value='');$('aph').value='';$('aok').checked=false;$('adup').hidden=true;$('aun').value=localStorage.getItem('ri_name')||'';$('atc').textContent='0 / 50 characters minimum';$('am').hidden=false;document.body.style.overflow='hidden';};
+ const close=()=>{$('am').hidden=true;document.body.style.overflow='';};
+ $('addBtn').onclick=open;$('ax').onclick=close;$('am').onclick=e=>{if(e.target===$('am'))close();};addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('am').hidden)close();});
+ $('aback').onclick=()=>show(st-1);
+ $('atx').oninput=()=>{const n=$('atx').value.trim().length;$('atc').textContent=n>=50?`${n} characters`:`${n} / 50 characters minimum`;};
+ const err=m=>{$('ae').textContent=m;$('ae').hidden=false;};
+ $('af').onsubmit=e=>{e.preventDefault();
+  if(st===1){const d=dup();if($('anm').value.trim().length<3)return err('Please add the name of the place.');if(d)return err(d.tk?'This place is already listed, so it can’t earn new-place credit. You can still review it.':'You have already added this place.');if($('aar').value.trim().length<3)return err('Please add the area.');if($('aad').value.trim().length<5)return err('Please add a landmark or address so we can find it.');return show(2);}
+  if(st===2){if(!av)return err('Please choose a star rating.');return show(3);}
+  const t=$('atx').value.trim(),n=$('aun').value.trim(),m=$('amo').value.replace(/\D/g,'');
+  if(t.length<50)return err('Please write at least 50 characters.');if(!n)return err('Please add your name.');if(!/^[6-9]\d{9}$/.test(m.slice(-10)))return err('Please add a valid 10-digit mobile number for your credit.');if(!$('aok').checked)return err('Please confirm you visited this place yourself.');
+  const ty=$('aty').value,ticks=[...document.querySelectorAll('#achk input:checked')].map(x=>CHK[ty][+x.value]);
+  const L=mine();if(L.filter(x=>Date.now()-x.at<30*864e5).length>=5)return err('You can add up to 5 new places a month.');
+  L.unshift({type:ty,name:$('anm').value.trim(),area:$('aar').value.trim(),addr:$('aad').value.trim(),photo:!!$('aph').files.length,stars:av,checks:ticks,text:t,by:n,mob:'xxxxxx'+m.slice(-4),at:Date.now(),status:'pending',credit:50});
+  try{localStorage.setItem(KEY,JSON.stringify(L));localStorage.setItem('ri_name',n);}catch(_){return err('Could not save on this device.');}
+  close();wallet(true);$('earn').scrollIntoView({behavior:'smooth',block:'center'});};
+ function wallet(fresh){const L=mine(),pend=L.filter(x=>x.status==='pending').reduce((a,x)=>a+x.credit,0);
+  $('wallet').innerHTML=`<div class="wal${fresh?' pop':''}"><span class="mut sm">Your Asli credit</span><div class="walv"><b>₹0</b><span>available</span></div><div class="walp">₹${pend} pending verification</div>${L.length?`<ul class="wall">${L.slice(0,4).map(x=>`<li><span><b>${esc(x.name)}</b> · ${esc(x.area)}</span><span class="pend">₹${x.credit} pending</span></li>`).join('')}</ul>`:'<p class="mut sm" style="margin:8px 0 0">Add your first place to start earning.</p>'}${fresh?'<p class="walok">Thanks! We’ll check your review and add ₹50 to your credit.</p>':''}</div>`;}
+ wallet(false);
+ if(location.hash==='#add')setTimeout(open,200);}
 
 }
 </script>

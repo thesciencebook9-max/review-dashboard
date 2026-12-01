@@ -412,3 +412,25 @@ body.has-ask{padding-bottom:96px}
 .askb{background:#e9ecea;color:#3d4450}.askb:hover{background:#dfe5e3}
 .asks{background:#0f766e;color:#fff}
 @media(max-width:480px){.askbar input::placeholder{font-size:15px}}
+
+/* Add a place, earn ₹50 */
+.earn{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center;background:linear-gradient(135deg,#ecfdf7,#f3faf8 60%,#fff);border:1px solid #cdeee3;border-radius:22px;padding:26px}
+.earn h2{margin:6px 0 8px}.earn p{max-width:36em}
+.earnT{display:inline-block;background:#0f766e;color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px}
+.wal{background:#fff;border:1px solid #e3ebe8;border-radius:16px;padding:16px 18px;box-shadow:0 8px 24px #0f766e14}
+.wal.pop{animation:walpop .5s ease-out}
+.walv{display:flex;align-items:baseline;gap:8px;margin:2px 0}.walv b{font-size:32px;letter-spacing:-.02em}.walv span{color:var(--mut)}
+.walp{display:inline-block;background:#fff6d6;color:#8a6d00;font-weight:600;font-size:13px;border-radius:999px;padding:3px 10px}
+.wall{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:14px}.wall li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #f0f2f1;padding-top:6px}
+.pend{color:#8a6d00;white-space:nowrap;font-size:13px}
+.walok{margin:10px 0 0;color:#0f766e;font-weight:600;font-size:14px}
+.abox fieldset{border:0;margin:0;padding:0;min-width:0}
+.asteps{display:flex;gap:6px;margin:10px 0 2px}.asteps span{flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--mut);border-top:3px solid #e6e9ee;padding-top:6px}.asteps span.on{color:#0f766e;border-color:#0f766e}
+.achk{display:grid;gap:6px}
+.ci{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:15px}
+.ci:has(input:checked){border-color:#0f766e;background:#f0fbf8}
+.ci input,.ack input{width:20px;height:20px;accent-color:#0f766e;flex:none;margin:1px 0 0}
+.ack{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px}
+@keyframes walpop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:none}}
+@media(max-width:760px){.earn{grid-template-columns:1fr;padding:20px}}
+@media(prefers-reduced-motion:reduce){.wal.pop{animation:none}}

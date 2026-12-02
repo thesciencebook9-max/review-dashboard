@@ -142,6 +142,7 @@ $('wf').onsubmit=e=>{e.preventDefault();const t=$('wt').value.trim(),n=$('wn').v
  if(err){$('we').textContent=err;$('we').hidden=false;return;}
  const L=G.mine();L.unshift({tk,stars:wv,text:t,name:n,date:new Date().toISOString(),helpful:0});
  if(!G.saveMine(L)){$('we').textContent='Could not save on this device.';$('we').hidden=false;return;}
+ G.sendReview(tk,wv,t,n);
  try{localStorage.setItem('ri_name',n)}catch(_){}
  closeW();if(typeof onReview==='function')onReview(tk);};
 addEventListener('hashchange',render);render();

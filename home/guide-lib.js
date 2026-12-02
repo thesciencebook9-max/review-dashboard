@@ -40,6 +40,12 @@ G.reviews=(p,key)=>{
 // reviews written on the Guide (saved in this browser for the draft)
 G.KEY='ri_guide_reviews';
 G.mine=()=>{try{return JSON.parse(localStorage.getItem(G.KEY)||'[]')}catch(e){return[]}};
+// Feedback database: set to your Worker's /feedback URL once it is deployed (see db/README.md),
+// e.g. 'https://asli.yourname.workers.dev/feedback'. Empty = save in this browser only.
+G.DB_API='';
+G.SAMPLE_LISTINGS=true; // the listings in market-data.js are made up; reviews of them are flagged as sample
+G.send=d=>G.DB_API?fetch(G.DB_API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d),keepalive:true}).then(r=>r.json()).catch(()=>null):Promise.resolve(null);
+G.sendReview=(tk,stars,text,name)=>{const p=MKT.find(x=>x.tk===tk);if(!p)return Promise.resolve(null);return G.send({kind:'review',place:{tk,name:p.n,type:p.sec,category:p.c,area:p.a,sample:G.SAMPLE_LISTINGS},rating:stars,text,author:name});};
 G.saveMine=L=>{try{localStorage.setItem(G.KEY,JSON.stringify(L));return true}catch(e){return false}};
 G.forPlace=tk=>G.mine().filter(x=>x.tk===tk).map(x=>({...x,date:new Date(x.date),src:'guide'}));
 G.fmtDate=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});

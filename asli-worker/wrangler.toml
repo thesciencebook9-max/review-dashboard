@@ -6,3 +6,9 @@ compatibility_flags = ["nodejs_compat"]
 [vars]
 # Sites allowed to call this Worker, comma separated
 ALLOWED_ORIGINS = "https://thesciencebook9-max.github.io"
+
+# Feedback database (customer reviews, new places, ₹50 credit claims)
+[[d1_databases]]
+binding = "DB"
+database_name = "asli-feedback"
+database_id = "718cd254-66b1-431a-b1be-ef37339c1b07"

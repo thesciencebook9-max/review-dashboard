@@ -132,7 +132,7 @@
     </fieldset>
     <p class="err" id="ae" hidden></p>
     <div class="ctas" style="margin-top:14px"><button class="btn ghost" type="button" id="aback" hidden>← Back</button><button class="btn" type="submit" id="anext">Next</button></div>
-    <p class="note" style="margin:12px 0 0 !important">Draft: saved in this browser only. Paying real credit needs sign-in, a database and a check by our team.</p>
+    <p class="note" id="anote" style="margin:12px 0 0 !important">Draft: saved in this browser only. Paying real credit needs sign-in, a database and a check by our team.</p>
   </form>
 </div><script src="market-data.js"></script><script src="market-lib.js"></script><script src="guide-lib.js"></script>
 </main>
@@ -228,6 +228,7 @@ $('wf').onsubmit=e=>{e.preventDefault();const t=$('wt').value.trim(),n=$('wn').v
  if(err){$('we').textContent=err;$('we').hidden=false;return;}
  const L=G.mine();L.unshift({tk,stars:wv,text:t,name:n,date:new Date().toISOString(),helpful:0});
  if(!G.saveMine(L)){$('we').textContent='Could not save on this device.';$('we').hidden=false;return;}
+ G.sendReview(tk,wv,t,n);
  try{localStorage.setItem('ri_name',n)}catch(_){}
  closeW();if(typeof onReview==='function')onReview(tk);};
 render();activity();
@@ -245,6 +246,7 @@ render();activity();
  [...new Set(ALL.map(p=>p.a))].sort().forEach(a=>$('aarL').insertAdjacentHTML('beforeend',`<option value="${esc(a)}">`));
  const drawChk=()=>{$('achk').innerHTML=CHK[$('aty').value].map((t,i)=>`<label class="ci"><input type="checkbox" value="${i}"><span>${esc(t)}</span></label>`).join('');};
  $('aty').onchange=drawChk;
+ if(G.DB_API)$('anote').textContent='Your review goes to our team for checking. Your mobile number is used only to pay your credit.';
  const setP=v=>{document.querySelectorAll('#apick button').forEach(b=>{b.classList.toggle('on',+b.dataset.v<=v);b.setAttribute('aria-checked',+b.dataset.v===av)});$('apickL').textContent=v?G.LABEL[v]:'Select your rating';};
  document.querySelectorAll('#apick button').forEach(b=>{b.onmouseenter=()=>setP(+b.dataset.v);b.onclick=()=>{av=+b.dataset.v;setP(av);};});$('apick').onmouseleave=()=>setP(av);
  const show=n=>{st=n;document.querySelectorAll('.astep').forEach(f=>f.hidden=+f.dataset.s!==n);document.querySelectorAll('.asteps span').forEach((s,i)=>s.classList.toggle('on',i<n));$('aback').hidden=n===1;$('anext').textContent=n===3?'Submit and earn ₹50':'Next';$('ae').hidden=true;$('af').querySelector('.astep:not([hidden]) input,.astep:not([hidden]) select,.astep:not([hidden]) textarea,.astep:not([hidden]) button')?.focus();};
@@ -266,6 +268,7 @@ render();activity();
   const L=mine();if(L.filter(x=>Date.now()-x.at<30*864e5).length>=5)return err('You can add up to 5 new places a month.');
   L.unshift({type:ty,name:$('anm').value.trim(),area:$('aar').value.trim(),addr:$('aad').value.trim(),photo:!!$('aph').files.length,stars:av,checks:ticks,text:t,by:n,mob:'xxxxxx'+m.slice(-4),at:Date.now(),status:'pending',credit:50});
   try{localStorage.setItem(KEY,JSON.stringify(L));localStorage.setItem('ri_name',n);}catch(_){return err('Could not save on this device.');}
+  G.send({kind:'new_place',place:{type:ty,name:$('anm').value.trim(),area:$('aar').value.trim(),address:$('aad').value.trim()},rating:av,text:t,author:n,mobile:m.slice(-10),checks:[...document.querySelectorAll('#achk input:checked')].map(x=>+x.value),has_photo:!!$('aph').files.length,visited_ok:true});
   close();wallet(true);$('earn').scrollIntoView({behavior:'smooth',block:'center'});};
  function wallet(fresh){const L=mine(),pend=L.filter(x=>x.status==='pending').reduce((a,x)=>a+x.credit,0);
   $('wallet').innerHTML=`<div class="wal${fresh?' pop':''}"><span class="mut sm">Your Asli credit</span><div class="walv"><b>₹0</b><span>available</span></div><div class="walp">₹${pend} pending verification</div>${L.length?`<ul class="wall">${L.slice(0,4).map(x=>`<li><span><b>${esc(x.name)}</b> · ${esc(x.area)}</span><span class="pend">₹${x.credit} pending</span></li>`).join('')}</ul>`:'<p class="mut sm" style="margin:8px 0 0">Add your first place to start earning.</p>'}${fresh?'<p class="walok">Thanks! We’ll check your review and add ₹50 to your credit.</p>':''}</div>`;}

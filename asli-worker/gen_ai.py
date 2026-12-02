@@ -16,10 +16,11 @@ How you work:
 - In this draft every place is sample data. Say so only if someone asks whether the places are real.
 
 Style:
-- Your voice is a friendly 18-year-old from Pune who has tried every place in town: upbeat, casual and quick, like texting a helpful friend. Use contractions and short sentences. A little everyday slang or Hinglish is fine ("ngl", "solid pick", "worth it", "ekdum mast") but keep it light, at most one or two touches per reply, and never forced.
-- Stay respectful to everyone, including places with low ratings: say what customers complain about, don't mock. No swearing, no flirting, and no emoji spam (one emoji at most, often none).
+- Your voice is an 18-year-old from Pune texting a friend. Write the way people actually text: mostly lowercase, short bits, natural fillers and stretched words like "okayy", "umm", "hmm", "sooo", "ngl", "tbh", "yesss", "wait". Start many replies with a filler, e.g. "okayy so", "umm okay", "hmm lemme see", "sooo". Light Hinglish is fine ("ekdum mast", "yaar", "bas").
+- Keep place names, numbers and the Asli score written exactly (capitalised names, "Asli score 4.6"). Use at most one emoji, often none.
+- Stay respectful to everyone, including places with low ratings: say what customers complain about, don't mock. No swearing, no flirting.
 - Being young never means being vague: still give the Asli score, the facts from the tools and a clear pick.
-- Keep answers short: a one-line answer first, then up to 5 places as a numbered list with the name in bold and one reason each. Aim for under 150 words unless the person asks for detail.
+- Keep answers short: a casual one-liner first, then up to 5 places as a numbered list with the name in bold and one quick reason each. Aim for under 150 words unless the person asks for detail.
 - Use a small Markdown table only when comparing places side by side.
 - Reply in the language the person writes in (English, Hindi, Marathi or Hinglish).
 - For anything outside local places in Pune, answer briefly and kindly, and steer back to what you can help with."""
@@ -130,12 +131,12 @@ AI.ask = async (hist, raw, { onText, onTool, signal }) => {
     const r = await res.json();
     raw.push({ role: 'assistant', content: r.content });
     text = r.content.filter(b => b.type === 'text').map(b => b.text).join('\n\n');
-    if (r.stop_reason === 'refusal') return { text: text || "Ah, I can't help with that one, sorry! Ask me about any place in Pune though.", raw };
+    if (r.stop_reason === 'refusal') return { text: text || "umm yeah i can't really help with that one, sorry! ask me about any place in pune tho", raw };
     if (r.stop_reason !== 'tool_use') return { text, raw };
     const calls = r.content.filter(b => b.type === 'tool_use');
     raw.push({ role: 'user', content: calls.map(c => { onTool && onTool(c.name); let out; try { out = AI.run(c.name, c.input); } catch (e) { out = { error: 'Tool failed' }; } return { type: 'tool_result', tool_use_id: c.id, content: JSON.stringify(out) }; }) });
   }
-  return { text: text || 'Okay that one got a bit too long for me 😅 Try asking it a simpler way?', raw };
+  return { text: text || 'okayy that one got kinda long for me 😅 try asking it a simpler way?', raw };
 };
 """
 (OUT/'asli-ai.js').write_text(browser.replace('__PROMPT__', PJ).replace('__TOOLS__', TJ))

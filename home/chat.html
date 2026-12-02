@@ -100,7 +100,7 @@ function fill(d,a,anim){
  bt.classList.add('ax-streaming');
  return new Promise(res=>{let i=0,j=0;const tick=()=>{stick=nearBottom();for(let k=0;k<step&&i<words.length;k++){const [n,ws]=words[i];n.textContent+=ws[j++];if(j>=ws.length){i++;j=0;}}if(stick)toBottom();if(i<words.length)setTimeout(tick,22);else{bt.classList.remove('ax-streaming');done();res();}};tick();});
 }
-function answer(t){try{return BOT.answer(t)}catch(e){return {t:'Hmm, I didn’t get that one. Try something like “best café in Wanowrie”?'}}}
+function answer(t){try{return BOT.answer(t)}catch(e){return {t:'hmm i didn’t get that one tbh. try something like “best café in Wanowrie”?'}}}
 let MODE='rules';const RAW=new Map();
 const badge=()=>{const e=$('eng');e.textContent=MODE==='rules'?'Quick answers':'Powered by Claude';e.classList.toggle('on',MODE!=='rules');};
 AI.mode().then(m=>{MODE=m;badge();});badge();
@@ -125,7 +125,7 @@ async function ask(t){t=t.trim();if(!t||busy)return;busy=true;grow();
     onTool:n=>{if(!got){bt.innerHTML=`<span class="ax-tool"><span class="dots"><i></i><i></i><i></i></span> ${AI.STATUS[n]||'Working'}…</span>`;}},
     onText:x=>{if(!x||x==='Thinking...')return;got=true;const st=nearBottom();bt.innerHTML=AI.md(x);bt.classList.add('ax-streaming');if(st)toBottom();}});
    bt.classList.remove('ax-streaming');
-   const text=(r.text||'').trim()||'Hmm, I couldn’t find anything for that. Try asking another way?';
+   const text=(r.text||'').trim()||'umm couldn’t find anything for that. try asking another way?';
    if(MODE==='api')await typeOut(bt,text);else bt.innerHTML=AI.md(text);
    if(MODE==='api')RAW.set(cur.id,r.raw);
    const tks=AI.cards(text).map(p=>p.tk);const bc=d.querySelector('.ax-bc');bc.insertAdjacentHTML('beforeend',cardsHtml(tks.map(k=>ALL.find(p=>p.tk===k)))+acts);wire(bc);
@@ -133,7 +133,7 @@ async function ask(t){t=t.trim();if(!t||busy)return;busy=true;grow();
   }catch(e){
    bt.classList.remove('ax-streaming');
    if(e&&e.code==='not_granted'){MODE=ASLI_API?'api':'rules';badge();}
-   rec=await ruleReply(d,t,e&&e.code==='rate_limited'?'Bit busy right now, so here’s a quick answer straight from the listings:':'Couldn’t connect properly just now, so here’s a quick answer straight from the listings:');
+   rec=await ruleReply(d,t,e&&e.code==='rate_limited'?'okayy it’s a bit busy rn, so here’s a quick one straight from the listings:':'ugh couldn’t connect properly just now, so here’s a quick one straight from the listings:');
   }
  }
  cur.h.push(rec);save(chats);if(nearBottom())toBottom();busy=false;grow();if(matchMedia('(pointer:fine)').matches)inp.focus();}

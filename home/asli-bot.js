@@ -29,31 +29,31 @@ BOT.card=p=>`<a class="bc" href="guide-place.html#${p.tk}">${G.cover(p)}<div><b>
 BOT.kpiFor=(sec,key)=>SEC[sec]?.k.find(f=>f[0]===key);
 BOT.answer=raw=>{
  const o=BOT.parse(raw),q=o.q;
- if(/^\s*(hi|hello|hey|namaste|hii+)\b/.test(q)&&q.trim().split(' ').length<3)return {t:`Namaste! I'm Asli. Ask me things like “best dentist in NIBM”, “cheap vada pav in Wanowrie” or “which pharmacy delivers fastest”.`};
+ if(/^\s*(hi|hello|hey|namaste|hii+)\b/.test(q)&&q.trim().split(' ').length<3)return {t:`Hey, namaste! I'm Asli 👋 Ask me stuff like “best dentist in NIBM”, “cheap vada pav in Wanowrie” or “which pharmacy delivers fastest”.`};
  if(/how .*(rating|rank|pick|verify|work)|what is asli|fake review|trust/.test(q))return {t:`The <b>Asli score</b> is our headline rating. It combines Google, Zomato and Swiggy ratings, weighted by how many reviews each platform has, and we show each platform's own rating next to it. We remove duplicates, copy-paste reviews and sudden bursts, and recent months count most. Businesses can't pay to rank higher. My picks use the rating, the number of reviews, the 3-month trend and each type's KPIs.`};
  // compare two places
  if(o.names.length>=2&&/compare|vs|versus|or|better/.test(q)){const [a,b]=o.names;const rows=[['Asli score',`<b>${a.r.toFixed(2)}</b>`,`<b>${b.r.toFixed(2)}</b>`],...['google','zomato','swiggy'].filter(k=>G.platforms(a).some(x=>x[0]===k)||G.platforms(b).some(x=>x[0]===k)).map(k=>{const v=p=>{const x=G.platforms(p).find(y=>y[0]===k);return x?(+x[2]).toFixed(1):'–'};return [{google:'Google',zomato:'Zomato',swiggy:'Swiggy'}[k],v(a),v(b)]}),['Reviews',a.v.toLocaleString('en-IN'),b.v.toLocaleString('en-IN')],['3-month trend',chg(a.t),chg(b.t)],['Praised for',esc(a.good),esc(b.good)],['Top complaint',esc(a.bad),esc(b.bad)]];
   if(a.sec===b.sec)SEC[a.sec].k.forEach(f=>rows.push([f[1],f[2](a.k[f[0]]),f[2](b.k[f[0]])]));
   const w=BOT.score(a)>=BOT.score(b)?a:b;
-  return {t:`Here's how they compare. On balance I'd pick <b>${esc(w.n)}</b>.`,h:`<table class="bt"><thead><tr><th></th><th>${esc(a.n)}</th><th>${esc(b.n)}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>`};}
+  return {t:`Okay, here's the side-by-side. Honestly I'd go with <b>${esc(w.n)}</b>.`,h:`<table class="bt"><thead><tr><th></th><th>${esc(a.n)}</th><th>${esc(b.n)}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>`};}
  // one place
  if(o.names.length===1&&!o.sec||o.names.length===1&&/how|good|review|about|worth|tell|rating|complain|like/.test(q)){const p=o.names[0],S=SEC[p.sec],peers=ALL.filter(x=>x.sec===p.sec&&x.a===p.a);
   const k=S.k.map(f=>`${f[1]} ${f[2](p.k[f[0]])}`).join(' · ');
   const top=G.reviews(p,'google').top[0],low=G.reviews(p,'google').low[0];
   return {t:`<b>${esc(p.n)}</b> has an <b>Asli score of ${p.r.toFixed(2)} ★</b> (${G.platText(p)}) from ${p.v.toLocaleString('en-IN')} verified reviews, #${rankIn(p,peers)} of ${peers.length} ${BOT.NOUN[p.sec][1]} in ${esc(p.a)}, ${p.t>=0?'up':'down'} ${Math.abs(p.t).toFixed(2)} in 3 months. Customers praise the ${esc(p.good.toLowerCase())}; the top complaint is ${esc(p.bad.toLowerCase())}. ${k}.<br><br>Top review: “${esc(top.text)}”<br>Lowest review: “${esc(low.text)}”`,h:BOT.card(p)};}
- if(!o.sec&&!o.cat&&!o.area&&!o.kpi&&o.sort==='score')return {t:`I can answer questions about ${ALL.length} verified places: cafés and restaurants, food stands, medical stores, grocery shops, dentists and carpenters. Try “top 5 cafés in Wanowrie”, “pain-free dentist”, “carpenter who keeps to the quote” or “compare two places by name”.`};
+ if(!o.sec&&!o.cat&&!o.area&&!o.kpi&&o.sort==='score')return {t:`I know ${ALL.length} verified places around Pune, so ask away: cafés and restaurants, food stands, medical stores, grocery shops, dentists and carpenters. Try “top 5 cafés in Wanowrie”, “pain-free dentist”, “carpenter who keeps to the quote” or “compare two places by name”.`};
  // list answer
  let L=ALL.filter(p=>(!o.sec||p.sec===o.sec)&&(!o.cat||p.c===o.cat)&&(!o.area||p.a===o.area));
- if(o.max!=null){const before=L.length;L=L.filter(p=>BOT.price(p)!=null&&BOT.price(p)<=o.max);if(!L.length&&before)return {t:`I couldn't find ${o.sec?BOT.NOUN[o.sec][1]:'places'}${o.area?' in '+esc(o.area):''} under ₹${o.max}. Try a higher budget.`};}
+ if(o.max!=null){const before=L.length;L=L.filter(p=>BOT.price(p)!=null&&BOT.price(p)<=o.max);if(!L.length&&before)return {t:`I couldn't find ${o.sec?BOT.NOUN[o.sec][1]:'places'}${o.area?' in '+esc(o.area):''} under ₹${o.max}. Maybe stretch the budget a little?`};}
  const f=o.kpi&&o.sec?BOT.kpiFor(o.sec,o.kpi):null;
  if(o.kpi&&!o.sec){const secs=Object.keys(SEC).filter(s=>BOT.kpiFor(s,o.kpi));if(secs.length===1){o.sec=secs[0];L=L.filter(p=>p.sec===o.sec);}}
  const F=f||(o.kpi&&o.sec?BOT.kpiFor(o.sec,o.kpi):null);
  const sorts={score:(a,b)=>BOT.score(b)-BOT.score(a),cheap:(a,b)=>(BOT.price(a)??1e9)-(BOT.price(b)??1e9)||b.r-a.r,rise:(a,b)=>b.t-a.t,worst:(a,b)=>a.r-b.r,pop:(a,b)=>b.v-a.v};
  if(F)L.sort((a,b)=>F[3]===0?a.k[F[0]]-b.k[F[0]]:b.k[F[0]]-a.k[F[0]]);else L.sort(sorts[o.sort]);
- const R=L.slice(0,o.n);if(!R.length)return {t:`I couldn't find a match${o.area?' in '+esc(o.area):''}. Try another area or type.`};
+ const R=L.slice(0,o.n);if(!R.length)return {t:`Hmm, nothing matching${o.area?' in '+esc(o.area):''} yet. Try another area or type? And if you know a good one, add it and earn ₹50 credit!`};
  const pl=w=>/\s/.test(w)?w:w.endsWith('y')?w.slice(0,-1)+'ies':w+'s';
  const noun=o.cat?pl(o.cat.toLowerCase()):o.sec?BOT.NOUN[o.sec][1]:'places';
  const what=F?`${noun} ranked by ${F[1].toLowerCase()}`:o.sort==='cheap'?`budget ${noun}`:o.sort==='rise'?`${noun} rising fastest`:o.sort==='worst'?`lowest-rated ${noun}`:o.sort==='pop'?`most reviewed ${noun}`:`top ${noun}`;
  const lines=R.map((p,i)=>`${i+1}. <b>${esc(p.n)}</b>, Asli score ${p.r.toFixed(1)} ★ (${G.platText(p)}), ${esc(p.a)}${F?` · ${F[1]} ${F[2](p.k[F[0]])}`:o.sort==='rise'?` · ${chg(p.t)}`:BOT.price(p)&&(o.sort==='cheap'||o.max)?` · ₹${BOT.price(p)}`:''} · ${o.sort==='worst'?'complaint: '+esc(p.bad.toLowerCase()):'praised for '+esc(p.good.toLowerCase())}`).join('<br>');
- return {t:`Here are the ${R.length} ${what}${o.area?' in '+esc(o.area):' in Pune'}${o.max?` under ₹${o.max}`:''}:<br>${lines}${o.sort==='worst'?'<br><br>These have the most complaints. Tap one to read why.':''}`,h:`<div class="bcs">${R.map(BOT.card).join('')}</div>`};
+ return {t:`Okay so, here are the ${R.length} ${what}${o.area?' in '+esc(o.area):' in Pune'}${o.max?` under ₹${o.max}`:''}:<br>${lines}${o.sort==='worst'?'<br><br>These get the most complaints. Tap one to see why.':''}`,h:`<div class="bcs">${R.map(BOT.card).join('')}</div>`};
 };

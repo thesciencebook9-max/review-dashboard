@@ -87,7 +87,7 @@
      It schools like real fish and streams toward every finger or the pointer,
      splitting between fingers on multi-touch. Drawn straight into pixels for speed. */
   function school() {
-    var W = 0, H = 0, N = 0, ACT = 0, X, Y, VX, VY, S, HX, HY, W1, GC = null, GX, GY, img = null, buf = null, IW = 0, IH = 0, scale = 1;
+    var SPR = null, W = 0, H = 0, N = 0, ACT = 0, X, Y, VX, VY, S, HX, HY, W1, GC = null, GX, GY, img = null, buf = null, IW = 0, IH = 0, scale = 1;
     var PAL = [], TAIL = [], NP = 64, slowF = 0, lastT = 0;
     (function () {
       var le = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
@@ -97,7 +97,7 @@
         TAIL.push(le ? ((110 << 24) | (b << 16) | (g << 8) | r) >>> 0 : ((r << 24) | (g << 16) | (b << 8) | 110) >>> 0);
       }
     })();
-    function target() { return W < 600 ? 34000 : W < 1000 ? 52000 : 68000; }
+    function target() { return W < 600 ? 750 : W < 1000 ? 1600 : 2700; /* fish 5x bigger, so about 1/25 as many */ }
     return {
       resize: function (w, h) {
         var oW = W, oH = H; W = w; H = h;
@@ -116,12 +116,12 @@
       },
       step: function (dt, time, ptr) {
         var now = performance.now();
-        if (lastT) { var fr = now - lastT; if (fr > 34) { if (++slowF > 45 && ACT > 8000) { ACT = Math.max(8000, (ACT * 0.8) | 0); slowF = 0; } } else slowF = 0; }
+        if (lastT) { var fr = now - lastT; if (fr > 34) { if (++slowF > 45 && ACT > 600) { ACT = Math.max(600, (ACT * 0.8) | 0); slowF = 0; } } else slowF = 0; }
         lastT = now;
         /* Fish-like schooling, done on a coarse grid so tens of thousands stay fast:
            each fish matches the heading of fish around it, drifts toward the crowd,
            keeps its distance when it gets crowded, turns gradually, and swims in bursts and glides. */
-        var C = 14, gw = Math.ceil(W / C) + 2, gh = Math.ceil(H / C) + 2, gn = gw * gh, i, j;
+        var C = 30, gw = Math.ceil(W / C) + 2, gh = Math.ceil(H / C) + 2, gn = gw * gh, i, j;
         if (!GC || GC.length !== gn) { GC = new Float32Array(gn); GX = new Float32Array(gn); GY = new Float32Array(gn); }
         GC.fill(0); GX.fill(0); GY.fill(0);
         for (i = 0; i < ACT; i++) { var c0 = (((Y[i] / C) | 0) + 1) * gw + ((X[i] / C) | 0) + 1; if (c0 >= 0 && c0 < gn) { GC[c0]++; GX[c0] += HX[i]; GY[c0] += HY[i]; } }
@@ -154,33 +154,51 @@
           turn = Math.max(-maxTurn, Math.min(maxTurn, turn * maxTurn * 1.6));
           var nhx = hx - hy * turn, nhy = hy + hx * turn, nl = Math.sqrt(nhx * nhx + nhy * nhy) || 1; hx = nhx / nl; hy = nhy / nl;
           var ph = time * (1.6 + s) + W1[i] * 3, burst = Math.sin(ph); burst = burst > 0.55 ? 1.9 : 0.85;
-          var sp = (nt ? 58 : 34) * s * burst;
+          var sp = (nt ? 95 : 55) * s * burst;
           var vx = VX[i] + (hx * sp - VX[i]) * Math.min(1, dt * 4), vy = VY[i] + (hy * sp - VY[i]) * Math.min(1, dt * 4);
-          var wig = Math.sin(time * 11 + W1[i] * 7) * 1.5 * s;
+          var wig = Math.sin(time * 11 + W1[i] * 7) * 0.8 * s;
           x += (vx - hy * wig) * dt; y += (vy + hx * wig) * dt;
           if (x > W + 4) x -= W + 8; else if (x < -4) x += W + 8;
           if (y < 1) y = 1; else if (y > H - 1) y = H - 1;
           X[i] = x; Y[i] = y; VX[i] = vx; VY[i] = vy; HX[i] = hx; HY[i] = hy;
         }
       },
-      draw: function (ctx) {
-        var cw = ctx.canvas.width, ch = ctx.canvas.height;
-        if (!img || IW !== cw || IH !== ch) { IW = cw; IH = ch; img = ctx.createImageData(cw, ch); buf = new Uint32Array(img.data.buffer); }
-        scale = cw / W; buf.fill(0);
-        var big = scale >= 1.5;
+      draw: function (ctx, w, h, time) {
+        /* each fish is a small pre-drawn sprite (pointed head, tapered body, forked tail),
+           picked by heading and tail-beat phase, so thousands stay smooth */
+        if (!SPR) SPR = makeSprites(Math.min(2, window.devicePixelRatio || 1));
+        var NA = SPR.na, NPH = SPR.nph, SZ = SPR.size;
+        ctx.globalAlpha = 0.9;
         for (var i = 0; i < ACT; i++) {
-          var px = (X[i] * scale) | 0, py = (Y[i] * scale) | 0;
-          if (px < 1 || py < 1 || px >= cw - 2 || py >= ch - 2) continue;
-          var ci = ((X[i] / W) * (NP - 1)) | 0; if (ci < 0) ci = 0; else if (ci >= NP) ci = NP - 1;
-          var c = PAL[ci], o = py * cw + px;
-          buf[o] = c; if (big) { buf[o + 1] = c; buf[o + cw] = c; buf[o + cw + 1] = c; }
-          var vx = VX[i], vy = VY[i], vl = Math.abs(vx) + Math.abs(vy) || 1, tl = big ? 4 : 2.5;
-          var qx = (px - vx / vl * tl) | 0, qy = (py - vy / vl * tl) | 0;
-          if (qx > 0 && qy > 0 && qx < cw && qy < ch) { var to = qy * cw + qx; if (!buf[to]) buf[to] = TAIL[ci]; }
+          var x = X[i], y = Y[i]; if (x < -12 || x > W + 12) continue;
+          var an = Math.atan2(VY[i], VX[i]), ai = Math.round((an / 6.2832 + 1) * NA) % NA;
+          var ph = ((Math.sin(time * 12 + W1[i] * 7) + 1) * 0.5 * (NPH - 1) + 0.5) | 0;
+          var d = SZ * S[i];
+          ctx.drawImage(SPR.cv, (ai * NPH + ph) * SPR.px, 0, SPR.px, SPR.px, x - d / 2, y - d / 2, d, d);
         }
-        ctx.putImageData(img, 0, 0);
+        ctx.globalAlpha = 1;
       }
     };
+  }
+  function makeSprites(dpr) {
+    var NA = 32, NPH = 5, SIZE = 20, PX = Math.ceil(SIZE * dpr), cv = document.createElement("canvas");
+    cv.width = PX * NA * NPH; cv.height = PX;
+    var c = cv.getContext("2d"); c.fillStyle = "#111";
+    for (var a = 0; a < NA; a++) for (var p = 0; p < NPH; p++) {
+      c.setTransform(dpr, 0, 0, dpr, (a * NPH + p) * PX + PX / 2, PX / 2);
+      c.rotate(a / NA * 6.2832);
+      var L = 15, B = L * 0.16, tb = (p / (NPH - 1) * 2 - 1) * L * 0.12;
+      c.beginPath();
+      c.moveTo(L * 0.5, 0);
+      c.quadraticCurveTo(L * 0.1, B * 1.4, -L * 0.28, tb * 0.4 + B * 0.25);
+      c.lineTo(-L * 0.5, tb + B * 1.3);
+      c.lineTo(-L * 0.36, tb * 0.4);
+      c.lineTo(-L * 0.5, tb - B * 1.3);
+      c.lineTo(-L * 0.28, tb * 0.4 - B * 0.25);
+      c.quadraticCurveTo(L * 0.1, -B * 1.4, L * 0.5, 0);
+      c.fill();
+    }
+    return { cv: cv, na: NA, nph: NPH, size: SIZE, px: PX };
   }
   function comets() {
     var W, H, pa, cs = [], baseW = 60, sc = 1, sx = -9999, sy = -9999, str = 0, TL = 14;
@@ -248,7 +266,7 @@
           p.x = cx + p.ox; p.y = cy + p.oy; p.b = bucketOf(p.t); p.a = smooth(p.t / 0.06) * smooth((1 - p.t) / 0.06);
         }
         links = []; fl = [];
-        var D2 = D * D, FD = D * 1.7;
+        var D2 = D * D, FD = D * 0.85; /* focus range halved (Oscar, 2026-12-05) */
         for (i = 0; i < nodes.length; i++) {
           var a = nodes[i];
           if (a.a < 0.1) continue;

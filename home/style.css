@@ -434,3 +434,14 @@ body.has-ask{padding-bottom:96px}
 @keyframes walpop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:none}}
 @media(max-width:760px){.earn{grid-template-columns:1fr;padding:20px}}
 @media(prefers-reduced-motion:reduce){.wal.pop{animation:none}}
+/* Insivo Labs brand: white hexagon IC mark on black, wide-spaced wordmark */
+.logo{gap:10px}
+.logo i{width:34px;height:34px;border-radius:9px;background:#0b0b0c;color:#fff}
+.icm{width:22px;height:22px;display:block}
+.lw{display:grid;line-height:1;gap:3px}
+.lw b{font-weight:600;font-size:16px;letter-spacing:.24em}
+.lw small{font-size:9px;font-weight:600;letter-spacing:.58em;color:var(--mut);padding-left:1px}
+.fbrand{display:inline-flex;align-items:center;gap:10px}
+.fbrand i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:#0b0b0c;color:#fff}
+.fbrand .icm{width:18px;height:18px}
+@media(max-width:600px){.lw b{font-size:14px;letter-spacing:.18em}.lw small{letter-spacing:.45em}}

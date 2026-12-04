@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Place profile · Market Index · ReviewIndex</title>
+<title>Place profile · Market Index · Insivo Labs</title>
 <meta name="description" content="12-month rating chart, KPIs and rank for a place in the Market Index.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="draftbar">Draft site · prices marked <span class="ph">placeholder</span> and all sample numbers are not final</div>
 <header class="bar"><div class="wrap">
-  <a class="logo" href="index.html"><i>RI</i>ReviewIndex</a>
+  <a class="logo" href="index.html" aria-label="Insivo Labs home"><i><svg class="icm" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M8 26.5 21 19v62l-13-7.5z"/><path fill="currentColor" d="M29 14.4 50 2.3l42 24.2V39H62l-12 7v8l12 7h30v12.5L50 97.7 29 85.6z"/></svg></i><span class="lw"><b>INSIVO</b><small>LABS</small></span></a>
   <nav class="nav" aria-label="Main"><a href="index.html">Home</a><details class="dd"><summary class="on">Our products</summary><div class="ddm"><a href="automation.html"><b>Data & AI Automation</b><span>Pipelines, dashboards and AI workflows</span></a><a href="analytics.html"><b>Review Analytics</b><span>Weekly ratings, themes and fix plan</span></a><a href="market-index.html" aria-current="page"><b>Market Index</b><span>Free: 6 business types ranked</span></a><a href="reports.html"><b>Business Reports</b><span>Custom answers to your questions</span></a><a href="find.html"><b>Asli</b><span>For everyone: find places and read reviews</span></a></div></details><a href="index.html#contact">Contact</a><a class="btn sm" href="analytics.html#plans">Free month</a></nav>
 </div></header>
 
@@ -52,7 +52,7 @@
 <script src="market-data.js"></script><script src="market-lib.js"></script>
 </main>
 <footer><div class="wrap">
-  <span>© 2026 ReviewIndex · Pune</span>
+  <span class="fbrand"><i><svg class="icm" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M8 26.5 21 19v62l-13-7.5z"/><path fill="currentColor" d="M29 14.4 50 2.3l42 24.2V39H62l-12 7v8l12 7h30v12.5L50 97.7 29 85.6z"/></svg></i><span><b>Insivo Labs</b> · Research • AI • Solutions · Pune · © 2026</span></span>
   <span><b>Our products:</b> <a href="automation.html">Data &amp; AI</a> · <a href="analytics.html">Review Analytics</a> · <a href="market-index.html">Market Index</a> · <a href="reports.html">Business Reports</a> · <a href="find.html">Asli</a></span>
 </div></footer>
 <script>
@@ -65,9 +65,9 @@ document.addEventListener('click',e=>{document.querySelectorAll('.dd[open]').for
 let P=null,N=12;
 function render(){
  const tk=decodeURIComponent(location.hash.slice(1));P=ALL.find(p=>p.tk===tk);
- $('miss').hidden=!!P;$('pg').hidden=!P;if(!P){document.title='Place not found · ReviewIndex';return;}
+ $('miss').hidden=!!P;$('pg').hidden=!P;if(!P){document.title='Place not found · Insivo Labs';return;}
  const S=SEC[P.sec],D=ALL.filter(p=>p.sec===P.sec),AL=D.filter(p=>p.a===P.a),B=band(P.v),BL=AL.filter(p=>band(p.v)[0]===B[0]);
- document.title=`${P.n} · Market Index · ReviewIndex`;
+ document.title=`${P.n} · Market Index · Insivo Labs`;
  $('back').href='market-index.html#'+S.hash;$('back').textContent='← '+S.l+' index';
  $('pTk').textContent=P.tk;$('pMeta').textContent=`${S.l} · ${P.c} · ${P.a}`;$('pName').textContent=P.n;
  $('pR').textContent=P.r.toFixed(2);$('pC3').innerHTML=chg(P.t)+' <span class="mut">3M</span>';$('pC12').innerHTML=chg(P.r-P.h[0])+' <span class="mut">1Y</span>';

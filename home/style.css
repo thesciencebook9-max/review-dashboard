@@ -454,7 +454,7 @@ body.has-ask{padding-bottom:96px}
 .herobg .hero{min-height:min(88vh,780px)}
 .herobg .hero>div:first-child{position:relative}
 .herobg .hero>div:first-child::before{content:"";position:absolute;inset:-40px -60px;z-index:-1;background:radial-gradient(closest-side,#ffffffee 55%,#ffffff00);pointer-events:none}
-.netband{position:relative;height:clamp(480px,56vw,680px);overflow:hidden;border-block:1px solid var(--line);background:#fff}
+.netband{position:relative;height:clamp(640px,74vw,920px);overflow:hidden;border-block:1px solid var(--line);background:#fff}
 .netband>.axstage{position:absolute;inset:0}
 .netcap{position:relative;z-index:1;padding-top:40px;pointer-events:none}
 .netcap .sub{max-width:30em}
@@ -463,7 +463,7 @@ body.has-ask{padding-bottom:96px}
  .herobg .hero{min-height:0}
  .herobg .hero>div:first-child::before{inset:-20px -24px;background:radial-gradient(closest-side,#ffffff99 55%,#ffffff00)}
  .netband{height:auto;display:flex;flex-direction:column}
- .netband>.axstage{position:relative;height:clamp(380px,100vw,480px);order:2}
+ .netband>.axstage{position:relative;height:clamp(540px,140vw,660px);order:2}
  .netcap{padding-top:28px}
 }
 .herobg .hero{align-items:start;padding-top:44px}

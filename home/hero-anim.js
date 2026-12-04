@@ -3,7 +3,7 @@
 (function () {
   var TOUCH = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
   var reduce = false; /* always animate, as in the gallery Oscar picked from */
-  var SIZE = 1.45; /* bigger than the gallery version */
+  var SIZE = 1.45, NSIZE = 2.1; /* NSIZE: the lower constellation, made bigger again */ /* bigger than the gallery version */
   var STOPS = [[0, 214, 69, 122], [0.4, 234, 98, 80], [0.72, 242, 150, 58], [1, 246, 207, 63]];
   function rgbAt(t) {
     t = Math.max(0, Math.min(1, t));
@@ -128,10 +128,10 @@
     var W, H, pa, nodes = [], links = [], sc = 1, baseW = 60, D = 70, fl = [];
     return {
       resize: function (w, h) {
-        W = w; H = h; pa = makePath(W); sc = Math.max(0.8, Math.min(1.2, W / 900)); baseW = Math.max(48, Math.min(120, W * 0.11)) * SIZE;
-        D = (W < 600 ? 58 : 78) * 1.2; nodes = [];
-        var n = W < 600 ? 80 : 170;
-        for (var i = 0; i < n; i++) { var r = Math.random; nodes.push({ t: r(), o: gauss3(), speed: 0.012 + 0.025 * r(), phase: r() * 6.283, r: (1.8 + 1.8 * r()) * sc * SIZE, ox: 0, oy: 0, vx: 0, vy: 0, x: 0, y: 0, b: 0, a: 1 }); }
+        W = w; H = h; pa = makePath(W); sc = Math.max(0.8, Math.min(1.2, W / 900)); baseW = Math.max(48, Math.min(150, W * 0.13)) * NSIZE;
+        D = (W < 600 ? 58 : 78) * 1.55; nodes = [];
+        var n = W < 600 ? 110 : 230;
+        for (var i = 0; i < n; i++) { var r = Math.random; nodes.push({ t: r(), o: gauss3(), speed: 0.012 + 0.025 * r(), phase: r() * 6.283, r: (1.8 + 1.8 * r()) * sc * NSIZE, ox: 0, oy: 0, vx: 0, vy: 0, x: 0, y: 0, b: 0, a: 1 }); }
       },
       step: function (dt, time, ptr) {
         var on = hasPtr(ptr), R = TOUCH ? 150 : 120, i, j;

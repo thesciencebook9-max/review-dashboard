@@ -92,7 +92,7 @@
     (function () {
       var le = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
       for (var i = 0; i < NP; i++) {
-        var c = rgbAt(i / (NP - 1)), r = c[0] | 0, g = c[1] | 0, b = c[2] | 0;
+        var r = 17, g = 17, b = 17; /* all fish black (Oscar, 2026-12-04) */
         PAL.push(le ? ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0 : ((r << 24) | (g << 16) | (b << 8) | 255) >>> 0);
         TAIL.push(le ? ((110 << 24) | (b << 16) | (g << 8) | r) >>> 0 : ((r << 24) | (g << 16) | (b << 8) | 110) >>> 0);
       }

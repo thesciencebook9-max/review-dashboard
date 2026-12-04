@@ -286,8 +286,14 @@
           for (i = 0; i < links.length; i++) { l = links[i]; if (l.k !== k) continue; ctx.moveTo(l.a.x, l.a.y); ctx.lineTo(l.c.x, l.c.y); any = true; }
           if (any) ctx.stroke();
         }
+        ctx.globalAlpha = 0.95;
+        for (var b = 0; b < NB; b++) {
+          ctx.fillStyle = bcol[b]; ctx.beginPath();
+          for (i = 0; i < nodes.length; i++) { var p = nodes[i]; if (p.b !== b || p.a < 0.1) continue; var r = p.r * p.a; ctx.moveTo(p.x + r, p.y); ctx.arc(p.x, p.y, r, 0, 6.283); }
+          ctx.fill();
+        }
         /* focus lines, point and linked dots in black, with random white glitch flickers
-           lasting one frame (the shortest a screen can show, about 10 to 16 ms) */
+           that hold for 0.5 s */
         var NOW = performance.now(), gR = Math.random();
         if (fl.length && gR < 0.004) gUntil = NOW + 500;            /* whole cluster turns white for 0.5 s */
         var gAll = NOW < gUntil, gShift = !gAll && gR > 0.97 ? (Math.random() - 0.5) * 14 : 0, gSlice = gR > 0.993;

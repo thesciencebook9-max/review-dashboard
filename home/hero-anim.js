@@ -267,17 +267,30 @@
           for (i = 0; i < links.length; i++) { l = links[i]; if (l.k !== k) continue; ctx.moveTo(l.a.x, l.a.y); ctx.lineTo(l.c.x, l.c.y); any = true; }
           if (any) ctx.stroke();
         }
-        ctx.strokeStyle = "#111"; ctx.lineWidth = 1.4; /* focus lines, point and linked dots in black (Oscar, 2026-12-04) */
-        for (i = 0; i < fl.length; i++) { ctx.globalAlpha = 0.35 + 0.55 * fl[i].f; ctx.beginPath(); ctx.moveTo(ptr.x, ptr.y); ctx.lineTo(fl[i].a.x, fl[i].a.y); ctx.stroke(); }
+        /* focus lines, point and linked dots in black, with random white glitch flickers
+           lasting one frame (the shortest a screen can show, about 10 to 16 ms) */
+        var gR = Math.random(), gAll = fl.length && gR < 0.03, gShift = !gAll && gR < 0.07 ? (Math.random() - 0.5) * 14 : 0, gSlice = gR > 0.95;
+        var GX = ptr.x + gShift;
+        ctx.lineWidth = 1.4;
+        for (i = 0; i < fl.length; i++) {
+          var wl = gAll || Math.random() < 0.03; fl[i].w = gAll || Math.random() < 0.05;
+          ctx.strokeStyle = wl ? "#fff" : "#111"; ctx.globalAlpha = wl ? 1 : 0.35 + 0.55 * fl[i].f;
+          ctx.beginPath(); ctx.moveTo(GX, ptr.y); ctx.lineTo(fl[i].a.x + gShift, fl[i].a.y); ctx.stroke();
+        }
         ctx.globalAlpha = 0.95;
         for (var b = 0; b < NB; b++) {
           ctx.fillStyle = bcol[b]; ctx.beginPath();
           for (i = 0; i < nodes.length; i++) { var p = nodes[i]; if (p.b !== b || p.a < 0.1) continue; var r = p.r * p.a; ctx.moveTo(p.x + r, p.y); ctx.arc(p.x, p.y, r, 0, 6.283); }
           ctx.fill();
         }
-        ctx.fillStyle = "#111";
-        for (i = 0; i < fl.length; i++) { var fa = fl[i].a, fr2 = fa.r * fa.a; if (fa.a < 0.1) continue; ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(fa.x, fa.y, fr2, 0, 6.283); ctx.fill(); }
-        if (ptr.x > -1000) { ctx.globalAlpha = 0.9; ctx.fillStyle = "#111"; ctx.beginPath(); ctx.arc(ptr.x, ptr.y, 4, 0, 6.283); ctx.fill(); ctx.globalAlpha = 0.25; ctx.beginPath(); ctx.arc(ptr.x, ptr.y, 12, 0, 6.283); ctx.fill(); }
+        for (i = 0; i < fl.length; i++) {
+          var fa = fl[i].a, fr2 = fa.r * fa.a; if (fa.a < 0.1) continue;
+          var ox = gShift + (gSlice && (fa.y | 0) % 3 === 0 ? (Math.random() - 0.5) * 18 : 0);
+          ctx.globalAlpha = 1; ctx.fillStyle = fl[i].w ? "#fff" : "#111";
+          if (fl[i].w && Math.random() < 0.5) { ctx.fillRect(fa.x + ox - fr2 * 1.6, fa.y - fr2 * 0.5, fr2 * 3.2, fr2); }
+          else { ctx.beginPath(); ctx.arc(fa.x + ox, fa.y, fr2, 0, 6.283); ctx.fill(); }
+        }
+        if (ptr.x > -1000) { ctx.globalAlpha = 0.9; ctx.fillStyle = gAll ? "#fff" : "#111"; ctx.beginPath(); ctx.arc(GX, ptr.y, 4, 0, 6.283); ctx.fill(); ctx.globalAlpha = 0.25; ctx.beginPath(); ctx.arc(GX, ptr.y, 12, 0, 6.283); ctx.fill(); }
         ctx.globalAlpha = 1;
       }
     };

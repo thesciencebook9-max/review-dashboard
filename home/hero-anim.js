@@ -87,7 +87,7 @@
      Drifting whirlpools stir the swarm; it streams toward every finger or the pointer,
      splitting between fingers on multi-touch and circling each one. Drawn straight into pixels for speed. */
   function school() {
-    var W = 0, H = 0, N = 0, ACT = 0, X, Y, VX, VY, S, img = null, buf = null, IW = 0, IH = 0, scale = 1;
+    var W = 0, H = 0, N = 0, ACT = 0, X, Y, VX, VY, S, HX, HY, W1, GC = null, GX, GY, img = null, buf = null, IW = 0, IH = 0, scale = 1;
     var PAL = [], TAIL = [], NP = 64, vort = [], slowF = 0, lastT = 0;
     (function () {
       var le = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
@@ -109,6 +109,8 @@
             else { nX[i] = Math.random() * W; nY[i] = Math.random() * H; nVX[i] = 20; nVY[i] = 0; nS[i] = 0.7 + Math.random() * 0.6; }
           }
           X = nX; Y = nY; VX = nVX; VY = nVY; S = nS; N = n; ACT = n;
+          HX = new Float32Array(n); HY = new Float32Array(n); W1 = new Float32Array(n);
+          for (var hq = 0; hq < n; hq++) { var an = (Math.random() - 0.5) * 1.2; HX[hq] = Math.cos(an); HY[hq] = Math.sin(an); W1[hq] = Math.random() * 6.283; }
         } else if (oW) { for (var k = 0; k < N; k++) { X[k] *= W / oW; Y[k] *= H / oH; } }
         var nv = W < 600 ? 3 : 4; vort = [];
         for (var v = 0; v < nv; v++) vort.push({ ph: v * 1.7 + Math.random(), sp: 0.07 + 0.05 * Math.random(), dir: v % 2 ? -1 : 1, x: 0, y: 0 });
@@ -118,31 +120,55 @@
         var now = performance.now();
         if (lastT) { var fr = now - lastT; if (fr > 34) { if (++slowF > 45 && ACT > 8000) { ACT = Math.max(8000, (ACT * 0.8) | 0); slowF = 0; } } else slowF = 0; }
         lastT = now;
-        var nv = vort.length, v, i, j;
-        for (v = 0; v < nv; v++) { var o = vort[v], t = time * o.sp + o.ph; o.x = W * (0.5 + 0.44 * Math.sin(t * 1.3) * Math.cos(t * 0.41)); o.y = H * (0.5 + 0.36 * Math.sin(t * 1.9 + 0.7)); }
-        var T = ptr.list || [], nt = T.length, VR2 = Math.pow(Math.min(W, H) * 0.32, 2), drift = 26 + 10 * Math.sin(time * 0.3);
-        var k = Math.min(1, dt * 2.4), kt = Math.min(1, dt * 3.5);
+        /* Fish-like schooling, done on a coarse grid so tens of thousands stay fast:
+           each fish matches the heading of fish around it, drifts toward the crowd,
+           keeps its distance when it gets crowded, turns gradually, and swims in bursts and glides. */
+        var C = 14, gw = Math.ceil(W / C) + 2, gh = Math.ceil(H / C) + 2, gn = gw * gh, i, j;
+        if (!GC || GC.length !== gn) { GC = new Float32Array(gn); GX = new Float32Array(gn); GY = new Float32Array(gn); }
+        GC.fill(0); GX.fill(0); GY.fill(0);
+        for (i = 0; i < ACT; i++) { var c0 = (((Y[i] / C) | 0) + 1) * gw + ((X[i] / C) | 0) + 1; if (c0 >= 0 && c0 < gn) { GC[c0]++; GX[c0] += HX[i]; GY[c0] += HY[i]; } }
+        var cap = ACT / (gw * gh) * 2.2 + 2;
+        var T = ptr.list || [], nt = T.length, nv = vort.length, v;
+        for (v = 0; v < nv; v++) { var o = vort[v], tq = time * o.sp + o.ph; o.x = W * (0.5 + 0.44 * Math.sin(tq * 1.3) * Math.cos(tq * 0.41)); o.y = H * (0.5 + 0.36 * Math.sin(tq * 1.9 + 0.7)); }
+        var VR2 = Math.pow(Math.min(W, H) * 0.35, 2), maxTurn = 3.2 * dt;
         for (i = 0; i < ACT; i++) {
-          var x = X[i], y = Y[i], s = S[i], dx2 = drift, dy2 = Math.sin(x * 0.012 + time * 0.8) * 14 * s;
+          var x = X[i], y = Y[i], hx = HX[i], hy = HY[i], s = S[i];
+          var gx = ((x / C) | 0) + 1, gy = ((y / C) | 0) + 1, ci = gy * gw + gx;
+          var ax = 0, ay = 0, cl = 0, cr = 0, cu = 0, cd = 0;
+          if (gx > 1 && gx < gw - 2 && gy > 1 && gy < gh - 2) {
+            for (var oy = -1; oy <= 1; oy++) for (var ox = -1; ox <= 1; ox++) { var cc = ci + oy * gw + ox; ax += GX[cc]; ay += GY[cc]; }
+            cl = GC[ci - 2] + GC[ci - 2 - gw] + GC[ci - 2 + gw]; cr = GC[ci + 2] + GC[ci + 2 - gw] + GC[ci + 2 + gw];
+            cu = GC[ci - 2 * gw] + GC[ci - 2 * gw - 1] + GC[ci - 2 * gw + 1]; cd = GC[ci + 2 * gw] + GC[ci + 2 * gw - 1] + GC[ci + 2 * gw + 1];
+          }
+          var al = Math.sqrt(ax * ax + ay * ay) || 1, dx = ax / al * 1.0, dy = ay / al * 1.0;
+          var crowd = GC[ci] || 0, coh = crowd > cap ? -0.9 : 0.5, tot = cl + cr + cu + cd + 1;
+          dx += (cr - cl) / tot * coh * 2; dy += (cd - cu) / tot * coh * 2;
+          var wa = W1[i] + time * 0.6; dx += Math.sin(wa) * 0.35; dy += Math.cos(wa * 1.3) * 0.35;
           if (nt) {
             var bi = 0, bd = 1e12;
             for (j = 0; j < nt; j++) { var ex = T[j].x - x, ey = T[j].y - y, ed = ex * ex + ey * ey; if (ed < bd) { bd = ed; bi = j; } }
-            var tx = T[bi].x - x, ty = T[bi].y - y, td = Math.sqrt(bd) || 1, sw = 70 + 900 / (td + 12);
-            var pull = Math.min(200, td * 1.6) * s;
-            dx2 = tx / td * pull - ty / td * sw * (i & 1 ? 1 : 0.8);
-            dy2 = ty / td * pull + tx / td * sw * (i & 1 ? 1 : 0.8);
-            VX[i] += (dx2 - VX[i]) * kt; VY[i] += (dy2 - VY[i]) * kt;
+            var tx = T[bi].x - x, ty = T[bi].y - y, td = Math.sqrt(bd) || 1, w = td > 60 ? 2.2 : 0.6, m = td < 90 ? 1.6 : 0.4;
+            dx += tx / td * w - ty / td * m; dy += ty / td * w + tx / td * m;
           } else {
             for (v = 0; v < nv; v++) {
               var q = vort[v], qx = x - q.x, qy = y - q.y, d2 = qx * qx + qy * qy;
-              if (d2 < VR2) { var f = (1 - d2 / VR2) * 140 * q.dir * s, inv = 1 / (Math.sqrt(d2) + 8); dx2 += -qy * inv * f - qx * inv * 18; dy2 += qx * inv * f - qy * inv * 18; }
+              if (d2 < VR2) { var f = (1 - d2 / VR2) * 0.9 * q.dir, inv = 1 / (Math.sqrt(d2) + 8); dx += -qy * inv * f - qx * inv * 0.12; dy += qx * inv * f - qy * inv * 0.12; }
             }
-            VX[i] += (dx2 - VX[i]) * k; VY[i] += (dy2 - VY[i]) * k;
           }
-          x += VX[i] * dt; y += VY[i] * dt;
+          if (y < 14) dy += (14 - y) * 0.12; else if (y > H - 14) dy -= (y - H + 14) * 0.12;
+          var dl = Math.sqrt(dx * dx + dy * dy) || 1; dx /= dl; dy /= dl;
+          var cross = hx * dy - hy * dx, dot = hx * dx + hy * dy, turn = cross;
+          if (dot < 0) turn = cross < 0 ? -1 : 1;
+          turn = Math.max(-maxTurn, Math.min(maxTurn, turn * maxTurn * 1.6));
+          var nhx = hx - hy * turn, nhy = hy + hx * turn, nl = Math.sqrt(nhx * nhx + nhy * nhy) || 1; hx = nhx / nl; hy = nhy / nl;
+          var ph = time * (1.6 + s) + W1[i] * 3, burst = Math.sin(ph); burst = burst > 0.55 ? 1.9 : 0.85;
+          var sp = (nt ? 58 : 34) * s * burst;
+          var vx = VX[i] + (hx * sp - VX[i]) * Math.min(1, dt * 4), vy = VY[i] + (hy * sp - VY[i]) * Math.min(1, dt * 4);
+          var wig = Math.sin(time * 11 + W1[i] * 7) * 6 * s;
+          x += (vx - hy * wig) * dt; y += (vy + hx * wig) * dt;
           if (x > W + 4) x -= W + 8; else if (x < -4) x += W + 8;
-          if (y < 2) { y = 2; VY[i] = Math.abs(VY[i]); } else if (y > H - 2) { y = H - 2; VY[i] = -Math.abs(VY[i]); }
-          X[i] = x; Y[i] = y;
+          if (y < 1) y = 1; else if (y > H - 1) y = H - 1;
+          X[i] = x; Y[i] = y; VX[i] = vx; VY[i] = vy; HX[i] = hx; HY[i] = hy;
         }
       },
       draw: function (ctx) {

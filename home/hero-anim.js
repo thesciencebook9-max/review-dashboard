@@ -128,7 +128,7 @@
         var cap = ACT / (gw * gh) * 2.2 + 2;
         var T = ptr.list || [], nt = T.length;
         holeAge = nt ? holeAge + dt : 0;
-        var grow = Math.min(1, holeAge / 0.4), RH = 230 * grow, RH2 = RH * RH;
+        var grow = Math.min(1, holeAge / 0.4), RH = 153 * grow, RH2 = RH * RH;
         var maxTurn = 2.0 * dt;
         for (i = 0; i < ACT; i++) {
           var x = X[i], y = Y[i], hx = HX[i], hy = HY[i], s = S[i];
@@ -139,7 +139,7 @@
             for (j = 0; j < nt; j++) { var ex = T[j].x - x, ey = T[j].y - y, ed = ex * ex + ey * ey; if (ed < bd) { bd = ed; bi = j; } }
             if (bd < RH2) {
               var dd = Math.sqrt(bd) || 1, ux = (T[bi].x - x) / dd, uy = (T[bi].y - y) / dd, g = 26000 * grow / (dd + 25), sw = 0; /* no orbiting: straight in */
-              if (dd < 90) { var kin = 1 - dd / 90; g += 260000 * grow * kin * kin / (dd + 25); } /* much stronger pull close in */
+              if (dd < 60) { var kin = 1 - dd / 60; g += 260000 * grow * kin * kin / (dd + 25); } /* much stronger pull close in */
               /* sucked in: the pull keeps the swirl, and any speed carrying a fish back
                  out is cancelled, so nothing slingshots past the hole */
               var vx2 = VX[i] + (ux * g - uy * g * sw) * dt, vy2 = VY[i] + (uy * g + ux * g * sw) * dt;
@@ -187,7 +187,7 @@
         var T = (ptr && ptr.list) || [], grow = Math.min(1, holeAge / 0.4), hj;
         /* glow of the black hole's swirling disc, under the fish */
         if (T.length && grow > 0.05) for (hj = 0; hj < T.length; hj++) {
-          var hr = 70 * grow, gg = ctx.createRadialGradient(T[hj].x, T[hj].y, 8, T[hj].x, T[hj].y, hr);
+          var hr = 47 * grow, gg = ctx.createRadialGradient(T[hj].x, T[hj].y, 8, T[hj].x, T[hj].y, hr);
           gg.addColorStop(0, rgba(0.15, 0.55)); gg.addColorStop(0.35, rgba(0.6, 0.35)); gg.addColorStop(1, rgba(0.9, 0));
           ctx.globalAlpha = 1; ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(T[hj].x, T[hj].y, hr, 0, 6.283); ctx.fill();
         }

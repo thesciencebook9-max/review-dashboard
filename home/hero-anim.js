@@ -222,6 +222,14 @@
     size(); start();
   }
   var a = document.getElementById("cometStage"), b = document.getElementById("netStage");
+  /* the comets begin below the hero text, not behind it */
+  function placeComets() {
+    var bg = a.parentElement, tx = bg.querySelector(".hero > div:first-child");
+    if (!tx) return;
+    var top = Math.round(tx.getBoundingClientRect().bottom - bg.getBoundingClientRect().top + 12);
+    a.style.top = top + "px";
+  }
+  if (a) { placeComets(); window.addEventListener("resize", placeComets); if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeComets); }
   if (a) mount(a, comets);
   if (b) mount(b, constellation);
 })();

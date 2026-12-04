@@ -83,69 +83,64 @@
     ctx.closePath();
   }
   /* ---------- 6. Comets ---------- */
-  /* Upper animation: a school of tiny fish. Boids (stay apart, swim together,
-     move as one) chasing a slow wandering point; they scatter from a finger or pointer. */
+  /* Upper animation: a school of tiny fish that swims along the comets' ribbon path.
+     Fish travel in small shoals; each one wobbles and scatters from a finger or pointer, then rejoins. */
   function school() {
-    var W, H, f = [], CELL = 28, grid = {}, MAXV = 70, R = TOUCH ? 90 : 75;
-    function tgt(time) {
-      return [W * (0.5 + 0.46 * Math.sin(time * 0.11) * Math.cos(time * 0.037)),
-              H * (0.5 + 0.34 * Math.sin(time * 0.23 + 1.3))];
-    }
+    var W, H, pa, baseW = 60, f = [], cl = [], R = TOUCH ? 90 : 75;
+    function freshCl(c, first) { c.t = first ? Math.random() * 1.3 - 0.15 : -0.15 - Math.random() * 0.2; c.speed = 0.05 + 0.035 * Math.random(); c.o = Math.random() * 1.5 - 0.75; c.ph = Math.random() * 6.283; }
     return {
       resize: function (w, h) {
-        var oldW = W, oldH = H; W = w; H = h;
-        var n = W < 600 ? 170 : W < 1000 ? 260 : 340;
-        if (f.length && oldW) { for (var k = 0; k < f.length; k++) { f[k].x *= W / oldW; f[k].y *= H / oldH; } }
-        while (f.length < n) {
-          var a = Math.random() * 6.283, r = Math.random() * 60;
-          f.push({ x: W * 0.3 + Math.cos(a) * r, y: H * 0.5 + Math.sin(a) * r, vx: 40 + Math.random() * 10, vy: (Math.random() - 0.5) * 10,
-                   l: 3 + Math.random() * 2.2, ph: Math.random() * 6.283 });
+        W = w; H = h; pa = makePath(W, true);
+        baseW = Math.max(46, Math.min(120, W * 0.1)) * SIZE * (W < 760 ? 1.35 : 1);
+        var nc = W < 600 ? 10 : 16, n = W < 600 ? 680 : W < 1000 ? 1040 : 1360, i;
+        cl = []; for (i = 0; i < nc; i++) { var c = {}; freshCl(c, true); cl.push(c); }
+        f = [];
+        for (i = 0; i < n; i++) {
+          var g = (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+          f.push({ c: i % nc, dt: g * 0.07, d: (Math.random() + Math.random() - 1) * 0.45, ph: Math.random() * 6.283,
+                   l: 2.4 + 1.6 * Math.random(), ox: 0, oy: 0, vx: 0, vy: 0, x: -99, y: -99, ux: 1, uy: 0, tt: -1 });
         }
-        f.length = n;
       },
       step: function (dt, time, ptr) {
-        var on = hasPtr(ptr), T = tgt(time), i, j, b, key;
-        grid = {};
-        for (i = 0; i < f.length; i++) { b = f[i]; key = ((b.x / CELL) | 0) + "," + ((b.y / CELL) | 0); (grid[key] || (grid[key] = [])).push(b); }
+        var on = hasPtr(ptr), i;
+        for (i = 0; i < cl.length; i++) { var c = cl[i]; c.t += c.speed * dt; if (c.t > 1.2) freshCl(c, false); }
         for (i = 0; i < f.length; i++) {
-          b = f[i];
-          var cx = (b.x / CELL) | 0, cy = (b.y / CELL) | 0, n = 0, ax = 0, ay = 0, mx = 0, my = 0, sx = 0, sy = 0;
-          for (var gx = cx - 1; gx <= cx + 1; gx++) for (var gy = cy - 1; gy <= cy + 1; gy++) {
-            var cellA = grid[gx + "," + gy]; if (!cellA) continue;
-            for (j = 0; j < cellA.length; j++) {
-              var o = cellA[j]; if (o === b) continue;
-              var dx = o.x - b.x, dy = o.y - b.y, d2 = dx * dx + dy * dy;
-              if (d2 > CELL * CELL) continue;
-              n++; ax += o.vx; ay += o.vy; mx += o.x; my += o.y;
-              if (d2 < 196) { var inv = 1 / (d2 + 1); sx -= dx * inv; sy -= dy * inv; }
-            }
+          var b = f[i], C = cl[b.c];
+          var tt = C.t + b.dt + 0.012 * Math.sin(time * 0.8 + b.ph);
+          b.tt = tt; if (tt < 0 || tt > 1) continue;
+          var fr = rib(pa, W, H, tt), hw = baseW * (0.95 - 0.5 * smooth(tt));
+          var off = (C.o + b.d + 0.09 * Math.sin(time * 0.9 + C.ph + b.ph * 0.3)) * hw;
+          var wig = Math.sin(time * 2.2 + b.ph) * 3;
+          if (on) {
+            var px = b.x - ptr.x, py = b.y - ptr.y, pd = Math.sqrt(px * px + py * py);
+            if (pd < R && pd > 0.5) { var push = (1 - pd / R) * 2400 * dt; b.vx += px / pd * push; b.vy += py / pd * push; }
           }
-          var fx = 0, fy = 0;
-          if (n) { fx += (ax / n - b.vx) * 1.6 + (mx / n - b.x) * 0.35; fy += (ay / n - b.vy) * 1.6 + (my / n - b.y) * 0.35; }
-          fx += sx * 1400; fy += sy * 1400;
-          var tx = T[0] - b.x, ty = T[1] - b.y, td = Math.sqrt(tx * tx + ty * ty) || 1;
-          fx += tx / td * 38; fy += ty / td * 38;
-          fx += Math.sin(time * 1.7 + b.ph) * 14; fy += Math.cos(time * 1.3 + b.ph) * 14;
-          if (on) { var px = b.x - ptr.x, py = b.y - ptr.y, pd = Math.sqrt(px * px + py * py); if (pd < R && pd > 0.5) { var push = (1 - pd / R) * 2600; fx += px / pd * push; fy += py / pd * push; } }
-          if (b.y < 8) fy += 300; if (b.y > H - 8) fy -= 300; if (b.x < -20) fx += 300; if (b.x > W + 20) fx -= 300;
-          b.vx += fx * dt; b.vy += fy * dt;
-          var sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy), mxv = on ? MAXV * 2.2 : MAXV;
-          if (sp > mxv) { b.vx *= mxv / sp; b.vy *= mxv / sp; } else if (sp < 22) { b.vx *= 22 / (sp || 1); b.vy *= 22 / (sp || 1); }
-          b.x += b.vx * dt; b.y += b.vy * dt;
+          b.vx += (-b.ox * 6 - b.vx * 3.2) * dt; b.vy += (-b.oy * 6 - b.vy * 3.2) * dt;
+          b.ox += b.vx * dt; b.oy += b.vy * dt;
+          b.x = fr[0] + fr[2] * (off + wig) + b.ox; b.y = fr[1] + fr[3] * (off + wig) + b.oy;
+          var hx = Math.cos(fr[4]) + b.vx * 0.01, hy = Math.sin(fr[4]) + b.vy * 0.01, hl = Math.sqrt(hx * hx + hy * hy) || 1;
+          b.ux = hx / hl; b.uy = hy / hl;
         }
       },
       draw: function (ctx, w, h, time) {
+        /* each fish is a tiny comet: a bright head and a short fading tail */
         ctx.lineCap = "round";
         for (var q = 0; q < NB; q++) {
-          ctx.strokeStyle = bcol[q]; ctx.globalAlpha = 0.85; ctx.lineWidth = 1.5; ctx.beginPath();
-          for (var i = 0; i < f.length; i++) {
-            var b = f[i], bk = Math.min(NB - 1, Math.max(0, (b.x / W * NB) | 0));
-            if (bk !== q) continue;
-            var sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy) || 1, ux = b.vx / sp, uy = b.vy / sp, wig = Math.sin(time * 14 + b.ph) * 0.6;
-            ctx.moveTo(b.x + ux * b.l * 0.5, b.y + uy * b.l * 0.5);
-            ctx.lineTo(b.x - ux * b.l * 0.5 - uy * wig, b.y - uy * b.l * 0.5 + ux * wig);
+          ctx.strokeStyle = bcol[q]; ctx.fillStyle = bcol[q];
+          ctx.globalAlpha = 0.35; ctx.lineWidth = 1; ctx.beginPath();
+          var i, b;
+          for (i = 0; i < f.length; i++) {
+            b = f[i]; if (b.tt < 0 || b.tt > 1 || Math.min(NB - 1, (b.tt * NB) | 0) !== q) continue;
+            var sw = Math.sin(time * 14 + b.ph) * 0.6, L = b.l * 2.2;
+            ctx.moveTo(b.x, b.y); ctx.lineTo(b.x - b.ux * L - b.uy * sw, b.y - b.uy * L + b.ux * sw);
           }
           ctx.stroke();
+          ctx.globalAlpha = 0.95; ctx.beginPath();
+          for (i = 0; i < f.length; i++) {
+            b = f[i]; if (b.tt < 0 || b.tt > 1 || Math.min(NB - 1, (b.tt * NB) | 0) !== q) continue;
+            var r = b.l * 0.36; ctx.moveTo(b.x + r, b.y); ctx.arc(b.x, b.y, r, 0, 6.283);
+          }
+          ctx.fill();
         }
         ctx.globalAlpha = 1;
       }

@@ -85,9 +85,9 @@
     function fresh(c) { c.speed = 0.09 + 0.09 * Math.random(); c.len = 0.16 + 0.1 * Math.random(); }
     return {
       resize: function (w, h) {
-        W = w; H = h; pa = makePath(W, true); sc = Math.max(0.8, Math.min(1.2, W / 900)); baseW = Math.max(46, Math.min(120, W * 0.1)) * SIZE; cs = [];
+        W = w; H = h; pa = makePath(W, true); sc = Math.max(0.8, Math.min(1.2, W / 900)); baseW = Math.max(46, Math.min(120, W * 0.1)) * SIZE * (W < 760 ? 1.35 : 1); cs = [];
         var n = W < 600 ? 16 : 26;
-        for (var i = 0; i < n; i++) { var c = { t: Math.random() * 1.1 - 0.1, o: (i / (n - 1)) * 2 - 1 + (Math.random() - 0.5) * 0.15, ph: Math.random() * 6.283, w: (2.8 + 2 * Math.random()) * sc * SIZE }; fresh(c); cs.push(c); }
+        for (var i = 0; i < n; i++) { var c = { t: Math.random() * 1.1 - 0.1, o: (i / (n - 1)) * 2 - 1 + (Math.random() - 0.5) * 0.15, ph: Math.random() * 6.283, w: (2.8 + 2 * Math.random()) * sc * SIZE * (W < 760 ? 1.35 : 1) }; fresh(c); cs.push(c); }
       },
       step: function (dt, time, ptr) {
         var on = hasPtr(ptr);
@@ -128,10 +128,10 @@
     var W, H, pa, nodes = [], links = [], sc = 1, baseW = 60, D = 70, fl = [];
     return {
       resize: function (w, h) {
-        W = w; H = h; pa = makePath(W); sc = Math.max(0.8, Math.min(1.2, W / 900)); baseW = Math.max(48, Math.min(150, W * 0.13)) * NSIZE;
+        W = w; H = h; pa = makePath(W); sc = Math.max(0.8, Math.min(1.2, W / 900)); baseW = Math.max(48, Math.min(150, W * 0.13)) * NSIZE * (W < 760 ? 1.45 : 1);
         D = (W < 600 ? 58 : 78) * 1.55; nodes = [];
         var n = W < 600 ? 110 : 230;
-        for (var i = 0; i < n; i++) { var r = Math.random; nodes.push({ t: r(), o: gauss3(), speed: 0.012 + 0.025 * r(), phase: r() * 6.283, r: (1.8 + 1.8 * r()) * sc * NSIZE, ox: 0, oy: 0, vx: 0, vy: 0, x: 0, y: 0, b: 0, a: 1 }); }
+        for (var i = 0; i < n; i++) { var r = Math.random; nodes.push({ t: r(), o: gauss3(), speed: 0.012 + 0.025 * r(), phase: r() * 6.283, r: (1.8 + 1.8 * r()) * sc * NSIZE * (W < 760 ? 1.45 : 1), ox: 0, oy: 0, vx: 0, vy: 0, x: 0, y: 0, b: 0, a: 1 }); }
       },
       step: function (dt, time, ptr) {
         var on = hasPtr(ptr), R = TOUCH ? 150 : 120, i, j;

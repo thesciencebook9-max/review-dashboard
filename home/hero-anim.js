@@ -87,7 +87,7 @@
      It schools like real fish and streams toward every finger or the pointer,
      splitting between fingers on multi-touch. Drawn straight into pixels for speed. */
   function school() {
-    var SPR = null, W = 0, H = 0, N = 0, ACT = 0, X, Y, VX, VY, S, HX, HY, W1, GC = null, GX, GY, img = null, buf = null, IW = 0, IH = 0, scale = 1;
+    var NCOL = 10, CI, SPR = null, W = 0, H = 0, N = 0, ACT = 0, X, Y, VX, VY, S, HX, HY, W1, GC = null, GX, GY, img = null, buf = null, IW = 0, IH = 0, scale = 1;
     var PAL = [], TAIL = [], NP = 64, slowF = 0, lastT = 0;
     (function () {
       var le = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
@@ -106,11 +106,11 @@
           var nX = new Float32Array(n), nY = new Float32Array(n), nVX = new Float32Array(n), nVY = new Float32Array(n), nS = new Float32Array(n);
           for (var i = 0; i < n; i++) {
             if (i < N) { nX[i] = X[i] * W / oW; nY[i] = Y[i] * H / oH; nVX[i] = VX[i]; nVY[i] = VY[i]; nS[i] = S[i]; }
-            else { nX[i] = Math.random() * W; nY[i] = Math.random() * H; nVX[i] = 20; nVY[i] = 0; nS[i] = 0.7 + Math.random() * 0.6; }
+            else { nX[i] = Math.random() * W; nY[i] = Math.random() * H; nVX[i] = 20; nVY[i] = 0; nS[i] = 0.5 + Math.pow(Math.random(), 1.6) * 1.4; }
           }
           X = nX; Y = nY; VX = nVX; VY = nVY; S = nS; N = n; ACT = n;
-          HX = new Float32Array(n); HY = new Float32Array(n); W1 = new Float32Array(n);
-          for (var hq = 0; hq < n; hq++) { var an = (Math.random() - 0.5) * 1.2; HX[hq] = Math.cos(an); HY[hq] = Math.sin(an); W1[hq] = Math.random() * 6.283; }
+          HX = new Float32Array(n); HY = new Float32Array(n); W1 = new Float32Array(n); CI = new Uint8Array(n);
+          for (var hq = 0; hq < n; hq++) { var an = (Math.random() - 0.5) * 1.2; HX[hq] = Math.cos(an); HY[hq] = Math.sin(an); W1[hq] = Math.random() * 6.283; CI[hq] = (Math.random() * NCOL) | 0; }
         } else if (oW) { for (var k = 0; k < N; k++) { X[k] *= W / oW; Y[k] *= H / oH; } }
         img = null;
       },
@@ -175,7 +175,7 @@
       draw: function (ctx, w, h, time) {
         /* each fish is a small pre-drawn sprite (pointed head, tapered body, forked tail),
            picked by heading and tail-beat phase, so thousands stay smooth */
-        if (!SPR) SPR = makeSprites(Math.min(2, window.devicePixelRatio || 1));
+        if (!SPR) SPR = makeSprites(Math.min(2, window.devicePixelRatio || 1), NCOL);
         var NA = SPR.na, NPH = SPR.nph, SZ = SPR.size;
         ctx.globalAlpha = 0.9;
         for (var i = 0; i < ACT; i++) {
@@ -183,18 +183,20 @@
           var an = Math.atan2(VY[i], VX[i]), ai = Math.round((an / 6.2832 + 1) * NA) % NA;
           var ph = ((Math.sin(time * 12 + W1[i] * 7) + 1) * 0.5 * (NPH - 1) + 0.5) | 0;
           var d = SZ * S[i];
-          ctx.drawImage(SPR.cv, (ai * NPH + ph) * SPR.px, 0, SPR.px, SPR.px, x - d / 2, y - d / 2, d, d);
+          ctx.drawImage(SPR.cv, (ai * NPH + ph) * SPR.px, CI[i] * SPR.px, SPR.px, SPR.px, x - d / 2, y - d / 2, d, d);
         }
         ctx.globalAlpha = 1;
       }
     };
   }
-  function makeSprites(dpr) {
+  function makeSprites(dpr, ncol) {
+    /* one row per colour, taken from the constellation's pink-to-yellow gradient */
     var NA = 32, NPH = 5, SIZE = 20, PX = Math.ceil(SIZE * dpr), cv = document.createElement("canvas");
-    cv.width = PX * NA * NPH; cv.height = PX;
-    var c = cv.getContext("2d"); c.fillStyle = "#111";
+    cv.width = PX * NA * NPH; cv.height = PX * ncol;
+    var c = cv.getContext("2d");
+    for (var k = 0; k < ncol; k++) { c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = rgba((k + 0.5) / ncol, 1);
     for (var a = 0; a < NA; a++) for (var p = 0; p < NPH; p++) {
-      c.setTransform(dpr, 0, 0, dpr, (a * NPH + p) * PX + PX / 2, PX / 2);
+      c.setTransform(dpr, 0, 0, dpr, (a * NPH + p) * PX + PX / 2, k * PX + PX / 2);
       c.rotate(a / NA * 6.2832);
       var L = 15, B = L * 0.16, tb = (p / (NPH - 1) * 2 - 1) * L * 0.12;
       c.beginPath();
@@ -206,7 +208,7 @@
       c.lineTo(-L * 0.28, tb * 0.4 - B * 0.25);
       c.quadraticCurveTo(L * 0.1, -B * 1.4, L * 0.5, 0);
       c.fill();
-    }
+    } }
     return { cv: cv, na: NA, nph: NPH, size: SIZE, px: PX };
   }
   function comets() {

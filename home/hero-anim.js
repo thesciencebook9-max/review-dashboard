@@ -87,7 +87,7 @@
      It schools like real fish and streams toward every finger or the pointer,
      splitting between fingers on multi-touch. Drawn straight into pixels for speed. */
   function school() {
-    var NCOL = 10, lureGrp = 1, wasTouch = false, CI, SPR = null, W = 0, H = 0, N = 0, ACT = 0, X, Y, VX, VY, S, HX, HY, W1, GC = null, GX, GY, img = null, buf = null, IW = 0, IH = 0, scale = 1;
+    var NCOL = 10, holeAge = 0, ST, DH, CI, SPR = null, W = 0, H = 0, N = 0, ACT = 0, X, Y, VX, VY, S, HX, HY, W1, GC = null, GX, GY, img = null, buf = null, IW = 0, IH = 0, scale = 1;
     var PAL = [], TAIL = [], NP = 64, slowF = 0, lastT = 0;
     (function () {
       var le = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
@@ -109,7 +109,7 @@
             else { nX[i] = Math.random() * W; nY[i] = Math.random() * H; nVX[i] = 20; nVY[i] = 0; nS[i] = 0.5 + Math.pow(Math.random(), 1.6) * 1.4; }
           }
           X = nX; Y = nY; VX = nVX; VY = nVY; S = nS; N = n; ACT = n;
-          HX = new Float32Array(n); HY = new Float32Array(n); W1 = new Float32Array(n); CI = new Uint8Array(n);
+          HX = new Float32Array(n); HY = new Float32Array(n); W1 = new Float32Array(n); CI = new Uint8Array(n); ST = new Float32Array(n).fill(1); DH = new Float32Array(n).fill(999);
           for (var hq = 0; hq < n; hq++) { var an = (Math.random() - 0.5) * 1.2; HX[hq] = Math.cos(an); HY[hq] = Math.sin(an); W1[hq] = Math.random() * 6.283; CI[hq] = (Math.random() * NCOL) | 0; }
         } else if (oW) { for (var k = 0; k < N; k++) { X[k] *= W / oW; Y[k] *= H / oH; } }
         img = null;
@@ -127,10 +127,28 @@
         for (i = 0; i < ACT; i++) { var c0 = (((Y[i] / C) | 0) + 1) * gw + ((X[i] / C) | 0) + 1; if (c0 >= 0 && c0 < gn) { GC[c0]++; GX[c0] += HX[i]; GY[c0] += HY[i]; } }
         var cap = ACT / (gw * gh) * 2.2 + 2;
         var T = ptr.list || [], nt = T.length;
-        if (nt && !wasTouch) lureGrp = 1 - lureGrp; wasTouch = nt > 0;
+        holeAge = nt ? holeAge + dt : 0;
+        var grow = Math.min(1, holeAge / 0.4), RH = 230 * grow, RH2 = RH * RH;
         var maxTurn = 2.0 * dt;
         for (i = 0; i < ACT; i++) {
           var x = X[i], y = Y[i], hx = HX[i], hy = HY[i], s = S[i];
+          /* black hole: every touch opens one; fish inside its reach spiral in,
+             speed up and stretch, then vanish and rejoin the school from the left edge */
+          if (nt && grow > 0.05) {
+            var bi = 0, bd = 1e12;
+            for (j = 0; j < nt; j++) { var ex = T[j].x - x, ey = T[j].y - y, ed = ex * ex + ey * ey; if (ed < bd) { bd = ed; bi = j; } }
+            if (bd < RH2) {
+              var dd = Math.sqrt(bd) || 1, ux = (T[bi].x - x) / dd, uy = (T[bi].y - y) / dd, g = 26000 * grow / (dd + 25);
+              var vx2 = VX[i] + (ux * g - uy * g * 0.6) * dt, vy2 = VY[i] + (uy * g + ux * g * 0.6) * dt;
+              x += vx2 * dt; y += vy2 * dt;
+              var k2 = 1 - dd / RH; ST[i] = 1 + 3.2 * k2 * k2 * k2; DH[i] = dd;
+              if (dd < 9) { x = -8 - Math.random() * 30; y = Math.random() * H; vx2 = 40; vy2 = 0; ST[i] = 1; DH[i] = 999; }
+              var vlen = Math.sqrt(vx2 * vx2 + vy2 * vy2) || 1;
+              X[i] = x; Y[i] = y; VX[i] = vx2; VY[i] = vy2; HX[i] = vx2 / vlen; HY[i] = vy2 / vlen;
+              continue;
+            }
+          }
+          if (ST[i] > 1) { ST[i] = Math.max(1, ST[i] - dt * 3); } DH[i] = 999;
           var gx = ((x / C) | 0) + 1, gy = ((y / C) | 0) + 1, ci = gy * gw + gx;
           var ax = 0, ay = 0, cl = 0, cr = 0, cu = 0, cd = 0;
           if (gx > 1 && gx < gw - 2 && gy > 1 && gy < gh - 2) {
@@ -142,21 +160,6 @@
           var crowd = GC[ci] || 0, coh = crowd > cap ? -0.9 : 0.5, tot = cl + cr + cu + cd + 1;
           dx += (cr - cl) / tot * coh * 2; dy += (cd - cu) / tot * coh * 1.6;
           var wa = W1[i] + time * 0.6; dx += Math.sin(wa) * 0.12 + 0.55; dy += Math.cos(wa * 1.3) * 0.12; /* steady left-to-right swim */
-          /* only one colour family answers a touch: pink-red on one touch,
-             orange-yellow on the next, and so on */
-          var flee = 1, lure = nt && ((CI[i] * 2 / NCOL) | 0) === lureGrp;
-          if (lure) {
-            var bi = 0, bd = 1e12;
-            for (j = 0; j < nt; j++) { var ex = T[j].x - x, ey = T[j].y - y, ed = ex * ex + ey * ey; if (ed < bd) { bd = ed; bi = j; } }
-            var tx = T[bi].x - x, ty = T[bi].y - y, td = Math.sqrt(bd) || 1, w = td > 45 ? 2.2 : -1.2;
-            dx += tx / td * w; dy += ty / td * w;
-          } else if (nt) {
-            /* the other half keep swimming on their own and drift clear of the finger */
-            var nb = 0, nd = 1e12;
-            for (j = 0; j < nt; j++) { var fx2 = x - T[j].x, fy2 = y - T[j].y, fd2 = fx2 * fx2 + fy2 * fy2; if (fd2 < nd) { nd = fd2; nb = j; } }
-            if (nd < 160 * 160) { var fdd = Math.sqrt(nd) || 1, fk = 1 - fdd / 160; dx += (x - T[nb].x) / fdd * 4 * fk; dy += (y - T[nb].y) / fdd * 4 * fk; flee = 1 + 1.6 * fk; } /* dart away, faster the closer they are */
-            dx += 0.8;
-          }
           if (y < 14) dy += (14 - y) * 0.12; else if (y > H - 14) dy -= (y - H + 14) * 0.12;
           var dl = Math.sqrt(dx * dx + dy * dy) || 1; dx /= dl; dy /= dl;
           var cross = hx * dy - hy * dx, dot = hx * dx + hy * dy, turn = cross;
@@ -164,7 +167,7 @@
           turn = Math.max(-maxTurn, Math.min(maxTurn, turn * maxTurn * 1.6));
           var nhx = hx - hy * turn, nhy = hy + hx * turn, nl = Math.sqrt(nhx * nhx + nhy * nhy) || 1; hx = nhx / nl; hy = nhy / nl;
           var ph = time * (1.6 + s) + W1[i] * 3, burst = Math.sin(ph); burst = burst > 0.55 ? 1.9 : 0.85;
-          var sp = (lure ? 95 : 55 * flee) * s * (flee > 1 ? Math.max(burst, 1.3) : burst);
+          var sp = 55 * s * burst;
           var vx = VX[i] + (hx * sp - VX[i]) * Math.min(1, dt * 4), vy = VY[i] + (hy * sp - VY[i]) * Math.min(1, dt * 4);
           var wig = Math.sin(time * 11 + W1[i] * 7) * 0.8 * s;
           x += (vx - hy * wig) * dt; y += (vy + hx * wig) * dt;
@@ -173,7 +176,14 @@
           X[i] = x; Y[i] = y; VX[i] = vx; VY[i] = vy; HX[i] = hx; HY[i] = hy;
         }
       },
-      draw: function (ctx, w, h, time) {
+      draw: function (ctx, w, h, time, ptr) {
+        var T = (ptr && ptr.list) || [], grow = Math.min(1, holeAge / 0.4), hj;
+        /* glow of the black hole's swirling disc, under the fish */
+        if (T.length && grow > 0.05) for (hj = 0; hj < T.length; hj++) {
+          var hr = 70 * grow, gg = ctx.createRadialGradient(T[hj].x, T[hj].y, 8, T[hj].x, T[hj].y, hr);
+          gg.addColorStop(0, rgba(0.15, 0.55)); gg.addColorStop(0.35, rgba(0.6, 0.35)); gg.addColorStop(1, rgba(0.9, 0));
+          ctx.globalAlpha = 1; ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(T[hj].x, T[hj].y, hr, 0, 6.283); ctx.fill();
+        }
         /* each fish is a small pre-drawn sprite (pointed head, tapered body, forked tail),
            picked by heading and tail-beat phase, so thousands stay smooth */
         if (!SPR) SPR = makeSprites(Math.min(2, window.devicePixelRatio || 1), NCOL);
@@ -183,8 +193,20 @@
           var x = X[i], y = Y[i]; if (x < -12 || x > W + 12) continue;
           var an = Math.atan2(VY[i], VX[i]), ai = Math.round((an / 6.2832 + 1) * NA) % NA;
           var ph = ((Math.sin(time * 12 + W1[i] * 7) + 1) * 0.5 * (NPH - 1) + 0.5) | 0;
-          var d = SZ * S[i];
-          ctx.drawImage(SPR.cv, (ai * NPH + ph) * SPR.px, CI[i] * SPR.px, SPR.px, SPR.px, x - d / 2, y - d / 2, d, d);
+          var d = SZ * S[i], st = ST[i], dh = DH[i];
+          if (st > 1.04 || dh < 45) {
+            /* stretched as it falls in, and shrinking at the edge of the hole */
+            var shr = Math.min(1, dh / 45);
+            ctx.save(); ctx.translate(x, y); ctx.rotate(an); ctx.scale(st * shr, shr / Math.sqrt(st));
+            ctx.drawImage(SPR.cv, ph * SPR.px, CI[i] * SPR.px, SPR.px, SPR.px, -d / 2, -d / 2, d, d);
+            ctx.restore();
+          } else ctx.drawImage(SPR.cv, (ai * NPH + ph) * SPR.px, CI[i] * SPR.px, SPR.px, SPR.px, x - d / 2, y - d / 2, d, d);
+        }
+        /* the black hole itself, on top: a black core with a thin bright rim */
+        if (T.length && grow > 0.05) for (hj = 0; hj < T.length; hj++) {
+          var cr2 = (13 + Math.sin(time * 6 + hj) * 1.2) * grow;
+          ctx.globalAlpha = 1; ctx.fillStyle = "#0b0b0f"; ctx.beginPath(); ctx.arc(T[hj].x, T[hj].y, cr2, 0, 6.283); ctx.fill();
+          ctx.strokeStyle = rgba(0.75, 0.9); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(T[hj].x, T[hj].y, cr2 + 1.5, 0, 6.283); ctx.stroke();
         }
         ctx.globalAlpha = 1;
       }

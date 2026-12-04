@@ -97,7 +97,7 @@
         TAIL.push(le ? ((110 << 24) | (b << 16) | (g << 8) | r) >>> 0 : ((r << 24) | (g << 16) | (b << 8) | 110) >>> 0);
       }
     })();
-    function target() { return W < 600 ? 750 : W < 1000 ? 1600 : 2700; /* fish 5x bigger, so about 1/25 as many */ }
+    function target() { return Math.max(400, Math.min(5000, Math.round(W * H * (W < 600 ? 0.0055 : 0.0056)))); /* count follows the banner's area */ }
     return {
       resize: function (w, h) {
         var oW = W, oH = H; W = w; H = h;

@@ -476,3 +476,7 @@ body.has-ask{padding-bottom:96px}
 @media(min-width:821px){.herobg .hero{min-height:0;padding-bottom:260px}}
 @media(max-width:820px){.herobg .hero{padding-bottom:40px}}
 @media(min-width:821px){.herobg .hero>div:first-child:last-child{grid-column:2}}
+
+/* taller fish banner (Oscar, 2026-12-05) */
+@media(min-width:821px){.herobg .hero{padding-bottom:460px}}
+@media(max-width:820px){.herobg .hero{padding-bottom:300px}}

@@ -83,6 +83,74 @@
     ctx.closePath();
   }
   /* ---------- 6. Comets ---------- */
+  /* Upper animation: a school of tiny fish. Boids (stay apart, swim together,
+     move as one) chasing a slow wandering point; they scatter from a finger or pointer. */
+  function school() {
+    var W, H, f = [], CELL = 28, grid = {}, MAXV = 70, R = TOUCH ? 90 : 75;
+    function tgt(time) {
+      return [W * (0.5 + 0.46 * Math.sin(time * 0.11) * Math.cos(time * 0.037)),
+              H * (0.5 + 0.34 * Math.sin(time * 0.23 + 1.3))];
+    }
+    return {
+      resize: function (w, h) {
+        var oldW = W, oldH = H; W = w; H = h;
+        var n = W < 600 ? 170 : W < 1000 ? 260 : 340;
+        if (f.length && oldW) { for (var k = 0; k < f.length; k++) { f[k].x *= W / oldW; f[k].y *= H / oldH; } }
+        while (f.length < n) {
+          var a = Math.random() * 6.283, r = Math.random() * 60;
+          f.push({ x: W * 0.3 + Math.cos(a) * r, y: H * 0.5 + Math.sin(a) * r, vx: 40 + Math.random() * 10, vy: (Math.random() - 0.5) * 10,
+                   l: 3 + Math.random() * 2.2, ph: Math.random() * 6.283 });
+        }
+        f.length = n;
+      },
+      step: function (dt, time, ptr) {
+        var on = hasPtr(ptr), T = tgt(time), i, j, b, key;
+        grid = {};
+        for (i = 0; i < f.length; i++) { b = f[i]; key = ((b.x / CELL) | 0) + "," + ((b.y / CELL) | 0); (grid[key] || (grid[key] = [])).push(b); }
+        for (i = 0; i < f.length; i++) {
+          b = f[i];
+          var cx = (b.x / CELL) | 0, cy = (b.y / CELL) | 0, n = 0, ax = 0, ay = 0, mx = 0, my = 0, sx = 0, sy = 0;
+          for (var gx = cx - 1; gx <= cx + 1; gx++) for (var gy = cy - 1; gy <= cy + 1; gy++) {
+            var cellA = grid[gx + "," + gy]; if (!cellA) continue;
+            for (j = 0; j < cellA.length; j++) {
+              var o = cellA[j]; if (o === b) continue;
+              var dx = o.x - b.x, dy = o.y - b.y, d2 = dx * dx + dy * dy;
+              if (d2 > CELL * CELL) continue;
+              n++; ax += o.vx; ay += o.vy; mx += o.x; my += o.y;
+              if (d2 < 196) { var inv = 1 / (d2 + 1); sx -= dx * inv; sy -= dy * inv; }
+            }
+          }
+          var fx = 0, fy = 0;
+          if (n) { fx += (ax / n - b.vx) * 1.6 + (mx / n - b.x) * 0.35; fy += (ay / n - b.vy) * 1.6 + (my / n - b.y) * 0.35; }
+          fx += sx * 1400; fy += sy * 1400;
+          var tx = T[0] - b.x, ty = T[1] - b.y, td = Math.sqrt(tx * tx + ty * ty) || 1;
+          fx += tx / td * 38; fy += ty / td * 38;
+          fx += Math.sin(time * 1.7 + b.ph) * 14; fy += Math.cos(time * 1.3 + b.ph) * 14;
+          if (on) { var px = b.x - ptr.x, py = b.y - ptr.y, pd = Math.sqrt(px * px + py * py); if (pd < R && pd > 0.5) { var push = (1 - pd / R) * 2600; fx += px / pd * push; fy += py / pd * push; } }
+          if (b.y < 8) fy += 300; if (b.y > H - 8) fy -= 300; if (b.x < -20) fx += 300; if (b.x > W + 20) fx -= 300;
+          b.vx += fx * dt; b.vy += fy * dt;
+          var sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy), mxv = on ? MAXV * 2.2 : MAXV;
+          if (sp > mxv) { b.vx *= mxv / sp; b.vy *= mxv / sp; } else if (sp < 22) { b.vx *= 22 / (sp || 1); b.vy *= 22 / (sp || 1); }
+          b.x += b.vx * dt; b.y += b.vy * dt;
+        }
+      },
+      draw: function (ctx, w, h, time) {
+        ctx.lineCap = "round";
+        for (var q = 0; q < NB; q++) {
+          ctx.strokeStyle = bcol[q]; ctx.globalAlpha = 0.85; ctx.lineWidth = 1.5; ctx.beginPath();
+          for (var i = 0; i < f.length; i++) {
+            var b = f[i], bk = Math.min(NB - 1, Math.max(0, (b.x / W * NB) | 0));
+            if (bk !== q) continue;
+            var sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy) || 1, ux = b.vx / sp, uy = b.vy / sp, wig = Math.sin(time * 14 + b.ph) * 0.6;
+            ctx.moveTo(b.x + ux * b.l * 0.5, b.y + uy * b.l * 0.5);
+            ctx.lineTo(b.x - ux * b.l * 0.5 - uy * wig, b.y - uy * b.l * 0.5 + ux * wig);
+          }
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+    };
+  }
   function comets() {
     var W, H, pa, cs = [], baseW = 60, sc = 1, sx = -9999, sy = -9999, str = 0, TL = 14;
     function fresh(c) { c.speed = 0.09 + 0.09 * Math.random(); c.len = 0.16 + 0.1 * Math.random(); }
@@ -230,6 +298,6 @@
     a.style.top = top + "px";
   }
   if (a) { placeComets(); window.addEventListener("resize", placeComets); if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeComets); }
-  if (a) mount(a, comets);
+  if (a) mount(a, school);
   if (b) mount(b, constellation);
 })();

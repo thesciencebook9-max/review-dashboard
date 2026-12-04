@@ -141,11 +141,20 @@
           var crowd = GC[ci] || 0, coh = crowd > cap ? -0.9 : 0.5, tot = cl + cr + cu + cd + 1;
           dx += (cr - cl) / tot * coh * 2; dy += (cd - cu) / tot * coh * 1.6;
           var wa = W1[i] + time * 0.6; dx += Math.sin(wa) * 0.12 + 0.55; dy += Math.cos(wa * 1.3) * 0.12; /* steady left-to-right swim */
-          if (nt) {
+          /* only about half the fish answer a touch at any moment: each one is drawn in
+             for about 3 s, then swims free for about 3 s while others take its place */
+          var lure = nt && ((time / 6 + W1[i] / 6.2832) % 1) < 0.5;
+          if (lure) {
             var bi = 0, bd = 1e12;
             for (j = 0; j < nt; j++) { var ex = T[j].x - x, ey = T[j].y - y, ed = ex * ex + ey * ey; if (ed < bd) { bd = ed; bi = j; } }
             var tx = T[bi].x - x, ty = T[bi].y - y, td = Math.sqrt(bd) || 1, w = td > 45 ? 2.2 : -1.2;
             dx += tx / td * w; dy += ty / td * w;
+          } else if (nt) {
+            /* the other half keep swimming on their own and drift clear of the finger */
+            var nb = 0, nd = 1e12;
+            for (j = 0; j < nt; j++) { var fx2 = x - T[j].x, fy2 = y - T[j].y, fd2 = fx2 * fx2 + fy2 * fy2; if (fd2 < nd) { nd = fd2; nb = j; } }
+            if (nd < 160 * 160) { var fdd = Math.sqrt(nd) || 1; dx += (x - T[nb].x) / fdd * 1.4 * (1 - fdd / 160); dy += (y - T[nb].y) / fdd * 1.4 * (1 - fdd / 160); }
+            dx += 0.8;
           }
           if (y < 14) dy += (14 - y) * 0.12; else if (y > H - 14) dy -= (y - H + 14) * 0.12;
           var dl = Math.sqrt(dx * dx + dy * dy) || 1; dx /= dl; dy /= dl;
@@ -154,7 +163,7 @@
           turn = Math.max(-maxTurn, Math.min(maxTurn, turn * maxTurn * 1.6));
           var nhx = hx - hy * turn, nhy = hy + hx * turn, nl = Math.sqrt(nhx * nhx + nhy * nhy) || 1; hx = nhx / nl; hy = nhy / nl;
           var ph = time * (1.6 + s) + W1[i] * 3, burst = Math.sin(ph); burst = burst > 0.55 ? 1.9 : 0.85;
-          var sp = (nt ? 95 : 55) * s * burst;
+          var sp = (lure ? 95 : 55) * s * burst;
           var vx = VX[i] + (hx * sp - VX[i]) * Math.min(1, dt * 4), vy = VY[i] + (hy * sp - VY[i]) * Math.min(1, dt * 4);
           var wig = Math.sin(time * 11 + W1[i] * 7) * 0.8 * s;
           x += (vx - hy * wig) * dt; y += (vy + hx * wig) * dt;

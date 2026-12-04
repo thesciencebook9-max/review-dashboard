@@ -34,10 +34,13 @@
   try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", readTheme); } catch (e) {}
 
   // The ribbon path used by the triangle flow and the data streams.
-  var P_NARROW = [[-0.06, 0.97], [0.58, 0.98], [0.30, 0.02], [0.86, 0.05]]; /* phone: S-curve that uses the full panel height and ends inside the frame */
-  var P_WIDE = [[-0.06, 0.96], [0.40, 1.10], [1.00, 0.98], [0.88, -0.02]];
+  var P_NARROW = [[-0.08, 0.97], [0.58, 0.98], [0.30, 0.02], [1.08, 0.05]]; /* phone: S-curve that uses the full panel height and ends inside the frame */
+  var P_WIDE = [[-0.08, 0.96], [0.40, 1.10], [1.00, 0.98], [1.08, -0.02]];
+  var STRAIGHT = 0.10; /* pull the curve 10% toward a straight line */
+  /* paths start and end just past the screen edges */
   function makePath(W, flip) {
     var wide = W >= 760, P = wide ? P_WIDE : P_NARROW;
+    P = P.map(function (q, i) { var k = i / 3, lx = P[0][0] + (P[3][0] - P[0][0]) * k, ly = P[0][1] + (P[3][1] - P[0][1]) * k; return [q[0] + (lx - q[0]) * STRAIGHT, q[1] + (ly - q[1]) * STRAIGHT]; });
     if (flip) P = P.map(function (q) { return [q[0], 1 - q[1]]; }); /* comets: sweep across the top, by the headline */
     return {
       yt: wide ? 0.05 : 0.10, ys: wide ? 0.90 : 0.80,

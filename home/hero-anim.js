@@ -87,7 +87,7 @@
      It schools like real fish and streams toward every finger or the pointer,
      splitting between fingers on multi-touch. Drawn straight into pixels for speed. */
   function school() {
-    var NCOL = 10, CI, SPR = null, W = 0, H = 0, N = 0, ACT = 0, X, Y, VX, VY, S, HX, HY, W1, GC = null, GX, GY, img = null, buf = null, IW = 0, IH = 0, scale = 1;
+    var NCOL = 10, lureGrp = 1, wasTouch = false, CI, SPR = null, W = 0, H = 0, N = 0, ACT = 0, X, Y, VX, VY, S, HX, HY, W1, GC = null, GX, GY, img = null, buf = null, IW = 0, IH = 0, scale = 1;
     var PAL = [], TAIL = [], NP = 64, slowF = 0, lastT = 0;
     (function () {
       var le = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
@@ -127,6 +127,7 @@
         for (i = 0; i < ACT; i++) { var c0 = (((Y[i] / C) | 0) + 1) * gw + ((X[i] / C) | 0) + 1; if (c0 >= 0 && c0 < gn) { GC[c0]++; GX[c0] += HX[i]; GY[c0] += HY[i]; } }
         var cap = ACT / (gw * gh) * 2.2 + 2;
         var T = ptr.list || [], nt = T.length;
+        if (nt && !wasTouch) lureGrp = 1 - lureGrp; wasTouch = nt > 0;
         var maxTurn = 2.0 * dt;
         for (i = 0; i < ACT; i++) {
           var x = X[i], y = Y[i], hx = HX[i], hy = HY[i], s = S[i];
@@ -141,9 +142,9 @@
           var crowd = GC[ci] || 0, coh = crowd > cap ? -0.9 : 0.5, tot = cl + cr + cu + cd + 1;
           dx += (cr - cl) / tot * coh * 2; dy += (cd - cu) / tot * coh * 1.6;
           var wa = W1[i] + time * 0.6; dx += Math.sin(wa) * 0.12 + 0.55; dy += Math.cos(wa * 1.3) * 0.12; /* steady left-to-right swim */
-          /* only about half the fish answer a touch at any moment: each one is drawn in
-             for about 3 s, then swims free for about 3 s while others take its place */
-          var lure = nt && ((time / 6 + W1[i] / 6.2832) % 1) < 0.5;
+          /* only one colour family answers a touch: pink-red on one touch,
+             orange-yellow on the next, and so on */
+          var lure = nt && ((CI[i] * 2 / NCOL) | 0) === lureGrp;
           if (lure) {
             var bi = 0, bd = 1e12;
             for (j = 0; j < nt; j++) { var ex = T[j].x - x, ey = T[j].y - y, ed = ex * ex + ey * ey; if (ed < bd) { bd = ed; bi = j; } }

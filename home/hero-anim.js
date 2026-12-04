@@ -128,7 +128,7 @@
         var cap = ACT / (gw * gh) * 2.2 + 2;
         var T = ptr.list || [], nt = T.length;
         holeAge = nt ? holeAge + dt : 0;
-        var grow = Math.min(1, holeAge / 0.4), RH = 75 * grow, RH2 = RH * RH;
+        var grow = Math.min(1, holeAge / 0.4), RH = 150 * grow, RH2 = RH * RH;
         var maxTurn = 2.0 * dt;
         for (i = 0; i < ACT; i++) {
           var x = X[i], y = Y[i], hx = HX[i], hy = HY[i], s = S[i];
@@ -139,7 +139,7 @@
             for (j = 0; j < nt; j++) { var ex = T[j].x - x, ey = T[j].y - y, ed = ex * ex + ey * ey; if (ed < bd) { bd = ed; bi = j; } }
             if (bd < RH2) {
               var dd = Math.sqrt(bd) || 1, ux = (T[bi].x - x) / dd, uy = (T[bi].y - y) / dd, g = 26000 * grow / (dd + 25), sw = 0; /* no orbiting: straight in */
-              if (dd < 75) { var kin = 1 - dd / 75; g += 260000 * grow * kin * kin / (dd + 25); } /* much stronger pull close in */
+              if (dd < 150) { var kin = 1 - dd / 150; g += 260000 * grow * kin * kin / (dd + 25); } /* much stronger pull close in */
               /* sucked in: the pull keeps the swirl, and any speed carrying a fish back
                  out is cancelled, so nothing slingshots past the hole */
               var vx2 = VX[i] + (ux * g - uy * g * sw) * dt, vy2 = VY[i] + (uy * g + ux * g * sw) * dt;
@@ -149,7 +149,7 @@
               var net = 1;
               x += vx2 * dt; y += vy2 * dt;
               var k2 = 1 - dd / RH; ST[i] = 1 + 3.2 * k2 * k2 * k2; DH[i] = dd;
-              if (dd < 20) { x = -8 - Math.random() * 30; y = Math.random() * H; vx2 = 40; vy2 = 0; ST[i] = 1; DH[i] = 999; }
+              if (dd < 40) { x = -8 - Math.random() * 30; y = Math.random() * H; vx2 = 40; vy2 = 0; ST[i] = 1; DH[i] = 999; }
               var vlen = Math.sqrt(vx2 * vx2 + vy2 * vy2) || 1;
               X[i] = x; Y[i] = y; VX[i] = vx2; VY[i] = vy2; HX[i] = vx2 / vlen; HY[i] = vy2 / vlen;
               continue;
@@ -195,9 +195,9 @@
           var an = Math.atan2(VY[i], VX[i]), ai = Math.round((an / 6.2832 + 1) * NA) % NA;
           var ph = ((Math.sin(time * 12 + W1[i] * 7) + 1) * 0.5 * (NPH - 1) + 0.5) | 0;
           var d = SZ * S[i], st = ST[i], dh = DH[i];
-          if (st > 1.04 || dh < 45) {
+          if (st > 1.04 || dh < 75) {
             /* stretched as it falls in, and shrinking at the edge of the hole */
-            var shr = Math.min(1, Math.max(0, dh - 20) / 25);
+            var shr = Math.min(1, Math.max(0, dh - 40) / 35);
             ctx.save(); ctx.translate(x, y); ctx.rotate(an); ctx.scale(st * shr, shr / Math.sqrt(st));
             ctx.drawImage(SPR.cv, ph * SPR.px, CI[i] * SPR.px, SPR.px, SPR.px, -d / 2, -d / 2, d, d);
             ctx.restore();
@@ -205,7 +205,7 @@
         }
         /* the black hole itself: just a small black circle */
         if (T.length && grow > 0.05) for (hj = 0; hj < T.length; hj++) {
-          ctx.globalAlpha = 1; ctx.fillStyle = "#000"; ctx.beginPath(); ctx.arc(T[hj].x, T[hj].y, 20 * grow, 0, 6.283); ctx.fill();
+          ctx.globalAlpha = 1; ctx.fillStyle = "#000"; ctx.beginPath(); ctx.arc(T[hj].x, T[hj].y, 40 * grow, 0, 6.283); ctx.fill();
         }
         ctx.globalAlpha = 1;
       }

@@ -83,66 +83,84 @@
     ctx.closePath();
   }
   /* ---------- 6. Comets ---------- */
-  /* Upper animation: a school of tiny fish that swims along the comets' ribbon path.
-     Fish travel in small shoals; each one wobbles and scatters from a finger or pointer, then rejoins. */
+  /* Upper animation: a huge swarm of tiny fish (tens of thousands of particles).
+     Drifting whirlpools stir the swarm; it streams toward every finger or the pointer,
+     splitting between fingers on multi-touch and circling each one. Drawn straight into pixels for speed. */
   function school() {
-    var W, H, pa, baseW = 60, f = [], cl = [], R = TOUCH ? 90 : 75;
-    function freshCl(c, first) { c.t = first ? Math.random() * 1.3 - 0.15 : -0.15 - Math.random() * 0.2; c.speed = 0.05 + 0.035 * Math.random(); c.o = Math.random() * 1.5 - 0.75; c.ph = Math.random() * 6.283; }
+    var W = 0, H = 0, N = 0, ACT = 0, X, Y, VX, VY, S, img = null, buf = null, IW = 0, IH = 0, scale = 1;
+    var PAL = [], TAIL = [], NP = 64, vort = [], slowF = 0, lastT = 0;
+    (function () {
+      var le = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
+      for (var i = 0; i < NP; i++) {
+        var c = rgbAt(i / (NP - 1)), r = c[0] | 0, g = c[1] | 0, b = c[2] | 0;
+        PAL.push(le ? ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0 : ((r << 24) | (g << 16) | (b << 8) | 255) >>> 0);
+        TAIL.push(le ? ((110 << 24) | (b << 16) | (g << 8) | r) >>> 0 : ((r << 24) | (g << 16) | (b << 8) | 110) >>> 0);
+      }
+    })();
+    function target() { return W < 600 ? 34000 : W < 1000 ? 52000 : 68000; }
     return {
       resize: function (w, h) {
-        W = w; H = h; pa = makePath(W, true);
-        baseW = Math.max(46, Math.min(120, W * 0.1)) * SIZE * (W < 760 ? 1.35 : 1);
-        var nc = W < 600 ? 10 : 16, n = W < 600 ? 680 : W < 1000 ? 1040 : 1360, i;
-        cl = []; for (i = 0; i < nc; i++) { var c = {}; freshCl(c, true); cl.push(c); }
-        f = [];
-        for (i = 0; i < n; i++) {
-          var g = (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
-          f.push({ c: i % nc, dt: g * 0.07, d: (Math.random() + Math.random() - 1) * 0.45, ph: Math.random() * 6.283,
-                   l: 2.4 + 1.6 * Math.random(), ox: 0, oy: 0, vx: 0, vy: 0, x: -99, y: -99, ux: 1, uy: 0, tt: -1 });
-        }
+        var oW = W, oH = H; W = w; H = h;
+        var n = target();
+        if (n !== N) {
+          var nX = new Float32Array(n), nY = new Float32Array(n), nVX = new Float32Array(n), nVY = new Float32Array(n), nS = new Float32Array(n);
+          for (var i = 0; i < n; i++) {
+            if (i < N) { nX[i] = X[i] * W / oW; nY[i] = Y[i] * H / oH; nVX[i] = VX[i]; nVY[i] = VY[i]; nS[i] = S[i]; }
+            else { nX[i] = Math.random() * W; nY[i] = Math.random() * H; nVX[i] = 20; nVY[i] = 0; nS[i] = 0.7 + Math.random() * 0.6; }
+          }
+          X = nX; Y = nY; VX = nVX; VY = nVY; S = nS; N = n; ACT = n;
+        } else if (oW) { for (var k = 0; k < N; k++) { X[k] *= W / oW; Y[k] *= H / oH; } }
+        var nv = W < 600 ? 3 : 4; vort = [];
+        for (var v = 0; v < nv; v++) vort.push({ ph: v * 1.7 + Math.random(), sp: 0.07 + 0.05 * Math.random(), dir: v % 2 ? -1 : 1, x: 0, y: 0 });
+        img = null;
       },
       step: function (dt, time, ptr) {
-        var on = hasPtr(ptr), i;
-        for (i = 0; i < cl.length; i++) { var c = cl[i]; c.t += c.speed * dt; if (c.t > 1.2) freshCl(c, false); }
-        for (i = 0; i < f.length; i++) {
-          var b = f[i], C = cl[b.c];
-          var tt = C.t + b.dt + 0.012 * Math.sin(time * 0.8 + b.ph);
-          b.tt = tt; if (tt < 0 || tt > 1) continue;
-          var fr = rib(pa, W, H, tt), hw = baseW * (0.95 - 0.5 * smooth(tt));
-          var off = (C.o + b.d + 0.09 * Math.sin(time * 0.9 + C.ph + b.ph * 0.3)) * hw;
-          var wig = Math.sin(time * 2.2 + b.ph) * 3;
-          if (on) {
-            var px = b.x - ptr.x, py = b.y - ptr.y, pd = Math.sqrt(px * px + py * py);
-            if (pd < R && pd > 0.5) { var push = (1 - pd / R) * 2400 * dt; b.vx += px / pd * push; b.vy += py / pd * push; }
+        var now = performance.now();
+        if (lastT) { var fr = now - lastT; if (fr > 34) { if (++slowF > 45 && ACT > 8000) { ACT = Math.max(8000, (ACT * 0.8) | 0); slowF = 0; } } else slowF = 0; }
+        lastT = now;
+        var nv = vort.length, v, i, j;
+        for (v = 0; v < nv; v++) { var o = vort[v], t = time * o.sp + o.ph; o.x = W * (0.5 + 0.44 * Math.sin(t * 1.3) * Math.cos(t * 0.41)); o.y = H * (0.5 + 0.36 * Math.sin(t * 1.9 + 0.7)); }
+        var T = ptr.list || [], nt = T.length, VR2 = Math.pow(Math.min(W, H) * 0.32, 2), drift = 26 + 10 * Math.sin(time * 0.3);
+        var k = Math.min(1, dt * 2.4), kt = Math.min(1, dt * 3.5);
+        for (i = 0; i < ACT; i++) {
+          var x = X[i], y = Y[i], s = S[i], dx2 = drift, dy2 = Math.sin(x * 0.012 + time * 0.8) * 14 * s;
+          if (nt) {
+            var bi = 0, bd = 1e12;
+            for (j = 0; j < nt; j++) { var ex = T[j].x - x, ey = T[j].y - y, ed = ex * ex + ey * ey; if (ed < bd) { bd = ed; bi = j; } }
+            var tx = T[bi].x - x, ty = T[bi].y - y, td = Math.sqrt(bd) || 1, sw = 70 + 900 / (td + 12);
+            var pull = Math.min(200, td * 1.6) * s;
+            dx2 = tx / td * pull - ty / td * sw * (i & 1 ? 1 : 0.8);
+            dy2 = ty / td * pull + tx / td * sw * (i & 1 ? 1 : 0.8);
+            VX[i] += (dx2 - VX[i]) * kt; VY[i] += (dy2 - VY[i]) * kt;
+          } else {
+            for (v = 0; v < nv; v++) {
+              var q = vort[v], qx = x - q.x, qy = y - q.y, d2 = qx * qx + qy * qy;
+              if (d2 < VR2) { var f = (1 - d2 / VR2) * 140 * q.dir * s, inv = 1 / (Math.sqrt(d2) + 8); dx2 += -qy * inv * f - qx * inv * 18; dy2 += qx * inv * f - qy * inv * 18; }
+            }
+            VX[i] += (dx2 - VX[i]) * k; VY[i] += (dy2 - VY[i]) * k;
           }
-          b.vx += (-b.ox * 6 - b.vx * 3.2) * dt; b.vy += (-b.oy * 6 - b.vy * 3.2) * dt;
-          b.ox += b.vx * dt; b.oy += b.vy * dt;
-          b.x = fr[0] + fr[2] * (off + wig) + b.ox; b.y = fr[1] + fr[3] * (off + wig) + b.oy;
-          var hx = Math.cos(fr[4]) + b.vx * 0.01, hy = Math.sin(fr[4]) + b.vy * 0.01, hl = Math.sqrt(hx * hx + hy * hy) || 1;
-          b.ux = hx / hl; b.uy = hy / hl;
+          x += VX[i] * dt; y += VY[i] * dt;
+          if (x > W + 4) x -= W + 8; else if (x < -4) x += W + 8;
+          if (y < 2) { y = 2; VY[i] = Math.abs(VY[i]); } else if (y > H - 2) { y = H - 2; VY[i] = -Math.abs(VY[i]); }
+          X[i] = x; Y[i] = y;
         }
       },
-      draw: function (ctx, w, h, time) {
-        /* each fish is a tiny comet: a bright head and a short fading tail */
-        ctx.lineCap = "round";
-        for (var q = 0; q < NB; q++) {
-          ctx.strokeStyle = bcol[q]; ctx.fillStyle = bcol[q];
-          ctx.globalAlpha = 0.35; ctx.lineWidth = 1; ctx.beginPath();
-          var i, b;
-          for (i = 0; i < f.length; i++) {
-            b = f[i]; if (b.tt < 0 || b.tt > 1 || Math.min(NB - 1, (b.tt * NB) | 0) !== q) continue;
-            var sw = Math.sin(time * 14 + b.ph) * 0.6, L = b.l * 2.2;
-            ctx.moveTo(b.x, b.y); ctx.lineTo(b.x - b.ux * L - b.uy * sw, b.y - b.uy * L + b.ux * sw);
-          }
-          ctx.stroke();
-          ctx.globalAlpha = 0.95; ctx.beginPath();
-          for (i = 0; i < f.length; i++) {
-            b = f[i]; if (b.tt < 0 || b.tt > 1 || Math.min(NB - 1, (b.tt * NB) | 0) !== q) continue;
-            var r = b.l * 0.36; ctx.moveTo(b.x + r, b.y); ctx.arc(b.x, b.y, r, 0, 6.283);
-          }
-          ctx.fill();
+      draw: function (ctx) {
+        var cw = ctx.canvas.width, ch = ctx.canvas.height;
+        if (!img || IW !== cw || IH !== ch) { IW = cw; IH = ch; img = ctx.createImageData(cw, ch); buf = new Uint32Array(img.data.buffer); }
+        scale = cw / W; buf.fill(0);
+        var big = scale >= 1.5;
+        for (var i = 0; i < ACT; i++) {
+          var px = (X[i] * scale) | 0, py = (Y[i] * scale) | 0;
+          if (px < 1 || py < 1 || px >= cw - 2 || py >= ch - 2) continue;
+          var ci = ((X[i] / W) * (NP - 1)) | 0; if (ci < 0) ci = 0; else if (ci >= NP) ci = NP - 1;
+          var c = PAL[ci], o = py * cw + px;
+          buf[o] = c; if (big) { buf[o + 1] = c; buf[o + cw] = c; buf[o + cw + 1] = c; }
+          var vx = VX[i], vy = VY[i], vl = Math.abs(vx) + Math.abs(vy) || 1, tl = big ? 4 : 2.5;
+          var qx = (px - vx / vl * tl) | 0, qy = (py - vy / vl * tl) | 0;
+          if (qx > 0 && qy > 0 && qx < cw && qy < ch) { var to = qy * cw + qx; if (!buf[to]) buf[to] = TAIL[ci]; }
         }
-        ctx.globalAlpha = 1;
+        ctx.putImageData(img, 0, 0);
       }
     };
   }
@@ -248,7 +266,7 @@
   function mount(stage, factory) {
     var cv = stage.querySelector("canvas"), ctx = cv.getContext("2d"), v = factory();
     var dprCap = TOUCH ? 1.5 : 2, slow = 0, ema = 0.016;
-    var W = 0, H = 0, running = false, visible = false, last = 0, time = 0, ptr = { x: -9999, y: -9999 };
+    var W = 0, H = 0, running = false, visible = false, last = 0, time = 0, ptr = { x: -9999, y: -9999, list: [] };
     function render() { ctx.clearRect(0, 0, W, H); v.draw(ctx, W, H, time, ptr); }
     function size() {
       var r = cv.getBoundingClientRect(), dpr = Math.min(dprCap, window.devicePixelRatio || 1);
@@ -268,14 +286,18 @@
     }
     function start() { if (running || reduce || !visible || document.hidden) return; running = true; last = performance.now(); requestAnimationFrame(frame); }
     function stop() { running = false; }
-    function setPtr(cx, cy) { var r = stage.getBoundingClientRect(); ptr.x = cx - r.left; ptr.y = cy - r.top; }
+    function setPtr(cx, cy) { var r = stage.getBoundingClientRect(); ptr.x = cx - r.left; ptr.y = cy - r.top; ptr.list = [{ x: ptr.x, y: ptr.y }]; }
     var area = stage.parentElement;
     area.addEventListener("pointermove", function (e) { if (e.pointerType === "touch") return; setPtr(e.clientX, e.clientY); });
-    area.addEventListener("pointerleave", function (e) { if (e.pointerType === "touch") return; ptr.x = ptr.y = -9999; });
-    function onTouch(e) { var t = e.touches[0]; if (t) setPtr(t.clientX, t.clientY); }
+    area.addEventListener("pointerleave", function (e) { if (e.pointerType === "touch") return; ptr.x = ptr.y = -9999; ptr.list = []; });
+    function onTouch(e) {
+      var t = e.touches[0]; if (!t) return; setPtr(t.clientX, t.clientY);
+      var r = stage.getBoundingClientRect(); ptr.list = [];
+      for (var i = 0; i < e.touches.length; i++) ptr.list.push({ x: e.touches[i].clientX - r.left, y: e.touches[i].clientY - r.top });
+    }
     area.addEventListener("touchstart", onTouch, { passive: true });
     area.addEventListener("touchmove", onTouch, { passive: true });
-    function endTouch() { ptr.x = ptr.y = -9999; }
+    function endTouch(e) { if (e && e.touches && e.touches.length) { onTouch(e); return; } ptr.x = ptr.y = -9999; ptr.list = []; }
     area.addEventListener("touchend", endTouch, { passive: true });
     area.addEventListener("touchcancel", endTouch, { passive: true });
     document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });

@@ -84,11 +84,11 @@
   }
   /* ---------- 6. Comets ---------- */
   /* Upper animation: a huge swarm of tiny fish (tens of thousands of particles).
-     Drifting whirlpools stir the swarm; it streams toward every finger or the pointer,
-     splitting between fingers on multi-touch and circling each one. Drawn straight into pixels for speed. */
+     It schools like real fish and streams toward every finger or the pointer,
+     splitting between fingers on multi-touch. Drawn straight into pixels for speed. */
   function school() {
     var W = 0, H = 0, N = 0, ACT = 0, X, Y, VX, VY, S, HX, HY, W1, GC = null, GX, GY, img = null, buf = null, IW = 0, IH = 0, scale = 1;
-    var PAL = [], TAIL = [], NP = 64, vort = [], slowF = 0, lastT = 0;
+    var PAL = [], TAIL = [], NP = 64, slowF = 0, lastT = 0;
     (function () {
       var le = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
       for (var i = 0; i < NP; i++) {
@@ -112,8 +112,6 @@
           HX = new Float32Array(n); HY = new Float32Array(n); W1 = new Float32Array(n);
           for (var hq = 0; hq < n; hq++) { var an = (Math.random() - 0.5) * 1.2; HX[hq] = Math.cos(an); HY[hq] = Math.sin(an); W1[hq] = Math.random() * 6.283; }
         } else if (oW) { for (var k = 0; k < N; k++) { X[k] *= W / oW; Y[k] *= H / oH; } }
-        var nv = W < 600 ? 3 : 4; vort = [];
-        for (var v = 0; v < nv; v++) vort.push({ ph: v * 1.7 + Math.random(), sp: 0.07 + 0.05 * Math.random(), dir: v % 2 ? -1 : 1, x: 0, y: 0 });
         img = null;
       },
       step: function (dt, time, ptr) {
@@ -128,9 +126,8 @@
         GC.fill(0); GX.fill(0); GY.fill(0);
         for (i = 0; i < ACT; i++) { var c0 = (((Y[i] / C) | 0) + 1) * gw + ((X[i] / C) | 0) + 1; if (c0 >= 0 && c0 < gn) { GC[c0]++; GX[c0] += HX[i]; GY[c0] += HY[i]; } }
         var cap = ACT / (gw * gh) * 2.2 + 2;
-        var T = ptr.list || [], nt = T.length, nv = vort.length, v;
-        for (v = 0; v < nv; v++) { var o = vort[v], tq = time * o.sp + o.ph; o.x = W * (0.5 + 0.44 * Math.sin(tq * 1.3) * Math.cos(tq * 0.41)); o.y = H * (0.5 + 0.36 * Math.sin(tq * 1.9 + 0.7)); }
-        var VR2 = Math.pow(Math.min(W, H) * 0.35, 2), maxTurn = 3.2 * dt;
+        var T = ptr.list || [], nt = T.length;
+        var maxTurn = 3.2 * dt;
         for (i = 0; i < ACT; i++) {
           var x = X[i], y = Y[i], hx = HX[i], hy = HY[i], s = S[i];
           var gx = ((x / C) | 0) + 1, gy = ((y / C) | 0) + 1, ci = gy * gw + gx;
@@ -147,13 +144,8 @@
           if (nt) {
             var bi = 0, bd = 1e12;
             for (j = 0; j < nt; j++) { var ex = T[j].x - x, ey = T[j].y - y, ed = ex * ex + ey * ey; if (ed < bd) { bd = ed; bi = j; } }
-            var tx = T[bi].x - x, ty = T[bi].y - y, td = Math.sqrt(bd) || 1, w = td > 60 ? 2.2 : 0.6, m = td < 90 ? 1.6 : 0.4;
-            dx += tx / td * w - ty / td * m; dy += ty / td * w + tx / td * m;
-          } else {
-            for (v = 0; v < nv; v++) {
-              var q = vort[v], qx = x - q.x, qy = y - q.y, d2 = qx * qx + qy * qy;
-              if (d2 < VR2) { var f = (1 - d2 / VR2) * 0.9 * q.dir, inv = 1 / (Math.sqrt(d2) + 8); dx += -qy * inv * f - qx * inv * 0.12; dy += qx * inv * f - qy * inv * 0.12; }
-            }
+            var tx = T[bi].x - x, ty = T[bi].y - y, td = Math.sqrt(bd) || 1, w = td > 45 ? 2.2 : -1.2;
+            dx += tx / td * w; dy += ty / td * w;
           }
           if (y < 14) dy += (14 - y) * 0.12; else if (y > H - 14) dy -= (y - H + 14) * 0.12;
           var dl = Math.sqrt(dx * dx + dy * dy) || 1; dx /= dl; dy /= dl;

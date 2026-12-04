@@ -138,15 +138,14 @@
             var bi = 0, bd = 1e12;
             for (j = 0; j < nt; j++) { var ex = T[j].x - x, ey = T[j].y - y, ed = ex * ex + ey * ey; if (ed < bd) { bd = ed; bi = j; } }
             if (bd < RH2) {
-              var dd = Math.sqrt(bd) || 1, ux = (T[bi].x - x) / dd, uy = (T[bi].y - y) / dd, g = 26000 * grow / (dd + 25), sw = 0.6;
-              if (dd < 90) { var kin = 1 - dd / 90; g += 260000 * grow * kin * kin / (dd + 25); sw = 0.6 - 0.45 * kin; } /* much stronger pull close in */
+              var dd = Math.sqrt(bd) || 1, ux = (T[bi].x - x) / dd, uy = (T[bi].y - y) / dd, g = 26000 * grow / (dd + 25), sw = 0; /* no orbiting: straight in */
+              if (dd < 90) { var kin = 1 - dd / 90; g += 260000 * grow * kin * kin / (dd + 25); } /* much stronger pull close in */
               /* sucked in: the pull keeps the swirl, and any speed carrying a fish back
                  out is cancelled, so nothing slingshots past the hole */
               var vx2 = VX[i] + (ux * g - uy * g * sw) * dt, vy2 = VY[i] + (uy * g + ux * g * sw) * dt;
               var vr = vx2 * ux + vy2 * uy;
               if (vr < 0) { vx2 -= ux * vr; vy2 -= uy * vr; }
-              var tv = -vx2 * uy + vy2 * ux, tmax = 60 + dd * 2.2;
-              if (Math.abs(tv) > tmax) { var cut = (Math.abs(tv) - tmax) * (tv > 0 ? 1 : -1); vx2 += uy * cut; vy2 -= ux * cut; }
+              var tv = -vx2 * uy + vy2 * ux, tk = Math.min(1, dt * 6); vx2 += uy * tv * tk; vy2 -= ux * tv * tk; /* sideways drift dies out fast */
               var net = 1;
               x += vx2 * dt; y += vy2 * dt;
               var k2 = 1 - dd / RH; ST[i] = 1 + 3.2 * k2 * k2 * k2; DH[i] = dd;

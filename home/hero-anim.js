@@ -267,15 +267,17 @@
           for (i = 0; i < links.length; i++) { l = links[i]; if (l.k !== k) continue; ctx.moveTo(l.a.x, l.a.y); ctx.lineTo(l.c.x, l.c.y); any = true; }
           if (any) ctx.stroke();
         }
-        ctx.strokeStyle = theme.accent; ctx.lineWidth = 1.4;
-        for (i = 0; i < fl.length; i++) { ctx.globalAlpha = 0.65 * fl[i].f; ctx.beginPath(); ctx.moveTo(ptr.x, ptr.y); ctx.lineTo(fl[i].a.x, fl[i].a.y); ctx.stroke(); }
+        ctx.strokeStyle = "#111"; ctx.lineWidth = 1.4; /* focus lines, point and linked dots in black (Oscar, 2026-12-04) */
+        for (i = 0; i < fl.length; i++) { ctx.globalAlpha = 0.35 + 0.55 * fl[i].f; ctx.beginPath(); ctx.moveTo(ptr.x, ptr.y); ctx.lineTo(fl[i].a.x, fl[i].a.y); ctx.stroke(); }
         ctx.globalAlpha = 0.95;
         for (var b = 0; b < NB; b++) {
           ctx.fillStyle = bcol[b]; ctx.beginPath();
           for (i = 0; i < nodes.length; i++) { var p = nodes[i]; if (p.b !== b || p.a < 0.1) continue; var r = p.r * p.a; ctx.moveTo(p.x + r, p.y); ctx.arc(p.x, p.y, r, 0, 6.283); }
           ctx.fill();
         }
-        if (ptr.x > -1000) { ctx.globalAlpha = 0.9; ctx.fillStyle = theme.accent; ctx.beginPath(); ctx.arc(ptr.x, ptr.y, 4, 0, 6.283); ctx.fill(); ctx.globalAlpha = 0.25; ctx.beginPath(); ctx.arc(ptr.x, ptr.y, 12, 0, 6.283); ctx.fill(); }
+        ctx.fillStyle = "#111";
+        for (i = 0; i < fl.length; i++) { var fa = fl[i].a, fr2 = fa.r * fa.a; if (fa.a < 0.1) continue; ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(fa.x, fa.y, fr2, 0, 6.283); ctx.fill(); }
+        if (ptr.x > -1000) { ctx.globalAlpha = 0.9; ctx.fillStyle = "#111"; ctx.beginPath(); ctx.arc(ptr.x, ptr.y, 4, 0, 6.283); ctx.fill(); ctx.globalAlpha = 0.25; ctx.beginPath(); ctx.arc(ptr.x, ptr.y, 12, 0, 6.283); ctx.fill(); }
         ctx.globalAlpha = 1;
       }
     };

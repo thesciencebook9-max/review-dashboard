@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Place profile · Market Index · Insivo Labs</title>
+<meta name="description" content="12-month rating chart, KPIs and rank for a place in the Market Index.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="draftbar">Draft site · prices marked <span class="ph">placeholder</span> and all sample numbers are not final</div>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Insivo Labs home"><i><svg class="icm" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M8 26.5 21 19v62l-13-7.5z"/><path fill="currentColor" d="M29 14.4 50 2.3l42 24.2V39H62l-12 7v8l12 7h30v12.5L50 97.7 29 85.6z"/></svg></i><span class="lw"><b>INSIVO</b><small>LABS</small></span></a>
+  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><details class="dd"><summary class="on">Our products</summary><div class="ddm"><a href="automation.html"><b>Data & AI Automation</b><span>Pipelines, dashboards and AI workflows</span></a><a href="analytics.html"><b>Review Analytics</b><span>Weekly ratings, themes and fix plan</span></a><a href="market-index.html" aria-current="page"><b>Market Index</b><span>Free: 6 business types ranked</span></a><a href="reports.html"><b>Business Reports</b><span>Custom answers to your questions</span></a><a href="find.html"><b>Asli</b><span>For everyone: find places and read reviews</span></a></div></details><a href="index.html#contact">Contact</a><a class="btn sm" href="analytics.html#plans">Free month</a></nav>
+</div></header>
+
+<main>
+<div class="wrap" style="padding-top:22px">
+  <a class="back" href="market-index.html" id="back">← Market Index</a>
+  <div id="miss" hidden><h1 style="margin-top:20px">Place not found</h1><p class="lead">This link doesn't match a place in the index. <a href="market-index.html">Browse all places</a>.</p></div>
+  <div id="pg">
+  <div class="ph-head">
+    <div>
+      <div class="tick" style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut)"><b class="tk" id="pTk"></b><span id="pMeta"></span></div>
+      <h1 id="pName" style="margin:6px 0 4px"></h1>
+      <div class="pquote"><strong id="pR"></strong><span id="pC3"></span><span id="pC12"></span></div>
+      <div class="srow" id="pStars"></div>
+    </div>
+    <div class="rankbox" id="pRank"></div>
+  </div>
+
+  <div class="card chartcard">
+    <div class="chead"><h3 style="margin:0">Rating and review volume</h3>
+      <div class="segs sm" role="tablist" id="rng"><button type="button" data-n="6">6M</button><button type="button" data-n="12" aria-selected="true">1Y</button></div></div>
+    <div class="legend"><span><i style="background:var(--acc)"></i>Rating</span><span><i class="dash"></i>Area average, same type</span><span><i style="background:light-dark(#cfd6df,#3a4350)"></i>New reviews per month</span></div>
+    <div class="fig" id="fig"><svg id="svg" role="img" aria-label="12-month rating and review volume chart"></svg><div class="tip" id="tip" hidden></div></div>
+    <p class="note" style="margin:8px 0 0 !important">Fictional sample data.</p>
+  </div>
+
+  <section style="border:0;padding:30px 0 0"><h2 style="font-size:24px">Key stats</h2><div class="stats" id="pStats"></div></section>
+  <section style="border:0;padding:30px 0 0"><h2 style="font-size:24px" id="kH">KPIs vs sector average</h2><div class="card" id="pK"></div></section>
+  <section style="border:0;padding:30px 0 0"><h2 style="font-size:24px">What customers say</h2><div class="grid g2" id="pSay"></div></section>
+  <section style="border:0;padding:30px 0 0"><h2 style="font-size:24px" id="peerH">Similar places nearby</h2><div class="tblwrap"><table class="tbl" id="pPeers"></table></div></section>
+
+  <section style="border:0;padding:30px 0 10px"><div class="card" style="border:2px solid var(--acc);padding:24px">
+    <h2 style="font-size:clamp(22px,3.4vw,28px)">Is this your business?</h2>
+    <p>Review Analytics gives you this page every week, plus every review tagged by theme, your gap to the places above you, and a fix plan.</p>
+    <div class="ctas"><a class="btn" href="analytics.html#plans">Start a free month</a><a class="btn ghost" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%27d%20like%20to%20claim%20my%20Market%20Index%20listing">Claim this listing</a></div>
+  </div></section>
+  </div>
+</div>
+<script src="market-data.js"></script><script src="market-lib.js"></script>
+</main>
+<footer><div class="wrap">
+  <span class="fbrand"><i><svg class="icm" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M8 26.5 21 19v62l-13-7.5z"/><path fill="currentColor" d="M29 14.4 50 2.3l42 24.2V39H62l-12 7v8l12 7h30v12.5L50 97.7 29 85.6z"/></svg></i><span><b>Insivo Labs</b> · Research • AI • Solutions · Pune · © 2026</span></span>
+  <span><b>Our products:</b> <a href="automation.html">Data &amp; AI</a> · <a href="analytics.html">Review Analytics</a> · <a href="market-index.html">Market Index</a> · <a href="reports.html">Business Reports</a> · <a href="find.html">Asli</a></span>
+</div></footer>
+<script>
+{
+const IDX=[["Saffron Lane","SAFL",4.51,.09,58],["The Daily Grind","DGRN",4.44,.02,47],["Butter & Bloom","BTBL",4.38,-.04,33],["Mango Tree Kitchen","MNGT",4.35,.05,39],["Chai Point Corner","CHPC",4.33,-.01,72],["Copper Kettle Café","CPKT",4.32,.07,41],["Noodle Yard","NDLY",4.05,-.11,29],["Brick Oven Co.","BRKO",3.98,-.06,24]];
+const star=r=>`<span class="stars" style="--r:${r}" role="img" aria-label="${r.toFixed(1)} out of 5 stars">★★★★★</span>`;
+const fmt=c=>(c>=0?'▲ +':'▼ ')+c.toFixed(2);
+const tp=document.getElementById('tape');if(tp){const t=IDX.map(p=>`<span><b>${p[1]}</b>${p[2].toFixed(2)} <span class="${p[3]>=0?'up':'dn'}">${fmt(p[3])}</span></span>`).join('');tp.innerHTML=t+t;}
+document.addEventListener('click',e=>{document.querySelectorAll('.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false;});});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dd[open]').forEach(d=>d.open=false);});
+let P=null,N=12;
+function render(){
+ const tk=decodeURIComponent(location.hash.slice(1));P=ALL.find(p=>p.tk===tk);
+ $('miss').hidden=!!P;$('pg').hidden=!P;if(!P){document.title='Place not found · Insivo Labs';return;}
+ const S=SEC[P.sec],D=ALL.filter(p=>p.sec===P.sec),AL=D.filter(p=>p.a===P.a),B=band(P.v),BL=AL.filter(p=>band(p.v)[0]===B[0]);
+ document.title=`${P.n} · Market Index · Insivo Labs`;
+ $('back').href='market-index.html#'+S.hash;$('back').textContent='← '+S.l+' index';
+ $('pTk').textContent=P.tk;$('pMeta').textContent=`${S.l} · ${P.c} · ${P.a}`;$('pName').textContent=P.n;
+ $('pR').textContent=P.r.toFixed(2);$('pC3').innerHTML=chg(P.t)+' <span class="mut">3M</span>';$('pC12').innerHTML=chg(P.r-P.h[0])+' <span class="mut">1Y</span>';
+ $('pStars').innerHTML=star(P.r)+` <span class="mut">from ${P.v.toLocaleString('en-IN')} verified reviews</span>`;
+ $('pRank').innerHTML=`<div><span>In ${esc(P.a)}</span><b>#${rankIn(P,AL)} <small>of ${AL.length}</small></b></div><div><span>Size band ${B[1]}</span><b>#${rankIn(P,BL)} <small>of ${BL.length}</small></b></div><div><span>All ${S.l.toLowerCase()}</span><b>#${rankIn(P,D)} <small>of ${D.length}</small></b></div>`;
+ const plat=P.sec==='food'?[['Google',P.g],['Zomato',P.z],['Swiggy',P.s]].filter(x=>x[1]).map(x=>`${x[0]} ${(+x[1]).toFixed(1)}`).join(' · '):'Google';
+ const st=[['Total reviews',P.v.toLocaleString('en-IN')],['Reviews / month',P.pm],['Size band',B[1]+' reviews'],['1Y range',Math.min(...P.h).toFixed(2)+' – '+Math.max(...P.h).toFixed(2)],['Area average',wavg(AL,'r').toFixed(2)+' ★'],['Gap vs area',chg(P.r-wavg(AL,'r'))],['Platforms',plat],['Last 12 months',P.vol.reduce((a,b)=>a+b,0).toLocaleString('en-IN')+' new reviews']];
+ $('pStats').innerHTML=st.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
+ $('kH').textContent=`${S.l}: KPIs vs sector average`;
+ $('pK').innerHTML=S.k.map(f=>{const v=P.k[f[0]],a=kavg(D,f[0]),mx=Math.max(...D.map(p=>p.k[f[0]]))||1,ra=Math.round(a),good=f[3]===null||v===ra?null:(f[3]?v>ra:v<ra);
+  return `<div class="kpr"><div class="kpl"><b>${f[1]}</b><span class="mut">${f[4]}</span></div><div class="kpb"><div class="kbar"><i style="width:${v/mx*100}%;background:${good===null?'var(--acc)':good?'var(--up)':'var(--dn)'}"></i><em style="left:${a/mx*100}%" title="Sector average"></em></div><span class="nw"><b>${f[2](v)}</b> <span class="mut">avg ${fk(f,a)}</span></span></div></div>`}).join('')+'<p class="note" style="margin:10px 0 0 !important">Bar: this place. Tick: sector average. Green is better than average, red is worse.</p>';
+ $('pSay').innerHTML=`<div class="card"><span class="mut" style="font-size:13px">Most praised</span><h3 class="up" style="margin:4px 0 0">${esc(P.good)}</h3></div><div class="card"><span class="mut" style="font-size:13px">Top complaint</span><h3 class="dn" style="margin:4px 0 0">${esc(P.bad)}</h3></div>`;
+ let peers=BL.filter(p=>p.tk!==P.tk);let ph=`Similar places: ${P.a}, ${B[1]} reviews`;if(peers.length<3){peers=AL.filter(p=>p.tk!==P.tk);ph=`Other ${S.l.toLowerCase()} in ${P.a}`;}
+ peers=peers.sort((a,b)=>b.r-a.r).slice(0,6);$('peerH').textContent=ph;
+ $('pPeers').innerHTML=`<thead><tr><th>Name</th><th class="r">Rating</th><th class="r">3M</th><th class="r hs">12M</th><th class="r hs">Reviews</th></tr></thead><tbody>${peers.map(p=>`<tr><td><a class="pl" href="place.html#${p.tk}"><b>${esc(p.n)}</b></a><div class="mut" style="font-size:13px">${esc(p.c)}</div></td><td class="r nw"><b>${p.r.toFixed(2)}</b><div>${star(p.r)}</div></td><td class="r nw">${chg(p.t)}</td><td class="hs">${spark(p.h)}</td><td class="r hs">${p.v.toLocaleString('en-IN')}</td></tr>`).join('')}</tbody>`;
+ draw();scrollTo(0,0);
+}
+// chart: rating line + area average + volume bars
+const svg=$('svg'),fig=$('fig'),tip=$('tip');
+function draw(){
+ if(!P)return;const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
+ const AL=ALL.filter(p=>p.sec===P.sec&&p.a===P.a),n=N,h=P.h.slice(-n),vol=P.vol.slice(-n),mo=MONTHS.slice(-n);
+ const avg=h.map((_,i)=>{const j=12-n+i;return AL.reduce((a,p)=>a+p.h[j]*p.v,0)/AL.reduce((a,p)=>a+p.v,0)});
+ const narrow=W<520,L=narrow?34:44,R=Math.max(14,(W-60)/n*.3+6),T=12,VH=Math.round(H*.24),G=22,CH=H-T-VH-G-18;
+ const lo=Math.min(...h,...avg),hi=Math.max(...h,...avg),pad=Math.max(.05,(hi-lo)*.15),y0=lo-pad,y1=hi+pad;
+ const x=i=>L+(n===1?0:i*(W-L-R)/(n-1)),y=v=>T+CH-(v-y0)/(y1-y0)*CH,vm=Math.max(...vol)||1,bw=Math.max(4,(W-L-R)/n*.55);
+ const ticks=[0,1,2,3].map(i=>y0+(y1-y0)*i/3);
+ let o=ticks.map(t=>`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${t.toFixed(2)}</text>`).join('');
+ const vy=T+CH+G;
+ o+=vol.map((v,i)=>`<rect x="${x(i)-bw/2}" y="${vy+VH-v/vm*VH}" width="${bw}" height="${v/vm*VH}" rx="2" fill="light-dark(#cfd6df,#3a4350)"/>`).join('');
+ o+=`<polyline fill="none" stroke="var(--mut)" stroke-dasharray="4 4" stroke-width="1.4" points="${avg.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+ o+=`<path d="M${x(0)},${y(h[0])}${h.map((v,i)=>' L'+x(i)+','+y(v)).join('')} L${x(n-1)},${T+CH} L${x(0)},${T+CH}Z" fill="var(--acc)" opacity=".08"/>`;
+ o+=`<polyline fill="none" stroke="var(--acc)" stroke-width="2.4" stroke-linejoin="round" points="${h.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+ o+=`<circle cx="${x(n-1)}" cy="${y(h[n-1])}" r="4" fill="var(--acc)"/>`;
+ o+=mo.map((m,i)=>(narrow&&i%2&&i!==n-1)?'':`<text x="${x(i)}" y="${H-2}" text-anchor="${i===n-1?'end':i===0?'start':'middle'}" font-size="11" fill="var(--mut)">${narrow?m.slice(0,3):m}</text>`).join('');
+ o+=`<line id="cx" x1="0" x2="0" y1="${T}" y2="${vy+VH}" stroke="var(--ink)" stroke-width="1" opacity="0"/>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o;
+ const move=ev=>{const r=fig.getBoundingClientRect(),px=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;let i=Math.round((px-L)/((W-L-R)/(n-1)));i=Math.max(0,Math.min(n-1,i));
+  const c=svg.querySelector('#cx');c.setAttribute('x1',x(i));c.setAttribute('x2',x(i));c.setAttribute('opacity',.25);
+  tip.hidden=false;tip.innerHTML=`<b>${mo[i]}</b><div><span>Rating</span>${h[i].toFixed(2)}</div><div><span>Area avg</span>${avg[i].toFixed(2)}</div><div><span>New reviews</span>${vol[i]}</div>`;
+  const tw=tip.offsetWidth;tip.style.left=Math.min(W-tw,Math.max(0,x(i)-tw/2))+'px';tip.style.top='0px';};
+ fig.onmousemove=move;fig.ontouchstart=move;fig.ontouchmove=move;fig.onmouseleave=()=>{tip.hidden=true;const c=svg.querySelector('#cx');c&&c.setAttribute('opacity',0);};
+}
+document.querySelectorAll('#rng button').forEach(b=>b.onclick=()=>{N=+b.dataset.n;document.querySelectorAll('#rng button').forEach(x=>x.setAttribute('aria-selected',x===b));draw();});
+const ro=new ResizeObserver(draw);ro.observe(fig);
+addEventListener('hashchange',render);render();
+}
+</script>
+</body>
+</html>

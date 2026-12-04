@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market Index · Insivo Labs</title>
+<meta name="description" content="A free, stock-market style index of 150+ cafés and restaurants, ranked by verified rating.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="draftbar">Draft site · prices marked <span class="ph">placeholder</span> and all sample numbers are not final</div>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Insivo Labs home"><i><svg class="icm" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M8 26.5 21 19v62l-13-7.5z"/><path fill="currentColor" d="M29 14.4 50 2.3l42 24.2V39H62l-12 7v8l12 7h30v12.5L50 97.7 29 85.6z"/></svg></i><span class="lw"><b>INSIVO</b><small>LABS</small></span></a>
+  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><details class="dd"><summary class="on">Our products</summary><div class="ddm"><a href="automation.html"><b>Data & AI Automation</b><span>Pipelines, dashboards and AI workflows</span></a><a href="analytics.html"><b>Review Analytics</b><span>Weekly ratings, themes and fix plan</span></a><a href="market-index.html" aria-current="page"><b>Market Index</b><span>Free: 6 business types ranked</span></a><a href="reports.html"><b>Business Reports</b><span>Custom answers to your questions</span></a><a href="find.html"><b>Asli</b><span>For everyone: find places and read reviews</span></a></div></details><a href="index.html#contact">Contact</a><a class="btn sm" href="analytics.html#plans">Free month</a></nav>
+</div></header>
+<main>
+<div class="wrap"><div class="hero">
+  <div>
+    <p class="eyebrow">Market Index · free for everyone</p>
+    <h1>390 local businesses, one honest scoreboard.</h1>
+    <p class="lead">Verified ratings, review data and sector KPIs for six kinds of local business, from cafés and food stands to dentists and carpenters, free to browse. See who is rising, who is slipping, and what customers praise and complain about.</p>
+    <div class="ctas"><a class="btn" href="#list">Browse all places</a><a class="btn ghost" href="#areas">Area indices</a></div>
+  </div>
+  <div class="quote" aria-label="Index summary">
+      <div class="tick"><b>IVX-390</b> All tracked places · sample</div>
+      <h3 id="sumN">Market index</h3>
+      <div class="px"><strong id="sumR">–</strong><span id="sumC"></span></div>
+      <div class="srow" id="sumS"></div>
+      <div class="kv" style="margin-top:6px">
+        <div><span>Places</span><b id="sumP">–</b></div>
+        <div><span>Rising</span><b id="sumU">–</b></div>
+        <div><span>Verified reviews</span><b id="sumV">–</b></div>
+        <div><span>Top complaint</span><b id="sumB">–</b></div>
+      </div>
+    </div>
+</div></div>
+
+<section id="sectors"><div class="wrap">
+  <h2>Pick a business type</h2>
+  <p class="sub">Each type is scored on the KPIs that matter to its customers. Everything below changes with your choice.</p>
+  <div class="segs" role="tablist" id="secTabs"></div>
+  <div class="grid g4" id="kpiCards" style="margin-top:16px"></div>
+</div></section>
+
+<section id="areas"><div class="wrap">
+  <h2>Area indices</h2>
+  <p class="sub">The review-weighted average rating of every place in each area, with its 3-month move. Tap an area to filter the list.</p>
+  <div class="grid g4" id="areaCards"></div>
+</div></section>
+
+<section id="sizes"><div class="wrap">
+  <h2>Areas by size</h2>
+  <p class="sub">Places grouped by how many verified reviews they have, so a small shop is compared with other small shops. Each cell shows the number of places and their average rating. Tap a cell to see them.</p>
+  <div class="tblwrap"><table class="tbl bandt" id="bandT"></table></div>
+</div></section>
+
+<section id="movers"><div class="wrap">
+  <h2>Top movers, last 3 months</h2>
+  <div class="grid g2">
+    <div class="card"><h3 class="up">▲ Biggest gainers</h3><div id="gain"></div></div>
+    <div class="card"><h3 class="dn">▼ Biggest fallers</h3><div id="lose"></div></div>
+  </div>
+</div></section>
+
+<section id="list"><div class="wrap">
+  <h2>All places</h2>
+  <p class="sub">Tap a name for its 12-month chart and full profile. Tap a column heading to sort.</p>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search a name, type or complaint" aria-label="Search">
+    <select id="fa" aria-label="Area"><option value="">All areas</option></select>
+    <select id="fc" aria-label="Type"><option value="">All types</option></select>
+    <select id="fb" aria-label="Size"><option value="">All sizes</option></select>
+  </div>
+  <p class="count" id="cnt"></p>
+  <div class="tblwrap"><table class="tbl mkt" id="idx">
+    <thead></thead>
+    <tbody></tbody>
+  </table></div>
+  <div style="text-align:center;margin-top:14px"><button class="btn ghost" type="button" id="more">Show more</button></div>
+  <p class="note" style="margin-top:12px !important">Draft: all 390 businesses and their numbers are fictional sample data.</p>
+</div></section>
+
+<section id="score"><div class="wrap">
+  <h2>How a place is scored</h2>
+  <div class="grid g3"><div class="card"><h3>Rating = price</h3><p>The verified blended rating across Google, Zomato and Swiggy, to two decimals.</p></div><div class="card"><h3>Reviews = volume</h3><p>New reviews per month. A rising rating on falling volume means something different from one on rising volume.</p></div><div class="card"><h3>Change = momentum</h3><p>How the rating moved over the last 3 months, in green and red.</p></div></div>
+</div></section>
+
+<section id="own"><div class="wrap">
+  <div class="card" style="border:2px solid var(--acc);padding:26px">
+    <h2 style="font-size:clamp(22px,3.4vw,28px)">Own one of these places?</h2>
+    <p>The public index shows the headline numbers. Review Analytics adds your weekly trend, every review tagged by theme, your gap to the places above you, and a fix plan.</p>
+    <div class="ctas"><a class="btn" href="analytics.html#plans">Start a free month</a><a class="btn ghost" href="analytics.html">See Review Analytics</a></div>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Start your free month</h2>
+  <p class="sub" style="margin-left:auto;margin-right:auto">Send us your café or restaurant name and area. Your first report arrives within 2 days, and the first month of Basic is free.</p>
+  <div class="ctas">
+    <a class="btn" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%27d%20like%20the%20free%20month%20of%20Basic%20for%20my%20place">WhatsApp us</a>
+    <a class="btn ghost" href="tel:+91XXXXXXXXXX">Call +91 XXXXX XXXXX</a>
+  </div>
+</div></section>
+<script src="market-data.js"></script><script src="market-lib.js"></script>
+</main>
+<footer><div class="wrap">
+  <span class="fbrand"><i><svg class="icm" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M8 26.5 21 19v62l-13-7.5z"/><path fill="currentColor" d="M29 14.4 50 2.3l42 24.2V39H62l-12 7v8l12 7h30v12.5L50 97.7 29 85.6z"/></svg></i><span><b>Insivo Labs</b> · Research • AI • Solutions · Pune · © 2026</span></span>
+  <span><b>Our products:</b> <a href="automation.html">Data &amp; AI</a> · <a href="analytics.html">Review Analytics</a> · <a href="market-index.html">Market Index</a> · <a href="reports.html">Business Reports</a> · <a href="find.html">Asli</a></span>
+</div></footer>
+<script>
+{
+const IDX=[["Saffron Lane","SAFL",4.51,.09,58],["The Daily Grind","DGRN",4.44,.02,47],["Butter & Bloom","BTBL",4.38,-.04,33],["Mango Tree Kitchen","MNGT",4.35,.05,39],["Chai Point Corner","CHPC",4.33,-.01,72],["Copper Kettle Café","CPKT",4.32,.07,41],["Noodle Yard","NDLY",4.05,-.11,29],["Brick Oven Co.","BRKO",3.98,-.06,24]];
+const star=r=>`<span class="stars" style="--r:${r}" role="img" aria-label="${r.toFixed(1)} out of 5 stars">★★★★★</span>`;
+const fmt=c=>(c>=0?'▲ +':'▼ ')+c.toFixed(2);
+const tp=document.getElementById('tape');if(tp){const t=IDX.map(p=>`<span><b>${p[1]}</b>${p[2].toFixed(2)} <span class="${p[3]>=0?'up':'dn'}">${fmt(p[3])}</span></span>`).join('');tp.innerHTML=t+t;}
+document.addEventListener('click',e=>{document.querySelectorAll('.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false;});});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dd[open]').forEach(d=>d.open=false);});
+let sec='food',D=[],srt=['r',-1],page=1;const PER=25;
+BANDS.forEach(b=>$('fb').add(new Option(b[1]+' reviews',b[0])));
+$('secTabs').innerHTML=Object.entries(SEC).map(([k,v])=>`<button type="button" role="tab" data-s="${k}">${v.l} <span class="mut">${ALL.filter(p=>p.sec===k).length}</span></button>`).join('');
+document.querySelectorAll('#secTabs button').forEach(b=>b.onclick=()=>{setSec(b.dataset.s);history.replaceState(null,'','#'+SEC[b.dataset.s].hash);});
+let rank=new Map();
+const goList=()=>{page=1;draw();$('list').scrollIntoView({behavior:'smooth'});};
+function setSec(k){
+ sec=k;D=ALL.filter(p=>p.sec===k);const S=SEC[k];page=1;srt=['r',-1];
+ document.querySelectorAll('#secTabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===k));
+ rank=new Map([...D].sort((a,b)=>b.r-a.r||b.v-a.v).map((p,i)=>[p.tk,i+1]));
+ const R=wavg(D,'r'),C=wavg(D,'t');
+ $('sumN').textContent=`${S.l}: ${D.length} places`;$('sumR').textContent=R.toFixed(2);$('sumC').innerHTML=chg(C)+' 3M';$('sumS').innerHTML=star(R)+' <span class="mut">review-weighted average</span>';
+ $('sumP').textContent=D.length;$('sumU').textContent=`${D.filter(p=>p.t>0).length} of ${D.length}`;$('sumV').textContent=D.reduce((a,p)=>a+p.v,0).toLocaleString('en-IN');$('sumB').textContent=mode(D,'bad');
+ $('kpiCards').innerHTML=S.k.map(f=>`<div class="card"><span class="mut" style="font-size:13px">${f[1]} · sector average</span><strong style="font-size:30px;letter-spacing:-.02em">${fk(f,kavg(D,f[0]))}</strong><p style="margin:4px 0 0;font-size:14px">${f[4]}</p></div>`).join('')+(S.k.length<4?`<div class="card"><span class="mut" style="font-size:13px">Rating · sector average</span><strong style="font-size:30px;letter-spacing:-.02em">${R.toFixed(2)}</strong><p style="margin:4px 0 0;font-size:14px">Blended across Google, Zomato and Swiggy</p></div>`:'');
+ const AR=[...new Set(D.map(p=>p.a))].sort();
+ $('areaCards').innerHTML=AR.map(a=>{const L=D.filter(p=>p.a===a),r=wavg(L,'r'),c=wavg(L,'t'),f=S.k[0];return `<button class="card acard" type="button" data-a="${esc(a)}"><span class="mut" style="font-size:13px">${esc(a)} · ${L.length} places</span><strong>${r.toFixed(2)}</strong>${star(r)}<span style="font-size:14px;font-weight:700">${chg(c)} 3M</span><span class="mut" style="font-size:13px">${f[1]}: ${fk(f,kavg(L,f[0]))} · Top complaint: ${esc(mode(L,'bad'))}</span></button>`}).join('');
+ document.querySelectorAll('.acard').forEach(b=>b.onclick=()=>{$('fa').value=b.dataset.a;$('fb').value='';goList();});
+ // area x size band
+ const cell=(L,a,bk)=>L.length?`<button class="bcell" type="button" data-a="${esc(a)}" data-b="${bk}"><b>${L.length}</b><span>${wavg(L,'r').toFixed(2)} ★</span></button>`:'<span class="mut">–</span>';
+ $('bandT').innerHTML=`<thead><tr><th>Area</th>${BANDS.map(b=>`<th class="r">${b[1]}</th>`).join('')}<th class="r">All</th></tr></thead><tbody>${[...AR,''].map(a=>{const A=D.filter(p=>!a||p.a===a);return `<tr${a?'':' class="tot"'}><td><b>${a?esc(a):'All areas'}</b></td>${BANDS.map(b=>`<td class="r">${cell(A.filter(p=>band(p.v)[0]===b[0]),a,b[0])}</td>`).join('')}<td class="r">${cell(A,a,'')}</td></tr>`}).join('')}</tbody>`;
+ document.querySelectorAll('.bcell').forEach(b=>b.onclick=()=>{$('fa').value=b.dataset.a;$('fb').value=b.dataset.b;goList();});
+ const mv=L=>L.map(p=>`<a class="mvr" href="place.html#${p.tk}"><span><b>${esc(p.n)}</b> <span class="mut">${esc(p.a)}</span></span><span>${p.r.toFixed(2)} ${chg(p.t)}</span></a>`).join('');
+ const byT=[...D].sort((a,b)=>b.t-a.t);$('gain').innerHTML=mv(byT.slice(0,5));$('lose').innerHTML=mv(byT.slice(-5).reverse());
+ $('fa').length=1;$('fc').length=1;$('fb').value='';$('fc').options[0].textContent=`All ${S.type.toLowerCase()}s`;$('fc').setAttribute('aria-label',S.type);
+ AR.forEach(v=>$('fa').add(new Option(v,v)));[...new Set(D.map(p=>p.c))].sort().forEach(v=>$('fc').add(new Option(v,v)));
+ $('idx').tHead.innerHTML=`<tr><th class="r">#</th><th><button class="sortb" data-k="n">Name</button></th><th class="r"><button class="sortb" data-k="r">Rating</button></th><th class="r"><button class="sortb" data-k="t">3M</button></th><th class="r hs">12M</th>${S.k.map((f,i)=>`<th class="r hs2"><button class="sortb" data-k="k.${f[0]}">${f[1]}</button></th>`).join('')}<th class="r hs"><button class="sortb" data-k="v">Reviews</button></th><th class="hs2">Complaint</th></tr>`;
+ document.querySelectorAll('.sortb').forEach(b=>b.onclick=()=>{const k=b.dataset.k;srt=[k,srt[0]===k?-srt[1]:(k==='n'?1:-1)];draw();});
+ draw();
+}
+const val=(p,k)=>k.startsWith('k.')?p.k[k.slice(2)]:p[k];
+function draw(){
+ const S=SEC[sec],q=$('q').value.trim().toLowerCase(),fa=$('fa').value,fc=$('fc').value,fb=$('fb').value;
+ let L=D.filter(p=>(!fa||p.a===fa)&&(!fc||p.c===fc)&&(!fb||band(p.v)[0]===fb)&&(!q||(p.n+' '+p.c+' '+p.a+' '+p.good+' '+p.bad+' '+p.tk).toLowerCase().includes(q)));
+ const [k,d]=srt;L.sort((a,b)=>{const x=val(a,k),y=val(b,k);return typeof x==='string'?d*x.localeCompare(y):d*(x-y)});
+ const show=L.slice(0,page*PER);
+ $('cnt').textContent=`Showing ${show.length} of ${L.length} ${S.l.toLowerCase()}`+(fb?` with ${band(BANDS.find(b=>b[0]===fb)[2])[1]} reviews`:'')+(fa?` in ${fa}`:'');
+ $('idx').tBodies[0].innerHTML=show.map(p=>`<tr><td class="r mut">${rank.get(p.tk)}</td><td><a class="pl" href="place.html#${p.tk}"><b>${esc(p.n)}</b></a> <span class="mut" style="font-size:12px">${esc(p.tk)}</span><div class="mut" style="font-size:13px">${esc(p.c)} · ${esc(p.a)}</div></td><td class="r nw"><b>${p.r.toFixed(2)}</b><div>${star(p.r)}</div></td><td class="r nw">${chg(p.t)}</td><td class="hs">${spark(p.h)}</td>${S.k.map(f=>`<td class="r nw hs2">${f[2](p.k[f[0]])}</td>`).join('')}<td class="r hs">${p.v.toLocaleString('en-IN')}</td><td class="hs2 dn">${esc(p.bad)}</td></tr>`).join('')||'<tr><td colspan="10" class="mut">Nothing matches. Try another search.</td></tr>';
+ $('more').style.display=show.length<L.length?'':'none';$('more').textContent=`Show ${Math.min(PER,L.length-show.length)} more`;
+}
+['q','fa','fc','fb'].forEach(id=>$(id).addEventListener('input',()=>{page=1;draw();}));
+$('more').onclick=()=>{page++;draw();};
+const fromHash=()=>{const h=location.hash.slice(1);return Object.keys(SEC).find(k=>SEC[k].hash===h)||'food'};
+if(ALL.length)setSec(fromHash());
+}
+</script>
+</body>
+</html>

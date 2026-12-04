@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Place · Asli · Insivo Labs</title>
+<meta name="description" content="Verified rating, top and lowest reviews from Google, Zomato and Swiggy, and reviews from the Asli community.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="draftbar">Draft site · prices marked <span class="ph">placeholder</span> and all sample numbers are not final</div>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Insivo Labs home"><i><svg class="icm" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M8 26.5 21 19v62l-13-7.5z"/><path fill="currentColor" d="M29 14.4 50 2.3l42 24.2V39H62l-12 7v8l12 7h30v12.5L50 97.7 29 85.6z"/></svg></i><span class="lw"><b>INSIVO</b><small>LABS</small></span></a>
+  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><details class="dd"><summary class="on">Our products</summary><div class="ddm"><a href="automation.html"><b>Data & AI Automation</b><span>Pipelines, dashboards and AI workflows</span></a><a href="analytics.html"><b>Review Analytics</b><span>Weekly ratings, themes and fix plan</span></a><a href="market-index.html"><b>Market Index</b><span>Free: 6 business types ranked</span></a><a href="reports.html"><b>Business Reports</b><span>Custom answers to your questions</span></a><a href="find.html" aria-current="page"><b>Asli</b><span>For everyone: find places and read reviews</span></a></div></details><a href="index.html#contact">Contact</a><a class="btn sm" href="analytics.html#plans">Free month</a></nav>
+</div></header>
+
+<main>
+<div id="gmiss" class="wrap" hidden><h1 style="margin-top:30px">Place not found</h1><p class="lead">This link doesn't match a place on Asli. <a href="find.html">Browse Asli</a>.</p></div>
+<div id="gpg">
+<div class="gband" id="gBand"><div class="wrap">
+  <a class="back" href="find.html" style="color:#cfe9e3">← Asli</a>
+  <h1 id="gN"></h1>
+  <div class="rs big" id="gR"></div>
+  <div class="tags light" id="gT"></div>
+</div></div>
+<div class="wrap gcols">
+ <div>
+  <div class="actions"><button class="btn" type="button" id="gW">✎ Write a review</button><button class="btn ghost" type="button" id="gS">☆ Save</button><button class="btn ghost" type="button" id="gSh">↗ Share</button><span class="mut sm" id="gMsg" aria-live="polite"></span></div>
+
+  <section class="gsec2"><h2>Verified rating</h2>
+   <div class="card vr"><div class="vrl"><span class="vrk">Asli score</span><strong id="vR"></strong><div id="vS"></div><span class="mut sm" id="vC"></span><span class="vb" style="margin-top:6px">✓ Checked for fakes and duplicates</span></div>
+    <div class="vrm"><div class="mut sm" style="margin-bottom:6px">By platform</div><div id="vP"></div><div class="mut sm" style="margin:12px 0 6px">Star breakdown</div><div id="vD"></div></div></div>
+  </section>
+
+  <section class="gsec2"><h2>Highlights</h2><div class="grid g3" id="hl"></div></section>
+
+  <section class="gsec2" id="revs"><div class="rhead"><h2>Reviews</h2></div>
+   <div class="segs" role="tablist" id="srcT"></div>
+   <div id="revBody" style="margin-top:16px"></div>
+  </section>
+ </div>
+ <aside class="gside">
+  <div class="card"><h3>Been here?</h3><p>Share what you ordered and how it went. It helps your neighbours choose.</p><div class="picker mini" id="qPick"><button type="button" data-v="1" aria-label="Rate 1 stars">★</button><button type="button" data-v="2" aria-label="Rate 2 stars">★</button><button type="button" data-v="3" aria-label="Rate 3 stars">★</button><button type="button" data-v="4" aria-label="Rate 4 stars">★</button><button type="button" data-v="5" aria-label="Rate 5 stars">★</button></div><button class="btn" type="button" id="gW2" style="width:100%;margin-top:10px">Write a review</button></div>
+  <div class="card" id="info"></div>
+  <div class="card"><h3>For the owner</h3><p class="sm">See this place's 12-month chart, rank and KPIs in the Market Index.</p><a class="more" id="mLink" href="market-index.html">Market Index profile →</a></div>
+ </aside>
+</div>
+<div class="wrap"><section class="gsec2"><h2>People also viewed</h2><div class="hs-row" id="also"></div>
+ <div class="ctas" style="margin-top:10px"><button class="btn ghost sm" id="aP" type="button" aria-label="Previous">←</button><button class="btn ghost sm" id="aN" type="button" aria-label="Next">→</button></div></section></div>
+</div>
+<form class="askbar" id="askbar" action="chat.html" autocomplete="off" role="search" aria-label="Ask Asli">
+  <a class="askb" href="chat.html" aria-label="Open Asli chat"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+  <input name="q" id="askq" placeholder="Ask Asli: best dentist in NIBM, cheap vada pav…" aria-label="Ask Asli a question" enterkeyhint="send">
+  <button class="asks" type="submit" aria-label="Ask"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</form>
+<script>document.body.classList.add('has-ask');document.getElementById('askbar').addEventListener('submit',e=>{const v=document.getElementById('askq').value.trim();if(!v){e.preventDefault();location.href='chat.html';}});</script>
+<div class="modal" id="wm" hidden role="dialog" aria-modal="true" aria-labelledby="wmT">
+  <form class="mbox" id="wf" novalidate>
+    <div class="mhead"><h2 id="wmT" style="font-size:22px;margin:0">Write a review</h2><button type="button" class="x" id="wx" aria-label="Close">×</button></div>
+    <p class="mut" id="wmP" style="margin:4px 0 14px"></p>
+    <label class="lbl" for="wpl" id="wplL">Place</label><select id="wpl" class="inp"></select>
+    <div class="lbl">Your rating</div>
+    <div class="picker" id="pick" role="radiogroup" aria-label="Your rating"><button type="button" role="radio" aria-checked="false" data-v="1" aria-label="1 stars">★</button><button type="button" role="radio" aria-checked="false" data-v="2" aria-label="2 stars">★</button><button type="button" role="radio" aria-checked="false" data-v="3" aria-label="3 stars">★</button><button type="button" role="radio" aria-checked="false" data-v="4" aria-label="4 stars">★</button><button type="button" role="radio" aria-checked="false" data-v="5" aria-label="5 stars">★</button><span id="pickL" class="mut">Select your rating</span></div>
+    <label class="lbl" for="wt">Your review</label>
+    <textarea id="wt" class="inp" rows="5" placeholder="What did you order or buy? How was the service, price and wait? Be specific, it helps others."></textarea>
+    <div class="mut sm" id="wtc" style="text-align:right">0 / 30 characters minimum</div>
+    <label class="lbl" for="wn">Your name</label><input id="wn" class="inp" maxlength="40" placeholder="e.g. Priya S.">
+    <p class="err" id="we" hidden></p>
+    <div class="ctas" style="margin-top:14px"><button class="btn" type="submit">Post review</button><button class="btn ghost" type="button" id="wc">Cancel</button></div>
+    <p class="note" style="margin:12px 0 0 !important">Draft: reviews are saved in this browser only. Going live needs a database and review checks.</p>
+  </form>
+</div><script src="market-data.js"></script><script src="market-lib.js"></script><script src="guide-lib.js"></script>
+</main>
+<footer><div class="wrap">
+  <span class="fbrand"><i><svg class="icm" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M8 26.5 21 19v62l-13-7.5z"/><path fill="currentColor" d="M29 14.4 50 2.3l42 24.2V39H62l-12 7v8l12 7h30v12.5L50 97.7 29 85.6z"/></svg></i><span><b>Insivo Labs</b> · Research • AI • Solutions · Pune · © 2026</span></span>
+  <span><b>Our products:</b> <a href="automation.html">Data &amp; AI</a> · <a href="analytics.html">Review Analytics</a> · <a href="market-index.html">Market Index</a> · <a href="reports.html">Business Reports</a> · <a href="find.html">Asli</a></span>
+</div></footer>
+<script>
+{
+const IDX=[["Saffron Lane","SAFL",4.51,.09,58],["The Daily Grind","DGRN",4.44,.02,47],["Butter & Bloom","BTBL",4.38,-.04,33],["Mango Tree Kitchen","MNGT",4.35,.05,39],["Chai Point Corner","CHPC",4.33,-.01,72],["Copper Kettle Café","CPKT",4.32,.07,41],["Noodle Yard","NDLY",4.05,-.11,29],["Brick Oven Co.","BRKO",3.98,-.06,24]];
+const star=r=>`<span class="stars" style="--r:${r}" role="img" aria-label="${r.toFixed(1)} out of 5 stars">★★★★★</span>`;
+const fmt=c=>(c>=0?'▲ +':'▼ ')+c.toFixed(2);
+const tp=document.getElementById('tape');if(tp){const t=IDX.map(p=>`<span><b>${p[1]}</b>${p[2].toFixed(2)} <span class="${p[3]>=0?'up':'dn'}">${fmt(p[3])}</span></span>`).join('');tp.innerHTML=t+t;}
+document.addEventListener('click',e=>{document.querySelectorAll('.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false;});});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dd[open]').forEach(d=>d.open=false);});
+let P=null,src='all';
+const SHOW={google:5,zomato:2};const RPL=()=>G.platforms(P).filter(x=>SHOW[x[0]]);
+function render(){
+ const tk=decodeURIComponent(location.hash.slice(1));P=ALL.find(p=>p.tk===tk);
+ $('gmiss').hidden=!!P;$('gpg').hidden=!P;if(!P)return;
+ document.title=`${P.n} · Asli · Insivo Labs`;const S=SEC[P.sec],mine=G.forPlace(P.tk),PL=G.platforms(P);
+ $('gBand').style.setProperty('--h',G.hue(P.tk));
+ $('gN').textContent=P.n;
+ $('gR').innerHTML=`${G.ascore(P,1)}${star(P.r)}<span>(${(P.v+mine.length).toLocaleString('en-IN')} reviews)</span><span class="vb">✓ Verified</span>${G.plats(P)}`;
+ $('gT').innerHTML=[S.l,P.c,P.a,P.sec==='food'?`₹${P.two} for two`:''].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('');
+ $('vR').textContent=P.r.toFixed(2);$('vS').innerHTML=star(P.r);$('vC').textContent=`${G.platforms(P).map(x=>x[1]).join(', ').replace(/, ([^,]*)$/,' and $1')} combined, from ${P.v.toLocaleString('en-IN')} reviews`;
+ $('vP').innerHTML=PL.map(([k,l,r])=>`<div class="pbar"><span class="src ${k}">${l}</span><div class="kbar"><i style="width:${r/5*100}%;background:#f5a524"></i></div><b>${(+r).toFixed(1)}</b><span class="mut sm">${G.platCount(P,k).toLocaleString('en-IN')}</span></div>`).join('')+(mine.length?`<div class="pbar"><span class="src guide">Guide</span><div class="kbar"><i style="width:${mine.reduce((a,x)=>a+x.stars,0)/mine.length/5*100}%;background:#f5a524"></i></div><b>${(mine.reduce((a,x)=>a+x.stars,0)/mine.length).toFixed(1)}</b><span class="mut sm">${mine.length}</span></div>`:'');
+ const D=G.dist(P),mx=Math.max(...D);$('vD').innerHTML=[5,4,3,2,1].map(s=>`<div class="mixr"><span>${s} ★</span><div class="mixb"><i style="width:${D[s-1]/mx*100}%;background:${s>=4?'var(--up)':s===3?'#f5a524':'var(--dn)'}"></i></div><span>${D[s-1].toLocaleString('en-IN')}</span></div>`).join('');
+ const k=S.k.slice(0,1);
+ $('hl').innerHTML=`<div class="card"><span class="mut sm">Most praised</span><h3 class="up" style="margin:4px 0 0">${esc(P.good)}</h3></div><div class="card"><span class="mut sm">Top complaint</span><h3 class="dn" style="margin:4px 0 0">${esc(P.bad)}</h3></div>`+k.map(f=>`<div class="card"><span class="mut sm">${f[1]}</span><h3 style="margin:4px 0 0">${f[2](P.k[f[0]])} <span class="mut sm" style="font-weight:500">area avg ${fk(f,kavg(ALL.filter(p=>p.sec===P.sec&&p.a===P.a),f[0]))}</span></h3></div>`).join('');
+ const tabs=[['all','All sources'],...RPL().map(x=>[x[0],x[1]]),['guide','Asli reviews']];
+ $('srcT').innerHTML=tabs.map(([k,l])=>`<button type="button" role="tab" data-k="${k}">${l}${k==='guide'?` <span class="mut">${mine.length}</span>`:''}</button>`).join('');
+ document.querySelectorAll('#srcT button').forEach(b=>b.onclick=()=>{src=b.dataset.k;revs();});
+ if(!tabs.some(t=>t[0]===src))src='all';revs();
+ $('info').innerHTML=`<h3>Details</h3><dl class="dl"><dt>Type</dt><dd>${esc(P.c)}</dd><dt>Area</dt><dd>${esc(P.a)}, Pune</dd>${P.sec==='food'?`<dt>Price</dt><dd>₹${P.two} for two</dd>`:''}${S.k.slice(1,3).map(f=>`<dt>${f[1]}</dt><dd>${f[2](P.k[f[0]])}</dd>`).join('')}<dt>3-month trend</dt><dd>${chg(P.t)}</dd></dl><a class="more" href="https://www.google.com/maps/search/${encodeURIComponent(P.n+' '+P.a+' Pune')}">Get directions →</a>`;
+ $('mLink').href='place.html#'+P.tk;
+ const sv=JSON.parse(localStorage.getItem('ri_saved')||'[]');$('gS').textContent=sv.includes(P.tk)?'★ Saved':'☆ Save';
+ const also=ALL.filter(p=>p.sec===P.sec&&p.tk!==P.tk&&(p.a===P.a||p.c===P.c)).sort((a,b)=>b.r-a.r).slice(0,10);
+ $('also').innerHTML=also.map(p=>`<a class="alsoc" href="guide-place.html#${p.tk}">${G.cover(p,'wide')}<div style="padding:10px 12px"><b>${esc(p.n)}</b><div class="rs">${G.ascore(p)}${star(p.r)}<span class="mut sm">${p.v.toLocaleString('en-IN')}</span></div><span class="mut sm">${esc(p.c)} · ${esc(p.a)}</span></div></a>`).join('');
+ scrollTo(0,0);
+}
+function revs(){
+ document.querySelectorAll('#srcT button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===src));
+ const PL=G.platforms(P),mine=G.forPlace(P.tk);
+ const block=(k,l)=>{const R=G.reviews(P,k),n=SHOW[k];return `<div class="pblock"><div class="ph3"><span class="src ${k}">${l}</span><span class="mut sm">${(+PL.find(x=>x[0]===k)[2]).toFixed(1)} ★ · ${G.platCount(P,k).toLocaleString('en-IN')} reviews</span></div><div class="two"><div><h3 class="up">Top ${n} reviews</h3>${R.top.slice(0,n).map(x=>G.card(x,P.a)).join('')}</div><div><h3 class="dn">Lowest ${n} reviews</h3>${R.low.slice(0,n).map(x=>G.card(x,P.a)).join('')}</div></div></div>`};
+ const guide=()=>`<div class="pblock"><div class="ph3"><span class="src guide">Asli reviews</span><span class="mut sm">${mine.length} written here</span></div>${mine.length?`<div class="two one">${mine.map(x=>G.card(x,P.a)).join('')}</div>`:`<div class="card empty"><h3>No Asli reviews yet</h3><p>Be the first to review ${esc(P.n)}.</p><button class="btn" type="button" data-w>Write the first review</button></div>`}</div>`;
+ $('revBody').innerHTML=src==='all'?(mine.length?guide():'')+RPL().map(x=>block(x[0],x[1])).join(''):src==='guide'?guide():block(src,G.SRC[src]);
+ document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>openW(P.tk));
+ const H=JSON.parse(localStorage.getItem('ri_help')||'[]');
+ document.querySelectorAll('.hb').forEach(b=>{if(H.includes(b.dataset.h)){b.classList.add('on');b.querySelector('span').textContent=+b.querySelector('span').textContent+1;}
+  b.onclick=()=>{const H2=JSON.parse(localStorage.getItem('ri_help')||'[]'),i=H2.indexOf(b.dataset.h),sp=b.querySelector('span');if(i<0){H2.push(b.dataset.h);b.classList.add('on');sp.textContent=+sp.textContent+1;}else{H2.splice(i,1);b.classList.remove('on');sp.textContent=+sp.textContent-1;}try{localStorage.setItem('ri_help',JSON.stringify(H2))}catch(_){}}});
+}
+$('gW').onclick=()=>openW(P.tk);$('gW2').onclick=()=>openW(P.tk);
+document.querySelectorAll('#qPick button').forEach(b=>b.onclick=()=>{openW(P.tk);wv=+b.dataset.v;setPick(wv);});
+$('gS').onclick=()=>{let sv=[];try{sv=JSON.parse(localStorage.getItem('ri_saved')||'[]')}catch(_){}const i=sv.indexOf(P.tk);i<0?sv.push(P.tk):sv.splice(i,1);try{localStorage.setItem('ri_saved',JSON.stringify(sv))}catch(_){}$('gS').textContent=i<0?'★ Saved':'☆ Save';$('gMsg').textContent=i<0?'Saved on this device':'';};
+$('gSh').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('gMsg').textContent='Link copied';}catch(_){$('gMsg').textContent='Copy the address bar to share';}};
+$('aP').onclick=()=>$('also').scrollBy({left:-$('also').clientWidth*.8,behavior:'smooth'});$('aN').onclick=()=>$('also').scrollBy({left:$('also').clientWidth*.8,behavior:'smooth'});
+const onReview=tk=>{src='guide';render();setTimeout(()=>$('revs').scrollIntoView({behavior:'smooth'}),50);};
+let wv=0,wTk=null;
+const openW=tk=>{wTk=tk||null;const sel=$('wpl');if(!sel.options.length)ALL.slice().sort((a,b)=>a.n.localeCompare(b.n)).forEach(p=>sel.add(new Option(`${p.n} · ${p.a}`,p.tk)));
+ sel.hidden=!!tk;$('wplL').hidden=!!tk;if(tk)sel.value=tk;const P=ALL.find(p=>p.tk===(tk||sel.value));$('wmP').textContent=tk&&P?`${P.n} · ${P.a}`:'Pick the place you visited.';
+ wv=0;setPick(0);$('wt').value='';$('wn').value=localStorage.getItem('ri_name')||'';$('we').hidden=true;$('wtc').textContent='0 / 30 characters minimum';$('wm').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('pick').querySelector('button').focus(),30);};
+const closeW=()=>{$('wm').hidden=true;document.body.style.overflow='';};
+const setPick=v=>{document.querySelectorAll('#pick button').forEach(b=>{const on=+b.dataset.v<=v;b.classList.toggle('on',on);b.setAttribute('aria-checked',+b.dataset.v===wv)});$('pickL').textContent=v?G.LABEL[v]:'Select your rating';};
+document.querySelectorAll('#pick button').forEach(b=>{b.onmouseenter=()=>setPick(+b.dataset.v);b.onclick=()=>{wv=+b.dataset.v;setPick(wv);};});
+$('pick').onmouseleave=()=>setPick(wv);
+$('pick').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){wv=Math.max(1,Math.min(5,wv+(e.key==='ArrowRight'?1:-1)));setPick(wv);$('pick').children[wv-1].focus();e.preventDefault();}};
+$('wt').oninput=()=>{const n=$('wt').value.trim().length;$('wtc').textContent=n>=30?`${n} characters`:`${n} / 30 characters minimum`;};
+$('wx').onclick=closeW;$('wc').onclick=closeW;$('wm').onclick=e=>{if(e.target===$('wm'))closeW();};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('wm').hidden)closeW();});
+$('wf').onsubmit=e=>{e.preventDefault();const t=$('wt').value.trim(),n=$('wn').value.trim(),tk=wTk||$('wpl').value;
+ const err=!wv?'Please choose a star rating.':t.length<30?'Please write at least 30 characters.':!n?'Please add your name.':'';
+ if(err){$('we').textContent=err;$('we').hidden=false;return;}
+ const L=G.mine();L.unshift({tk,stars:wv,text:t,name:n,date:new Date().toISOString(),helpful:0});
+ if(!G.saveMine(L)){$('we').textContent='Could not save on this device.';$('we').hidden=false;return;}
+ try{localStorage.setItem('ri_name',n)}catch(_){}
+ closeW();if(typeof onReview==='function')onReview(tk);};
+addEventListener('hashchange',render);render();
+}
+</script>
+</body>
+</html>

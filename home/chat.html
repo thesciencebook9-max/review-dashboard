@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Asli · Ask about verified places in Pune</title>
+<meta name="description" content="Ask Asli about cafés, food stands, medical stores, grocery shops, dentists and carpenters in Pune. Answers come from verified reviews.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="asli.css">
+</head>
+<body class="ax">
+<div class="ax-shell" id="shell">
+<aside class="ax-side" id="side" aria-label="Chats">
+  <div class="ax-sh">
+    <a class="ax-logo" href="chat.html" aria-label="New Asli chat"><span class="ax-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#0f766e" d="M20 2.5l3.6 2.7 4.4-.6 1.7 4.1 4.1 1.7-.6 4.4 2.7 3.6-2.7 3.6.6 4.4-4.1 1.7-1.7 4.1-4.4-.6L20 37.5l-3.6-2.7-4.4.6-1.7-4.1-4.1-1.7.6-4.4L2.5 20l2.7-3.6-.6-4.4 4.1-1.7 1.7-4.1 4.4.6z"/><path d="M13.2 20.4l4.6 4.6 9.2-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>asli</a>
+    <button class="ax-ib ax-close" id="sideX" type="button" aria-label="Close sidebar">✕</button>
+  </div>
+  <button class="ax-new" id="newC" type="button"><span aria-hidden="true">＋</span> New chat</button>
+  <nav class="ax-links">
+    <a href="find.html"><span aria-hidden="true">←</span> Back to Asli</a>
+    <a href="find.html"><span aria-hidden="true">▦</span> Browse the directory</a>
+    <a href="find.html#recent"><span aria-hidden="true">✎</span> Write a review</a>
+    <a href="find.html#add"><span aria-hidden="true">＋</span> Add a place, earn ₹50</a>
+    <a href="market-index.html"><span aria-hidden="true">↗</span> Market Index</a>
+  </nav>
+  <div class="ax-hl">Recent chats</div>
+  <ol class="ax-hist" id="hist"></ol>
+  <div class="ax-foot">
+    <div class="ax-plus"><b>Asli Plus</b><span>Unlimited saved chats and alerts when a place you like slips. 14 days free, then ₹49/month <span class="ph">placeholder</span></span></div>
+    <a class="ax-back" href="index.html">← Insivo Labs website</a>
+  </div>
+</aside>
+<div class="ax-scrim" id="scrim" hidden></div>
+<main class="ax-main">
+  <header class="ax-top">
+    <button class="ax-ib ax-menu" id="menu" type="button" aria-label="Open sidebar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 8h16M4 15h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <span class="ax-tt" id="title">Asli</span>
+    <span class="ax-eng" id="eng"></span><span class="ax-draft">Draft · sample data</span>
+    <button class="ax-ib ax-mnew" id="newC2" type="button" aria-label="New chat"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20h8M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </header>
+  <div class="ax-scroll" id="scroll">
+    <div class="ax-empty" id="empty">
+      <div class="ax-hero-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#0f766e" d="M20 2.5l3.6 2.7 4.4-.6 1.7 4.1 4.1 1.7-.6 4.4 2.7 3.6-2.7 3.6.6 4.4-4.1 1.7-1.7 4.1-4.4-.6L20 37.5l-3.6-2.7-4.4.6-1.7-4.1-4.1-1.7.6-4.4L2.5 20l2.7-3.6-.6-4.4 4.1-1.7 1.7-4.1 4.4.6z"/><path d="M13.2 20.4l4.6 4.6 9.2-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h1 id="greet">Namaste</h1>
+      <p class="ax-sr">I answer from <b id="cnt"></b> verified places in Pune.</p>
+    </div>
+    <div class="ax-thread" id="thread" aria-live="polite"></div>
+  </div>
+  <div class="ax-dock" id="dock">
+    <div class="ax-sheet" id="sheet" hidden>
+      <div class="ax-shh">Try asking</div>
+      <div class="ax-sugs" id="sugs"></div>
+      <div class="ax-shl"><a href="find.html">▦ Browse the directory</a><a href="find.html#recent">✎ Write a review</a><a href="find.html#add">＋ Add a place, earn ₹50</a></div>
+    </div>
+    <form class="ax-comp" id="form" autocomplete="off">
+      <button class="ax-cb" id="plus" type="button" aria-label="Ideas and more" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <textarea id="inp" rows="1" placeholder="Ask Asli about any place" aria-label="Message Asli"></textarea>
+      <button class="ax-cb" id="mic" type="button" aria-label="Speak your question" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button class="ax-send" id="send" type="submit" aria-label="Send" disabled><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </form>
+    <p class="ax-note">Asli answers from its verified listings and can make mistakes. In this draft every place is sample data.</p>
+  </div>
+</main>
+</div>
+<script src="market-data.js"></script><script src="market-lib.js"></script><script src="guide-lib.js"></script><script src="asli-bot.js"></script><script src="asli-ai.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const KEY='asli_chats';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(_){return []}};
+const save=L=>{try{localStorage.setItem(KEY,JSON.stringify(L.slice(0,30)))}catch(_){}};
+let chats=load().map(c=>c.h?c:{...c,h:(c.m||[]).flatMap(t=>{let a;try{a=BOT.answer(t)}catch(_){a={t:''}}return [{role:'user',content:t},{role:'assistant',content:'',html:a.t+(a.h?`<div class="ax-x">${a.h}</div>`:'')}]})}),cur=null,busy=false;
+const SUGS=[['Best dentist in NIBM','top rated, near you'],['Cheap vada pav in Wanowrie','budget street food'],['Which pharmacy delivers fastest?','ranked by delivery time'],['Carpenter who keeps to the quote','honest estimates'],['Cafés under ₹500 for two','for a date or friends'],['Which places are rising?','getting better lately']];
+$('cnt').textContent=ALL.length;
+$('sugs').innerHTML=SUGS.map(([a,b])=>`<button type="button" class="ax-sug"><b>${esc(a)}</b><span>${esc(b)}</span></button>`).join('');
+$('sugs').querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.querySelector('b').textContent));
+const inp=$('inp'),send=$('send');
+const grow=()=>{inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,200)+'px';send.disabled=!inp.value.trim()||busy;};
+inp.addEventListener('input',grow);
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('form').requestSubmit();}});
+$('form').onsubmit=e=>{e.preventDefault();const v=inp.value;if(!v.trim()||busy)return;inp.value='';grow();ask(v);};
+const scroll=$('scroll'),thread=$('thread');
+const nearBottom=()=>scroll.scrollHeight-scroll.scrollTop-scroll.clientHeight<120;
+const toBottom=()=>{scroll.scrollTop=scroll.scrollHeight;};
+function setMode(){const has=cur&&cur.h.length;document.body.classList.toggle('ax-has',!!has);$('title').textContent=has?cur.title:'Asli';}
+function userEl(t){const d=document.createElement('div');d.className='ax-msg ax-u';d.innerHTML=`<div class="ax-ub">${esc(t)}</div>`;thread.appendChild(d);return d;}
+function botEl(){const d=document.createElement('div');d.className='ax-msg ax-b';d.innerHTML='<span class="ax-av" aria-hidden="true">a</span><div class="ax-bc"><div class="ax-bt"><span class="dots" aria-label="Asli is typing"><i></i><i></i><i></i></span></div></div>';thread.appendChild(d);return d;}
+function fill(d,a,anim){
+ const bc=d.querySelector('.ax-bc'),bt=bc.querySelector('.ax-bt');bt.innerHTML=a.t;
+ const extra=a.h?`<div class="ax-x">${a.h}</div>`:'';
+ const acts=`<div class="ax-acts"><button type="button" class="ax-act" data-a="copy" aria-label="Copy answer">⧉ Copy</button><button type="button" class="ax-act" data-a="up" aria-label="Good answer">👍</button><button type="button" class="ax-act" data-a="down" aria-label="Bad answer">👎</button></div>`;
+ const done=()=>{bc.insertAdjacentHTML('beforeend',extra+acts);bc.querySelectorAll('.ax-act').forEach(b=>b.onclick=()=>{if(b.dataset.a==='copy'){navigator.clipboard?.writeText(bt.innerText).then(()=>{b.textContent='✓ Copied';setTimeout(()=>b.textContent='⧉ Copy',1400)}).catch(()=>{});}else{bc.querySelectorAll('[data-a=up],[data-a=down]').forEach(x=>x.classList.toggle('on',x===b));}});if(stick)toBottom();};
+ let stick=true;
+ if(!anim||RM){done();return Promise.resolve();}
+ // stream the text word by word
+ const nodes=[],w=document.createTreeWalker(bt,NodeFilter.SHOW_TEXT);while(w.nextNode())nodes.push([w.currentNode,w.currentNode.textContent]);
+ nodes.forEach(([n])=>n.textContent='');
+ const words=nodes.map(([n,t])=>[n,t.split(/(?<=\s)/)]);const total=words.reduce((s,x)=>s+x[1].length,0),step=Math.max(1,Math.ceil(total/70));
+ bt.classList.add('ax-streaming');
+ return new Promise(res=>{let i=0,j=0;const tick=()=>{stick=nearBottom();for(let k=0;k<step&&i<words.length;k++){const [n,ws]=words[i];n.textContent+=ws[j++];if(j>=ws.length){i++;j=0;}}if(stick)toBottom();if(i<words.length)setTimeout(tick,22);else{bt.classList.remove('ax-streaming');done();res();}};tick();});
+}
+function answer(t){try{return BOT.answer(t)}catch(e){return {t:'hmm i didn’t get that one tbh. try something like “best café in Wanowrie”?'}}}
+let MODE='rules';const RAW=new Map();
+const badge=()=>{const e=$('eng');e.textContent=MODE==='rules'?'Quick answers':'Powered by Claude';e.classList.toggle('on',MODE!=='rules');};
+AI.mode().then(m=>{MODE=m;badge();});badge();
+const acts='<div class="ax-acts"><button type="button" class="ax-act" data-a="copy" aria-label="Copy answer">⧉ Copy</button><button type="button" class="ax-act" data-a="up" aria-label="Good answer">👍</button><button type="button" class="ax-act" data-a="down" aria-label="Bad answer">👎</button></div>';
+const wire=bc=>{const bt=bc.querySelector('.ax-bt');bc.querySelectorAll('.ax-act').forEach(b=>b.onclick=()=>{if(b.dataset.a==='copy'){navigator.clipboard?.writeText(bt.innerText).then(()=>{b.textContent='✓ Copied';setTimeout(()=>b.textContent='⧉ Copy',1400)}).catch(()=>{});}else{bc.querySelectorAll('[data-a=up],[data-a=down]').forEach(x=>x.classList.toggle('on',x===b));}});};
+const cardsHtml=L=>L.length?`<div class="ax-x"><div class="bcs">${L.map(BOT.card).join('')}</div></div>`:'';
+function aiFill(d,text,tks){const bc=d.querySelector('.ax-bc');bc.querySelector('.ax-bt').innerHTML=AI.md(text);const L=(tks||[]).map(t=>ALL.find(p=>p.tk===t)).filter(Boolean);bc.insertAdjacentHTML('beforeend',cardsHtml(L)+acts);wire(bc);}
+const plain=h=>{const x=document.createElement('div');x.innerHTML=h;return x.innerText.trim();};
+const typeOut=(bt,text)=>new Promise(res=>{if(RM){bt.innerHTML=AI.md(text);return res();}let n=0;const step=Math.max(4,Math.ceil(text.length/60));bt.classList.add('ax-streaming');const tick=()=>{const st=nearBottom();n=Math.min(text.length,n+step);bt.innerHTML=AI.md(text.slice(0,n));if(st)toBottom();if(n<text.length)setTimeout(tick,18);else{bt.classList.remove('ax-streaming');res();}};tick();});
+async function ruleReply(d,t,note){await new Promise(r=>setTimeout(r,RM?0:450));const a=answer(t),html=(note?`<p class="mut sm">${note}</p>`:'')+a.t;await fill(d,{t:html,h:a.h},true);return {role:'assistant',content:plain(a.t),html:html+(a.h?`<div class="ax-x">${a.h}</div>`:'')};}
+async function ask(t){t=t.trim();if(!t||busy)return;busy=true;grow();
+ if(!cur){cur={id:Date.now().toString(36),title:t.length>40?t.slice(0,38)+'…':t,h:[]};chats.unshift(cur);}
+ else{chats=[cur,...chats.filter(c=>c!==cur)];}
+ cur.h.push({role:'user',content:t});save(chats);renderHist();setMode();
+ userEl(t);const d=botEl();toBottom();let rec;
+ if(MODE==='rules')rec=await ruleReply(d,t);
+ else{
+  const bt=d.querySelector('.ax-bt');let got=false;
+  const raw=RAW.get(cur.id)||cur.h.slice(0,-1).map(m=>m.role==='user'?{role:'user',content:m.content}:{role:'assistant',content:[{type:'text',text:m.content||' '}]});raw.push({role:'user',content:t});
+  try{
+   const r=await AI.ask(cur.h.map(m=>({role:m.role,content:m.content||' '})),raw,{
+    onTool:n=>{if(!got){bt.innerHTML=`<span class="ax-tool"><span class="dots"><i></i><i></i><i></i></span> ${AI.STATUS[n]||'Working'}…</span>`;}},
+    onText:x=>{if(!x||x==='Thinking...')return;got=true;const st=nearBottom();bt.innerHTML=AI.md(x);bt.classList.add('ax-streaming');if(st)toBottom();}});
+   bt.classList.remove('ax-streaming');
+   const text=(r.text||'').trim()||'umm couldn’t find anything for that. try asking another way?';
+   if(MODE==='api')await typeOut(bt,text);else bt.innerHTML=AI.md(text);
+   if(MODE==='api')RAW.set(cur.id,r.raw);
+   const tks=AI.cards(text).map(p=>p.tk);const bc=d.querySelector('.ax-bc');bc.insertAdjacentHTML('beforeend',cardsHtml(tks.map(k=>ALL.find(p=>p.tk===k)))+acts);wire(bc);
+   rec={role:'assistant',content:text,cards:tks};
+  }catch(e){
+   bt.classList.remove('ax-streaming');
+   if(e&&e.code==='not_granted'){MODE=ASLI_API?'api':'rules';badge();}
+   rec=await ruleReply(d,t,e&&e.code==='rate_limited'?'okayy it’s a bit busy rn, so here’s a quick one straight from the listings:':'ugh couldn’t connect properly just now, so here’s a quick one straight from the listings:');
+  }
+ }
+ cur.h.push(rec);save(chats);if(nearBottom())toBottom();busy=false;grow();if(matchMedia('(pointer:fine)').matches)inp.focus();}
+function openChat(c){cur=c;thread.innerHTML='';(c?c.h:[]).forEach(m=>{if(m.role==='user')userEl(m.content);else{const d=botEl();if(m.html){const bc=d.querySelector('.ax-bc');bc.querySelector('.ax-bt').innerHTML=m.html;bc.insertAdjacentHTML('beforeend',acts);wire(bc);}else aiFill(d,m.content,m.cards);}});setMode();renderHist();closeSide();requestAnimationFrame(toBottom);if(matchMedia('(pointer:fine)').matches)inp.focus();}
+function renderHist(){
+ $('hist').innerHTML=chats.length?chats.map((c,i)=>`<li><button type="button" class="ax-h${c===cur?' on':''}" data-i="${i}">${esc(c.title)}</button><button type="button" class="ax-del" data-d="${i}" aria-label="Delete chat ${esc(c.title)}">✕</button></li>`).join(''):'<li class="ax-hnone">Your chats will appear here.</li>';
+ $('hist').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openChat(chats[+b.dataset.i]));
+ $('hist').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const c=chats[+b.dataset.d];chats=chats.filter(x=>x!==c);save(chats);if(c===cur)openChat(null);else renderHist();});
+}
+const newChat=()=>{if(!busy)openChat(null);};
+$('newC').onclick=newChat;$('newC2').onclick=newChat;
+const openSide=()=>{document.body.classList.add('ax-open');$('scrim').hidden=false;};
+function closeSide(){document.body.classList.remove('ax-open');$('scrim').hidden=true;}
+$('menu').onclick=openSide;$('sideX').onclick=closeSide;$('scrim').onclick=closeSide;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSide();});
+renderHist();setMode();
+{const h=new Date().getHours();$('greet').textContent=h>=5&&h<12?'Good morning, Pune':h>=12&&h<17?'Good afternoon, Pune':h>=17&&h<22?'Good evening, Pune':'Still up? Ask away';}
+const sheet=$('sheet'),plus=$('plus');
+const setSheet=o=>{sheet.hidden=!o;plus.setAttribute('aria-expanded',o);plus.classList.toggle('on',o);};
+plus.onclick=e=>{e.stopPropagation();setSheet(sheet.hidden);};
+document.addEventListener('click',e=>{if(!sheet.hidden&&!sheet.contains(e.target))setSheet(false);});
+addEventListener('keydown',e=>{if(e.key==='Escape')setSheet(false);});
+$('sugs').addEventListener('click',()=>setSheet(false));
+{const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$('mic');if(SR){mic.hidden=false;let rec=null;
+ mic.onclick=()=>{if(rec){rec.stop();return;}rec=new SR();rec.lang='en-IN';rec.interimResults=true;const base=inp.value;
+  rec.onresult=e=>{inp.value=(base?base+' ':'')+[...e.results].map(r=>r[0].transcript).join('');grow();};
+  rec.onend=()=>{rec=null;mic.classList.remove('on');inp.focus();};rec.onerror=()=>{};mic.classList.add('on');rec.start();};}}
+const q=new URLSearchParams(location.search).get('q');if(q){history.replaceState(null,'',location.pathname);AI.mode().then(m=>{MODE=m;badge();ask(q);});}
+}
+</script>
+</body>
+</html>

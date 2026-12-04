@@ -1,0 +1,8 @@
+name = "asli"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Sites allowed to call this Worker, comma separated
+ALLOWED_ORIGINS = "https://thesciencebook9-max.github.io"

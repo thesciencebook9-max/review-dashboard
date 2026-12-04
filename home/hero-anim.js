@@ -227,6 +227,7 @@
   }
   /* ---------- 8. Constellation ---------- */
   function constellation() {
+    var gUntil = 0;
     var W, H, pa, nodes = [], links = [], sc = 1, baseW = 60, D = 70, fl = [];
     return {
       resize: function (w, h) {
@@ -269,26 +270,25 @@
         }
         /* focus lines, point and linked dots in black, with random white glitch flickers
            lasting one frame (the shortest a screen can show, about 10 to 16 ms) */
-        var gR = Math.random(), gAll = fl.length && gR < 0.03, gShift = !gAll && gR < 0.07 ? (Math.random() - 0.5) * 14 : 0, gSlice = gR > 0.95;
+        var NOW = performance.now(), gR = Math.random();
+        if (fl.length && gR < 0.004) gUntil = NOW + 500;            /* whole cluster turns white for 0.5 s */
+        var gAll = NOW < gUntil, gShift = !gAll && gR > 0.97 ? (Math.random() - 0.5) * 14 : 0, gSlice = gR > 0.993;
         var GX = ptr.x + gShift;
         ctx.lineWidth = 1.4;
         for (i = 0; i < fl.length; i++) {
-          var wl = gAll || Math.random() < 0.03; fl[i].w = gAll || Math.random() < 0.05;
+          var na = fl[i].a;
+          if (Math.random() < 0.004) na.lw = NOW + 500;              /* a line turns white for 0.5 s */
+          if (Math.random() < 0.006) { na.wu = NOW + 500; na.bar = Math.random() < 0.4; } /* a dot turns white for 0.5 s */
+          var wl = gAll || NOW < (na.lw || 0);
           ctx.strokeStyle = wl ? "#fff" : "#111"; ctx.globalAlpha = wl ? 1 : 0.35 + 0.55 * fl[i].f;
-          ctx.beginPath(); ctx.moveTo(GX, ptr.y); ctx.lineTo(fl[i].a.x + gShift, fl[i].a.y); ctx.stroke();
-        }
-        ctx.globalAlpha = 0.95;
-        for (var b = 0; b < NB; b++) {
-          ctx.fillStyle = bcol[b]; ctx.beginPath();
-          for (i = 0; i < nodes.length; i++) { var p = nodes[i]; if (p.b !== b || p.a < 0.1) continue; var r = p.r * p.a; ctx.moveTo(p.x + r, p.y); ctx.arc(p.x, p.y, r, 0, 6.283); }
-          ctx.fill();
+          ctx.beginPath(); ctx.moveTo(GX, ptr.y); ctx.lineTo(na.x + gShift, na.y); ctx.stroke();
         }
         for (i = 0; i < fl.length; i++) {
           var fa = fl[i].a, fr2 = fa.r * fa.a; if (fa.a < 0.1) continue;
-          var ox = gShift + (gSlice && (fa.y | 0) % 3 === 0 ? (Math.random() - 0.5) * 18 : 0);
-          ctx.globalAlpha = 1; ctx.fillStyle = fl[i].w ? "#fff" : "#111";
-          if (fl[i].w && Math.random() < 0.5) { ctx.fillRect(fa.x + ox - fr2 * 1.6, fa.y - fr2 * 0.5, fr2 * 3.2, fr2); }
-          else { ctx.beginPath(); ctx.arc(fa.x + ox, fa.y, fr2, 0, 6.283); ctx.fill(); }
+          var ox = gShift + (gSlice && (fa.y | 0) % 3 === 0 ? (Math.random() - 0.5) * 18 : 0), wd = gAll || NOW < (fa.wu || 0);
+          ctx.globalAlpha = 1; ctx.fillStyle = wd ? "#fff" : "#111"; ctx.strokeStyle = "#111"; ctx.lineWidth = 1;
+          if (wd && fa.bar && !gAll) { ctx.fillRect(fa.x + ox - fr2 * 1.6, fa.y - fr2 * 0.5, fr2 * 3.2, fr2); ctx.strokeRect(fa.x + ox - fr2 * 1.6, fa.y - fr2 * 0.5, fr2 * 3.2, fr2); }
+          else { ctx.beginPath(); ctx.arc(fa.x + ox, fa.y, fr2, 0, 6.283); ctx.fill(); if (wd) ctx.stroke(); }
         }
         if (ptr.x > -1000) { ctx.globalAlpha = 0.9; ctx.fillStyle = gAll ? "#fff" : "#111"; ctx.beginPath(); ctx.arc(GX, ptr.y, 4, 0, 6.283); ctx.fill(); ctx.globalAlpha = 0.25; ctx.beginPath(); ctx.arc(GX, ptr.y, 12, 0, 6.283); ctx.fill(); }
         ctx.globalAlpha = 1;

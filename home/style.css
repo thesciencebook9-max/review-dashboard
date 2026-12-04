@@ -468,3 +468,4 @@ body.has-ask{padding-bottom:96px}
  .netband>.axstage{position:relative;height:clamp(380px,100vw,480px);order:2}
  .netcap{padding-top:28px}
 }
+.herobg,.netband{touch-action:pan-y;-webkit-tap-highlight-color:transparent}

@@ -2,7 +2,7 @@
    (from Oscar's chosen animation gallery, options 6 and 8), drawn larger. */
 (function () {
   var TOUCH = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
-  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var reduce = false; /* always animate, as in the gallery Oscar picked from */
   var SIZE = 1.45; /* bigger than the gallery version */
   var STOPS = [[0, 214, 69, 122], [0.4, 234, 98, 80], [0.72, 242, 150, 58], [1, 246, 207, 63]];
   function rgbAt(t) {
@@ -206,11 +206,11 @@
     area.addEventListener("pointermove", function (e) { if (e.pointerType === "touch") return; setPtr(e.clientX, e.clientY); });
     area.addEventListener("pointerleave", function (e) { if (e.pointerType === "touch") return; ptr.x = ptr.y = -9999; });
     function onTouch(e) { var t = e.touches[0]; if (t) setPtr(t.clientX, t.clientY); }
-    stage.addEventListener("touchstart", onTouch, { passive: true });
-    stage.addEventListener("touchmove", onTouch, { passive: true });
+    area.addEventListener("touchstart", onTouch, { passive: true });
+    area.addEventListener("touchmove", onTouch, { passive: true });
     function endTouch() { ptr.x = ptr.y = -9999; }
-    stage.addEventListener("touchend", endTouch, { passive: true });
-    stage.addEventListener("touchcancel", endTouch, { passive: true });
+    area.addEventListener("touchend", endTouch, { passive: true });
+    area.addEventListener("touchcancel", endTouch, { passive: true });
     document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; visible ? start() : stop(); }).observe(stage);
     else { visible = true; }

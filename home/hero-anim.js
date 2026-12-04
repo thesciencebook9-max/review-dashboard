@@ -36,8 +36,9 @@
   // The ribbon path used by the triangle flow and the data streams.
   var P_NARROW = [[-0.06, 0.97], [0.58, 0.98], [0.30, 0.02], [0.86, 0.05]]; /* phone: S-curve that uses the full panel height and ends inside the frame */
   var P_WIDE = [[-0.06, 0.96], [0.40, 1.10], [1.00, 0.98], [0.88, -0.02]];
-  function makePath(W) {
+  function makePath(W, flip) {
     var wide = W >= 760, P = wide ? P_WIDE : P_NARROW;
+    if (flip) P = P.map(function (q) { return [q[0], 1 - q[1]]; }); /* comets: sweep across the top, by the headline */
     return {
       yt: wide ? 0.05 : 0.10, ys: wide ? 0.90 : 0.80,
       bez: function (t) {
@@ -84,7 +85,7 @@
     function fresh(c) { c.speed = 0.09 + 0.09 * Math.random(); c.len = 0.16 + 0.1 * Math.random(); }
     return {
       resize: function (w, h) {
-        W = w; H = h; pa = makePath(W); sc = Math.max(0.8, Math.min(1.2, W / 900)); baseW = Math.max(46, Math.min(120, W * 0.1)) * SIZE; cs = [];
+        W = w; H = h; pa = makePath(W, true); sc = Math.max(0.8, Math.min(1.2, W / 900)); baseW = Math.max(46, Math.min(120, W * 0.1)) * SIZE; cs = [];
         var n = W < 600 ? 16 : 26;
         for (var i = 0; i < n; i++) { var c = { t: Math.random() * 1.1 - 0.1, o: (i / (n - 1)) * 2 - 1 + (Math.random() - 0.5) * 0.15, ph: Math.random() * 6.283, w: (2.8 + 2 * Math.random()) * sc * SIZE }; fresh(c); cs.push(c); }
       },

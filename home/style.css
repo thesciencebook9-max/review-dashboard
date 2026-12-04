@@ -460,12 +460,13 @@ body.has-ask{padding-bottom:96px}
 .netcap .sub{max-width:30em}
 .netcap h2,.netcap .sub{text-shadow:0 0 18px #fff,0 0 8px #fff}
 @media(max-width:820px){
- .herobg{display:flex;flex-direction:column-reverse}
- .herobg>.axstage{position:relative;height:clamp(360px,95vw,460px);inset:auto}
  .herobg .hero{min-height:0}
- .herobg .hero>div:first-child::before{display:none}
+ .herobg .hero>div:first-child::before{inset:-20px -24px;background:radial-gradient(closest-side,#ffffff99 55%,#ffffff00)}
  .netband{height:auto;display:flex;flex-direction:column}
  .netband>.axstage{position:relative;height:clamp(380px,100vw,480px);order:2}
  .netcap{padding-top:28px}
+}
+.herobg .hero{align-items:start;padding-top:44px}
+@media(min-width:821px){.herobg .hero{min-height:min(80vh,700px);padding-top:72px}}
 }
 .herobg,.netband{touch-action:pan-y;-webkit-tap-highlight-color:transparent}

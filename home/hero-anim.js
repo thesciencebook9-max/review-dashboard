@@ -140,9 +140,11 @@
             if (bd < RH2) {
               var dd = Math.sqrt(bd) || 1, ux = (T[bi].x - x) / dd, uy = (T[bi].y - y) / dd, g = 26000 * grow / (dd + 25), sw = 0.6;
               if (dd < 90) { var kin = 1 - dd / 90; g += 260000 * grow * kin * kin / (dd + 25); sw = 0.6 - 0.45 * kin; } /* much stronger pull close in */
-              var vx2 = VX[i] + (ux * g - uy * g * sw) * dt, vy2 = VY[i] + (uy * g + ux * g * sw) * dt;
+              /* the fish try to swim away; out past ~90px they escape, closer in the hole wins */
+              var run = 240 * (0.8 + 0.2 * s), net = g - run, drag = Math.max(0, 1 - dt * 1.6);
+              var vx2 = VX[i] * drag + (ux * net - uy * g * sw) * dt, vy2 = VY[i] * drag + (uy * net + ux * g * sw) * dt;
               x += vx2 * dt; y += vy2 * dt;
-              var k2 = 1 - dd / RH; ST[i] = 1 + 3.2 * k2 * k2 * k2; DH[i] = dd;
+              var k2 = net > 0 ? Math.min(1, (1 - dd / 90) * 1.2) : 0; k2 = Math.max(0, k2); ST[i] = Math.max(ST[i] - dt * 3, 1 + 3.2 * k2 * k2); DH[i] = dd;
               if (dd < 9) { x = -8 - Math.random() * 30; y = Math.random() * H; vx2 = 40; vy2 = 0; ST[i] = 1; DH[i] = 999; }
               var vlen = Math.sqrt(vx2 * vx2 + vy2 * vy2) || 1;
               X[i] = x; Y[i] = y; VX[i] = vx2; VY[i] = vy2; HX[i] = vx2 / vlen; HY[i] = vy2 / vlen;

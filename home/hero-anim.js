@@ -144,7 +144,7 @@
           var wa = W1[i] + time * 0.6; dx += Math.sin(wa) * 0.12 + 0.55; dy += Math.cos(wa * 1.3) * 0.12; /* steady left-to-right swim */
           /* only one colour family answers a touch: pink-red on one touch,
              orange-yellow on the next, and so on */
-          var lure = nt && ((CI[i] * 2 / NCOL) | 0) === lureGrp;
+          var flee = 1, lure = nt && ((CI[i] * 2 / NCOL) | 0) === lureGrp;
           if (lure) {
             var bi = 0, bd = 1e12;
             for (j = 0; j < nt; j++) { var ex = T[j].x - x, ey = T[j].y - y, ed = ex * ex + ey * ey; if (ed < bd) { bd = ed; bi = j; } }
@@ -154,7 +154,7 @@
             /* the other half keep swimming on their own and drift clear of the finger */
             var nb = 0, nd = 1e12;
             for (j = 0; j < nt; j++) { var fx2 = x - T[j].x, fy2 = y - T[j].y, fd2 = fx2 * fx2 + fy2 * fy2; if (fd2 < nd) { nd = fd2; nb = j; } }
-            if (nd < 160 * 160) { var fdd = Math.sqrt(nd) || 1; dx += (x - T[nb].x) / fdd * 1.4 * (1 - fdd / 160); dy += (y - T[nb].y) / fdd * 1.4 * (1 - fdd / 160); }
+            if (nd < 160 * 160) { var fdd = Math.sqrt(nd) || 1, fk = 1 - fdd / 160; dx += (x - T[nb].x) / fdd * 4 * fk; dy += (y - T[nb].y) / fdd * 4 * fk; flee = 1 + 1.6 * fk; } /* dart away, faster the closer they are */
             dx += 0.8;
           }
           if (y < 14) dy += (14 - y) * 0.12; else if (y > H - 14) dy -= (y - H + 14) * 0.12;
@@ -164,7 +164,7 @@
           turn = Math.max(-maxTurn, Math.min(maxTurn, turn * maxTurn * 1.6));
           var nhx = hx - hy * turn, nhy = hy + hx * turn, nl = Math.sqrt(nhx * nhx + nhy * nhy) || 1; hx = nhx / nl; hy = nhy / nl;
           var ph = time * (1.6 + s) + W1[i] * 3, burst = Math.sin(ph); burst = burst > 0.55 ? 1.9 : 0.85;
-          var sp = (lure ? 95 : 55) * s * burst;
+          var sp = (lure ? 95 : 55 * flee) * s * (flee > 1 ? Math.max(burst, 1.3) : burst);
           var vx = VX[i] + (hx * sp - VX[i]) * Math.min(1, dt * 4), vy = VY[i] + (hy * sp - VY[i]) * Math.min(1, dt * 4);
           var wig = Math.sin(time * 11 + W1[i] * 7) * 0.8 * s;
           x += (vx - hy * wig) * dt; y += (vy + hx * wig) * dt;

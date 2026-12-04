@@ -127,7 +127,7 @@
         for (i = 0; i < ACT; i++) { var c0 = (((Y[i] / C) | 0) + 1) * gw + ((X[i] / C) | 0) + 1; if (c0 >= 0 && c0 < gn) { GC[c0]++; GX[c0] += HX[i]; GY[c0] += HY[i]; } }
         var cap = ACT / (gw * gh) * 2.2 + 2;
         var T = ptr.list || [], nt = T.length;
-        var maxTurn = 3.2 * dt;
+        var maxTurn = 2.0 * dt;
         for (i = 0; i < ACT; i++) {
           var x = X[i], y = Y[i], hx = HX[i], hy = HY[i], s = S[i];
           var gx = ((x / C) | 0) + 1, gy = ((y / C) | 0) + 1, ci = gy * gw + gx;
@@ -139,8 +139,8 @@
           }
           var al = Math.sqrt(ax * ax + ay * ay) || 1, dx = ax / al * 1.0, dy = ay / al * 1.0;
           var crowd = GC[ci] || 0, coh = crowd > cap ? -0.9 : 0.5, tot = cl + cr + cu + cd + 1;
-          dx += (cr - cl) / tot * coh * 2; dy += (cd - cu) / tot * coh * 2;
-          var wa = W1[i] + time * 0.6; dx += Math.sin(wa) * 0.35; dy += Math.cos(wa * 1.3) * 0.35;
+          dx += (cr - cl) / tot * coh * 2; dy += (cd - cu) / tot * coh * 1.6;
+          var wa = W1[i] + time * 0.6; dx += Math.sin(wa) * 0.12 + 0.55; dy += Math.cos(wa * 1.3) * 0.12; /* steady left-to-right swim */
           if (nt) {
             var bi = 0, bd = 1e12;
             for (j = 0; j < nt; j++) { var ex = T[j].x - x, ey = T[j].y - y, ed = ex * ex + ey * ey; if (ed < bd) { bd = ed; bi = j; } }
@@ -156,7 +156,7 @@
           var ph = time * (1.6 + s) + W1[i] * 3, burst = Math.sin(ph); burst = burst > 0.55 ? 1.9 : 0.85;
           var sp = (nt ? 58 : 34) * s * burst;
           var vx = VX[i] + (hx * sp - VX[i]) * Math.min(1, dt * 4), vy = VY[i] + (hy * sp - VY[i]) * Math.min(1, dt * 4);
-          var wig = Math.sin(time * 11 + W1[i] * 7) * 6 * s;
+          var wig = Math.sin(time * 11 + W1[i] * 7) * 1.5 * s;
           x += (vx - hy * wig) * dt; y += (vy + hx * wig) * dt;
           if (x > W + 4) x -= W + 8; else if (x < -4) x += W + 8;
           if (y < 1) y = 1; else if (y > H - 1) y = H - 1;
